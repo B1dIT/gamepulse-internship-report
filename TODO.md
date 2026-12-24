@@ -8,7 +8,8 @@ Những thông tin còn thiếu, không tự điền vào báo cáo. Mỗi mục
 
 - [x] Đã chèn ảnh vào 5.3.1, 5.3.2, 5.3.3, 5.4.2, 5.5.2, 5.6.1, 5.6.2, 5.7 và Proposal mục 3
 - [x] Đã bỏ khung ảnh không có: Fleet Manager (5.4.1), shell Session Manager (5.4.1, ảnh 132×32 quá nhỏ), ảnh cá nhân (trang đầu)
-- [x] Không dùng `architecture.jpg`; giữ sơ đồ mermaid
+- [x] Dùng `architecture.jpg` (lưu thành `static/images/2-proposal/architecture.png`, không cần che gì) thay sơ đồ mermaid "On AWS" ở Proposal mục 3 và sơ đồ ở 5.1; giữ sơ đồ luồng dữ liệu mermaid đầu tiên ở Proposal
+- [ ] Sơ đồ kiến trúc khác chữ, chờ quyết định (không tự sửa): GitHub Actions deploy qua SSH cổng 22 và kéo image từ GHCR, trong khi chữ ghi image pipeline build trên EC2 và quản trị qua Session Manager; không có S3 gateway endpoint (chữ ở Proposal có); đường EC2 tới S3 ghi "Manual CSV Export"; chỉ một Private subnet và một Public subnet (thực tế 3 + 3); không ghi VPC mặc định/172.31.0.0/16; pipeline ghi "optional"; không ghi phiên bản PostgreSQL 18; không có Session Manager cho quản trị viên, API Steam/IsThereAnyDeal; STS không nối với thành phần nào
 - [x] `Manageroottable.png`: đã che ID và chèn vào 5.3.3 (bước chọn route table public, trước khi bấm Modify route tables)
 
 ## Đã khớp chữ với ảnh

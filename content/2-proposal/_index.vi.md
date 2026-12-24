@@ -57,25 +57,7 @@ graph TB
 
 **Trên AWS.** Toàn bộ hệ thống nằm ở region Sydney:
 
-{{< mermaid >}}
-graph TB
-  subgraph SERVER["EC2 t3.small, Docker Compose"]
-    CADDY[Caddy gateway] --> SVC["catalog, analytics, admin"]
-    PIPE["pipeline, dbt (image build trên EC2)"]
-  end
-  U[Người dùng web] --> CADDY
-  ADMIN[Quản trị viên] --> SSM[Session Manager]
-  SSM --> PIPE
-  STS[AWS STS] -->|quyền tạm thời| PIPE
-  API["Steam, IsThereAnyDeal"] --> PIPE
-  SVC --> RDS[(RDS PostgreSQL 18)]
-  PIPE --> RDS
-  PIPE -->|phản hồi gốc| S3GW[S3 gateway endpoint] --> S3[(Amazon S3)]
-  ATH[Amazon Athena] -->|đọc file| S3
-  ATH -->|metadata của bảng| GLUE[AWS Glue Data Catalog]
-  CW[Amazon CloudWatch] -->|cảnh báo| SNS[Amazon SNS]
-  BUD[AWS Budgets]
-{{< /mermaid >}}
+{{< screenshot src="2-proposal/architecture.png" caption="Kiến trúc GamePulse trên AWS Cloud, Asia Pacific (Sydney). Người dùng vào máy EC2 t3.small ở subnet công khai qua internet gateway (HTTPS 443, HTTP 80 chuyển hướng), tên miền qua DuckDNS. Máy chạy Docker Compose, gateway Caddy, các API Catalog, Analytics, Admin và pipeline Python (không bắt buộc). RDS PostgreSQL db.t4g.micro, Single-AZ, nằm ở subnet riêng tư, kết nối qua TCP 5432. GitHub Actions đẩy image lên GitHub Container Registry và deploy qua SSH cổng 22; máy chủ kéo image về. Ngoài VPC: IAM role (instance role), STS, Systems Manager qua HTTPS 443, S3 chứa dữ liệu gốc, CSV snapshot và kết quả truy vấn, Athena cùng Glue Data Catalog, cảnh báo CloudWatch gửi qua SNS, và AWS Budgets" >}}
 
 - **EC2 `t3.small`** chạy các container của ứng dụng bằng Docker Compose. Máy nằm trong VPC mặc định (`172.31.0.0/16`); nhóm dùng VPC có sẵn, không tạo mới. Em build image pipeline trên chính máy này.
 - **RDS PostgreSQL 18, `db.t4g.micro`, Single-AZ** lưu dữ liệu. Database đặt **Publicly accessible: No**. Security group của nó có một quy tắc inbound, PostgreSQL cổng 5432; ảnh không cho thấy nguồn.

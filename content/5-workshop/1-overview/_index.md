@@ -8,30 +8,7 @@ GamePulse is a data platform for 1,000 Steam games, built by a team of four. The
 
 ## Architecture
 
-{{< mermaid >}}
-graph TB
-  U[Web users] -->|DuckDNS, HTTPS| CADDY
-  ADMIN[Administrator] --> SSM[Session Manager]
-  SSM --> PIPE
-  STS[AWS STS] -->|temporary credentials| PIPE
-  subgraph VPC["Default VPC, 172.31.0.0/16"]
-    subgraph PUB["Public subnet: EC2 t3.small, Docker Compose"]
-      CADDY[Caddy] --> SVC["catalog, analytics, admin"]
-      PIPE["pipeline, dbt (image built on EC2)"]
-    end
-    subgraph PRI["Private subnets"]
-      RDS[(RDS PostgreSQL 18)]
-    end
-    S3GW[S3 gateway endpoint]
-  end
-  SVC --> RDS
-  PIPE --> RDS
-  PIPE -->|raw responses| S3GW --> S3[(Amazon S3)]
-  ATH[Amazon Athena] -->|reads files| S3
-  ATH -->|table metadata| GLUE[AWS Glue Data Catalog]
-  CW[Amazon CloudWatch] -->|alarm| SNS[Amazon SNS]
-  BUD[AWS Budgets]
-{{< /mermaid >}}
+{{< screenshot src="2-proposal/architecture.png" caption="GamePulse architecture in AWS Cloud, Asia Pacific (Sydney). Users reach an EC2 t3.small in a public subnet through an internet gateway (HTTPS 443, HTTP 80 redirect), with DuckDNS for DNS. The instance runs Docker Compose, the Caddy gateway, the Catalog, Analytics and Admin APIs and an optional Python pipeline. RDS PostgreSQL db.t4g.micro, Single-AZ, sits in a private subnet and is reached on TCP 5432. GitHub Actions pushes images to GitHub Container Registry and deploys over SSH on port 22; the instance pulls the images. Outside the VPC: IAM roles (instance role), STS, Systems Manager over HTTPS 443, S3 for raw data, CSV snapshots and query results, Athena with the Glue Data Catalog, CloudWatch alarms sent through SNS, and AWS Budgets" >}}
 
 | Part | In GamePulse |
 |---|---|
