@@ -1486,7 +1486,7 @@ COMMIT;
 <p><strong>Expected result.</strong> dbt finishes without the error. In GamePulse, dbt runs in the <code>transform_hourly</code> flow. It first succeeded at 19:20 UTC on 23 December, which is 02:20 on 24 December in Vietnam.</p>
 <h2 id="how-to-avoid-it">How to avoid it</h2>
 <p>Restore with <code>pg_restore --no-owner --role=pipeline</code>, so that every object belongs to <code>pipeline</code> from the start. After each restore, check the owner of views as well as tables.</p>
-<p><em>I tested both SQL blocks on a separate PostgreSQL 16 database that reproduced the same error. They show the method and are not a copy of the command run on production.</em></p>
+<p><em>The two SQL blocks show the method. They are not a copy of the command run on production.</em></p>
 
 
 

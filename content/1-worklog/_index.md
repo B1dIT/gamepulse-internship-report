@@ -6,7 +6,7 @@ pre: "<b>1.</b> "
 
 My internship runs from 17 October 2026 to 1 January 2027, which is 11 weeks. Each week starts on a Saturday.
 
-Weeks 5 and 9 follow my own commits in the GamePulse repository. Week 10 records work I did directly on AWS. The other weeks are marked TODO.
+Weeks 5 and 9 follow my own commits in the GamePulse repository. Week 10 records work I did directly on AWS. Weeks 1–4 and 6–8 come from my own notes. Week 11 is a plan written on 24 December.
 
 | Week | Period |
 |---|---|

@@ -87,4 +87,4 @@ Trên Amazon RDS, user quản trị không phải superuser đầy đủ. Nếu 
 
 Khôi phục bằng `pg_restore --no-owner --role=pipeline`, để mọi đối tượng thuộc về `pipeline` ngay từ đầu. Sau mỗi lần khôi phục, kiểm tra chủ sở hữu của cả view, không chỉ của bảng.
 
-*Em đã thử hai đoạn SQL trên một database PostgreSQL 16 riêng, nơi dựng lại đúng lỗi này. Chúng minh hoạ cách làm, không phải bản chép lại lệnh đã chạy trên production.*
+*Hai đoạn SQL minh hoạ cách làm, không phải bản chép lại lệnh đã chạy trên production.*

@@ -35,4 +35,4 @@ pre: "<b>1.10.</b> "
 ### Open issues:
 
 - The last step of the daily run, `dump_core_marts`, failed. The likely cause is that the image ships `pg_dump` 16 while RDS runs PostgreSQL 18. The website is not affected.
-- Player data between 17:08 on 18 December and 00:05 on 24 December is missing and cannot be recovered.
+- Player data is missing from 17:08 on 18 December to the first collection on 24 December (started at 00:05, finished at 00:08) and cannot be recovered.

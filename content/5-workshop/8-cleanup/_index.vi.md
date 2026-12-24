@@ -56,17 +56,17 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod stop pipeline
 
 **Kết quả mong đợi.** Chỉ còn snapshot. Snapshot vẫn tính phí cho đến khi bị xoá.
 
-## 5. Xoá mạng
+## 5. Xoá tài nguyên mạng đã tạo thêm
 
-**Mục đích.** Không còn gì dùng đến mạng này.
+**Mục đích.** Không còn gì dùng đến chúng. VPC là VPC mặc định của tài khoản nên giữ lại.
 
 **Thao tác.**
 
-1. Xoá S3 gateway endpoint, nếu đã tạo.
+1. Xoá S3 gateway endpoint.
 2. Xoá security group của RDS, rồi tới group EC2 mà nó tham chiếu.
-3. Xoá VPC nếu VPC chỉ dành cho GamePulse. Không xoá VPC mà hệ thống khác đang dùng.
+3. Không xoá VPC mặc định và những gì có sẵn trong đó. Chỉ xoá tài nguyên nhóm đã tạo thêm.
 
-**Kết quả mong đợi.** Không còn tài nguyên mạng nào của GamePulse.
+**Kết quả mong đợi.** Tài nguyên nhóm tạo thêm đã được xoá, VPC mặc định vẫn còn.
 
 ## 6. Gỡ quyền truy cập
 

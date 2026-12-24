@@ -1399,7 +1399,7 @@
     <li><a href="#2-sao-lưu-dữ-liệu">2. Sao lưu dữ liệu</a></li>
     <li><a href="#3-xoá-máy-chủ">3. Xoá máy chủ</a></li>
     <li><a href="#4-xoá-database">4. Xoá database</a></li>
-    <li><a href="#5-xoá-mạng">5. Xoá mạng</a></li>
+    <li><a href="#5-xoá-tài-nguyên-mạng-đã-tạo-thêm">5. Xoá tài nguyên mạng đã tạo thêm</a></li>
     <li><a href="#6-gỡ-quyền-truy-cập">6. Gỡ quyền truy cập</a></li>
     <li><a href="#7-kiểm-tra-lưu-trữ-và-chi-phí">7. Kiểm tra lưu trữ và chi phí</a></li>
   </ul>
@@ -1464,15 +1464,15 @@
 <li>Xoá subnet group.</li>
 </ol>
 <p><strong>Kết quả mong đợi.</strong> Chỉ còn snapshot. Snapshot vẫn tính phí cho đến khi bị xoá.</p>
-<h2 id="5-xoá-mạng">5. Xoá mạng</h2>
-<p><strong>Mục đích.</strong> Không còn gì dùng đến mạng này.</p>
+<h2 id="5-xoá-tài-nguyên-mạng-đã-tạo-thêm">5. Xoá tài nguyên mạng đã tạo thêm</h2>
+<p><strong>Mục đích.</strong> Không còn gì dùng đến chúng. VPC là VPC mặc định của tài khoản nên giữ lại.</p>
 <p><strong>Thao tác.</strong></p>
 <ol>
-<li>Xoá S3 gateway endpoint, nếu đã tạo.</li>
+<li>Xoá S3 gateway endpoint.</li>
 <li>Xoá security group của RDS, rồi tới group EC2 mà nó tham chiếu.</li>
-<li>Xoá VPC nếu VPC chỉ dành cho GamePulse. Không xoá VPC mà hệ thống khác đang dùng.</li>
+<li>Không xoá VPC mặc định và những gì có sẵn trong đó. Chỉ xoá tài nguyên nhóm đã tạo thêm.</li>
 </ol>
-<p><strong>Kết quả mong đợi.</strong> Không còn tài nguyên mạng nào của GamePulse.</p>
+<p><strong>Kết quả mong đợi.</strong> Tài nguyên nhóm tạo thêm đã được xoá, VPC mặc định vẫn còn.</p>
 <h2 id="6-gỡ-quyền-truy-cập">6. Gỡ quyền truy cập</h2>
 <p><strong>Mục đích.</strong> Quyền và key cũ là một rủi ro.</p>
 <p><strong>Thao tác.</strong></p>

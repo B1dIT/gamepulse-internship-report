@@ -29,9 +29,9 @@ Những thông tin còn thiếu, không tự điền vào báo cáo. Mỗi mục
 - [x] Trang đầu: thêm số điện thoại, email và ảnh cá nhân (`_anh-goc/anhava.jpg` → `static/images/profile.jpg`, đã xoá EXIF và Photoshop metadata) theo yêu cầu của em, cả en và vi
 - [x] Worklog tuần 1–8 và 10: đã cập nhật (en, vi)
 - [x] Worklog tuần 11: đã có kế hoạch (en, vi), viết ngày 24/12
-- [ ] Trang tổng Worklog (en, vi) còn ghi "Các tuần còn lại ghi TODO", nay đã cũ vì các tuần đều có nội dung
+- [x] Trang tổng Worklog: đã bỏ câu "Các tuần còn lại ghi TODO" (en, vi)
 - [ ] Worklog tuần 11: thay kế hoạch bằng kết quả thật vào cuối tuần
-- [ ] Worklog tuần 10, phần Open issues: còn ghi thiếu dữ liệu "đến 00:05 ngày 24/12", các trang khác ghi "đến lượt lấy đầu tiên (bắt đầu 00:05, hoàn tất 00:08)"
+- [x] Worklog tuần 10, phần Open issues: đã thống nhất mốc "bắt đầu 00:05, hoàn tất 00:08" (en, vi)
 - [x] Mốc thời gian: lượt lấy số người chơi đầu tiên bắt đầu 00:05, hoàn tất 00:08 ngày 24/12 giờ Việt Nam (5.6.1, 5.7, worklog tuần 10, Proposal, Blog 2); chú thích ảnh log chỉ dùng mốc 00:08
 - [x] Kết quả thử đăng nhập GitHub vào AWS: đạt, theo báo cáo của trưởng nhóm (Proposal, 5.5.2)
 - [x] `dump_core_marts` lỗi: đã ghi nhiều khả năng do image dùng `pg_dump` 16 còn RDS chạy PostgreSQL 18 (Proposal, 5.6.1, 5.7, worklog tuần 10)

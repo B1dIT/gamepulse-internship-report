@@ -1486,7 +1486,7 @@ COMMIT;
 <p><strong>Kết quả mong đợi.</strong> dbt chạy xong và không còn lỗi. Trong GamePulse, dbt chạy trong flow <code>transform_hourly</code>. Lần thành công đầu tiên là 19:20 UTC ngày 23/12, tức 02:20 ngày 24/12 giờ Việt Nam.</p>
 <h2 id="cách-phòng-tránh">Cách phòng tránh</h2>
 <p>Khôi phục bằng <code>pg_restore --no-owner --role=pipeline</code>, để mọi đối tượng thuộc về <code>pipeline</code> ngay từ đầu. Sau mỗi lần khôi phục, kiểm tra chủ sở hữu của cả view, không chỉ của bảng.</p>
-<p><em>Em đã thử hai đoạn SQL trên một database PostgreSQL 16 riêng, nơi dựng lại đúng lỗi này. Chúng minh hoạ cách làm, không phải bản chép lại lệnh đã chạy trên production.</em></p>
+<p><em>Hai đoạn SQL minh hoạ cách làm, không phải bản chép lại lệnh đã chạy trên production.</em></p>
 
 
 

@@ -87,4 +87,4 @@ On Amazon RDS the administrator is not a full superuser. If this reports a permi
 
 Restore with `pg_restore --no-owner --role=pipeline`, so that every object belongs to `pipeline` from the start. After each restore, check the owner of views as well as tables.
 
-*I tested both SQL blocks on a separate PostgreSQL 16 database that reproduced the same error. They show the method and are not a copy of the command run on production.*
+*The two SQL blocks show the method. They are not a copy of the command run on production.*

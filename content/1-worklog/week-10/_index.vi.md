@@ -35,4 +35,4 @@ pre: "<b>1.10.</b> "
 ### Vấn đề còn lại:
 
 - Bước cuối của lần chạy hằng ngày, `dump_core_marts`, bị lỗi. Nguyên nhân nhiều khả năng là image dùng `pg_dump` 16 trong khi RDS chạy PostgreSQL 18. Web không bị ảnh hưởng.
-- Dữ liệu người chơi từ 17:08 ngày 18/12 đến 00:05 ngày 24/12 bị thiếu và không lấy bù được.
+- Dữ liệu người chơi từ 17:08 ngày 18/12 đến lượt lấy đầu tiên ngày 24/12 (bắt đầu 00:05, hoàn tất 00:08) bị thiếu và không lấy bù được.

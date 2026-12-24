@@ -56,17 +56,17 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod stop pipeline
 
 **Expected result.** Only the snapshot is left. It is charged until it is deleted.
 
-## 5. Delete the network
+## 5. Delete the added network resources
 
-**Purpose.** Nothing uses it any more.
+**Purpose.** Nothing uses them any more. The VPC is the account's default VPC, so it stays.
 
 **Steps.**
 
-1. Delete the S3 gateway endpoint, if it was created.
+1. Delete the S3 gateway endpoint.
 2. Delete the RDS security group, then the EC2 one it refers to.
-3. Delete the VPC if it was made only for GamePulse. Never delete a VPC that other systems use.
+3. Do not delete the default VPC or anything that came with it. Delete only what the team added.
 
-**Expected result.** No GamePulse network resource is left.
+**Expected result.** The resources the team added are gone, and the default VPC is still there.
 
 ## 6. Remove access
 
