@@ -1,0 +1,7 @@
+.hugo_build.lock
+/resources/
+/.preview/
+.env
+.env.*
+*.pem
+*.key

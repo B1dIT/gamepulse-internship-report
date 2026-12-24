@@ -1,0 +1,225 @@
+[
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/blog-1/",
+	"title": "Blog 1",
+	"tags": [],
+	"description": "",
+	"content": " Title: TODO Published on: TODO Link: TODO Summary TODO\nWhat I learned from writing it TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/4-events-participated/event-1/",
+	"title": "Event 1",
+	"tags": [],
+	"description": "",
+	"content": " Event: TODO Date: TODO Location: TODO My role: TODO Main content TODO\nWhat I learned TODO\nPhotos TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/5-workshop/1-introduction/",
+	"title": "Introduction",
+	"tags": [],
+	"description": "",
+	"content": "GamePulse runs a web application and a PostgreSQL database. The public should reach only the web application. Administrators and the deployment process need access too, without permanent keys or an open SSH port.\nArchitecture graph TB U[Web users] --\u003e IGW[Internet gateway] ADMIN[Administrator] --\u003e SSM[Systems Manager] GH[GitHub Actions] --\u003e STS[AWS STS] STS --\u003e SSM subgraph VPC subgraph Public subnet EC2[EC2: application] end subgraph Private subnets RDS[(PostgreSQL)] end end IGW --\u003e EC2 SSM -.- EC2 EC2 --\u003e RDS What each service does Service Role in this workshop Amazon VPC Separates the public application from the private database network AWS Systems Manager Opens shells, runs commands and stores configuration without inbound SSH AWS STS Issues credentials that expire What you will build One VPC with a public subnet and two private subnets Security groups for the application and the database One EC2 instance managed through Systems Manager One read-only role used through temporary credentials The workshop prepares the private database network but does not create an RDS database. This keeps cost and clean-up small.\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-01/",
+	"title": "Week 1",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/",
+	"title": "Worklog",
+	"tags": [],
+	"description": "",
+	"content": "This worklog only describes work that can be traced to my own commits in the GamePulse repository. Everything else is marked TODO.\nRecorded work My commits fall in two calendar weeks. TODO: match them to week numbers once the internship start date is confirmed, then move each block to its week page.\n16–22 November 2026 Date Work Commit 19 Nov Created the initial project skeleton: architecture document, database schema scripts, role grants, metric catalogue, and the folder layout for the pipeline, dbt and the services 25465ff 14–20 December 2026 Date Work Commits 17 Dec Wrote the data plan and the local setup guide 656042b, f5aa2da 17 Dec Built the pipeline base: configuration, HTTP client with rate limiting and retries, raw storage, loader and run tracker b1e954d 17 Dec Tested every source API with 5 games and saved the responses as test fixtures 52a2b85 17 Dec Fixed the list of 1,000 tracked games; added the hourly player collector and the scheduler 3ea64bc, 05f6a23 17 Dec Added the daily store, review and price collectors 06eb450 17 Dec Built the dbt staging, intermediate and core models, then 11 marts tables with data tests 44b9020, 53b5de4 17 Dec Built analytics-service with 7 read-only endpoints 7a17213 17 Dec Ran an end-to-end check, then fixed two price rules it exposed 1bea249, dde82d3, 517dacb 17 Dec Added a progress dashboard and the script that feeds it fafa08b 18 Dec Recorded the first scheduled daily run and fixed the missing dump setting 2795314, f71d9d1 18 Dec Prepared the data handoff: a verified database dump, restore steps and API quota figures 2591054 Weeks Week 1 Week 2 Week 3 Week 4 Week 5 Week 6 Week 7 Week 8 Week 9 Week 10 Week 11 Week 12 "
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/blog-2/",
+	"title": "Blog 2",
+	"tags": [],
+	"description": "",
+	"content": " Title: TODO Published on: TODO Link: TODO Summary TODO\nWhat I learned from writing it TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/4-events-participated/event-2/",
+	"title": "Event 2",
+	"tags": [],
+	"description": "",
+	"content": " Event: TODO Date: TODO Location: TODO My role: TODO Main content TODO\nWhat I learned TODO\nPhotos TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/5-workshop/2-prerequisites/",
+	"title": "Prerequisites",
+	"tags": [],
+	"description": "",
+	"content": "What you need An AWS account you are allowed to test in An IAM user or role that can manage EC2, VPC, IAM roles and Systems Manager, and can call sts:AssumeRole. Do not use the root user: it cannot assume roles. AWS CloudShell opened in Asia Pacific (Sydney), ap-southeast-2. It already includes the AWS CLI and the Session Manager plugin. Cost The EC2 instance, its disk and its public IPv4 address can be charged while they exist. Finish the clean-up step on the same day. TODO: record the actual cost.\nSet the variables Choose one private address range for the VPC and three smaller ranges inside it that do not overlap. A /16 VPC with /24 subnets is enough. Replace the four placeholders before running this block.\nexport AWS_PAGER=\u0026quot;\u0026quot; VARS=~/gamepulse-workshop.vars save() { export \u0026quot;$1=$2\u0026quot;; echo \u0026quot;export $1=\\\u0026quot;$2\\\u0026quot;\u0026quot; \u0026gt;\u0026gt; \u0026quot;$VARS\u0026quot;; } save AWS_REGION ap-southeast-2 save PROJECT gamepulse-workshop save VPC_CIDR \u0026quot;\u0026lt;VPC_CIDR\u0026gt;\u0026quot; save PUBLIC_CIDR \u0026quot;\u0026lt;PUBLIC_SUBNET_CIDR\u0026gt;\u0026quot; save PRIVATE_A_CIDR \u0026quot;\u0026lt;PRIVATE_SUBNET_A_CIDR\u0026gt;\u0026quot; save PRIVATE_B_CIDR \u0026quot;\u0026lt;PRIVATE_SUBNET_B_CIDR\u0026gt;\u0026quot; The save function also writes each value to a file. If CloudShell restarts, restore everything with:\nexport AWS_PAGER=\u0026quot;\u0026quot; VARS=~/gamepulse-workshop.vars save() { export \u0026quot;$1=$2\u0026quot;; echo \u0026quot;export $1=\\\u0026quot;$2\\\u0026quot;\u0026quot; \u0026gt;\u0026gt; \u0026quot;$VARS\u0026quot;; } source \u0026quot;$VARS\u0026quot; Hide account IDs, public IP addresses and access keys in every screenshot before publishing it.\nTODO · CloudShell open in the Sydney region\nstatic/images/5-workshop/01-cloudshell.png "
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/2-proposal/",
+	"title": "Proposal",
+	"tags": [],
+	"description": "",
+	"content": "GamePulse: a data platform for the PC game market\nDraft based on the project\u0026rsquo;s documents and Git history as of 22 December 2026.\n1. Executive Summary GamePulse brings PC game prices, player counts and reviews together in one place. It tracks a fixed list of 1,000 Steam games and serves indie developers and market analysts first, and PC players second.\nA Python pipeline collects the data, dbt turns it into tested tables in PostgreSQL, and small read-only APIs serve it to a web interface. The team has four members. The target environment is AWS in the Sydney region (ap-southeast-2).\nThe data side works locally from collection to API. The project documents dated 18 December 2026 state that the AWS production deployment had not yet been validated. TODO: update the deployment status.\n2. Problem Statement The problem. The data needed to understand a PC game\u0026rsquo;s market position is spread across services with different formats, limits and identifiers. Steam reports only the current player count, so any history that is not recorded is lost. Price history sits in a different service from reviews and players.\nWhat GamePulse does.\nRecords player counts every hour and builds the history itself. Matches games across sources using the Steam application ID. Keeps price history as periods, so a past price or a lowest price can be looked up. Labels each metric as provided, derived or estimated, and returns \u0026ldquo;insufficient data\u0026rdquo; instead of guessing. Scope. 1,000 Steam games, US prices in USD. IGDB metadata and SteamSpy estimates are planned extensions and are not collected yet.\n3. Solution Architecture graph TB SRC[Steam and IsThereAnyDeal APIs] --\u003e PIPE[Python pipeline] PIPE --\u003e RAW[Raw storage] RAW --\u003e DB[(PostgreSQL)] DBT[dbt models and tests] --\u003e DB DB --\u003e CAT[catalog-service] DB --\u003e ANA[analytics-service] DB --\u003e ADM[admin-service] CAT --\u003e GW[Caddy gateway] ANA --\u003e GW ADM --\u003e GW GW --\u003e WEB[Web interface] Layer Technology Role Collection Python, httpx, APScheduler Calls the source APIs on a schedule Storage PostgreSQL, Amazon S3 Relational data; raw responses and dumps Transformation dbt Staging, core and marts tables with tests APIs Node.js, TypeScript, Express, Kysely Read-only catalogue and analytics endpoints, plus administration Interface Vue 3, ECharts Public pages and charts Entry point Caddy HTTPS and routing Planned AWS design. The application runs in containers on one EC2 instance. PostgreSQL runs on Amazon RDS without public access and accepts connections only from the application\u0026rsquo;s security group. Administrators use Systems Manager instead of opening SSH to the internet. GitHub Actions obtains short-lived credentials from AWS STS instead of storing access keys.\nKey trade-off. The services share one database in read-only mode. A single pipeline produces all the data, so separate databases would add work without a clear benefit at this size.\n4. Technical Implementation My part: data Pipeline. Hourly player collection and daily store, review and price collection. Each source has its own rate limit. Requests retry on network errors, HTTP 429 and server errors. Raw responses are only ever added, so later tables can be rebuilt. dbt. Staging, intermediate, core and marts layers. Price history is rebuilt daily as non-overlapping periods. The marts tables act as a contract with the APIs. analytics-service. Seven read-only endpoints: health, overview, genre trends, price distribution, top discounts, platforms and source status. Dashboard. A progress dashboard fed from the project\u0026rsquo;s progress file. TODO: confirm whether this section should also cover the web dashboard pages. My part: AWS VPC: public and private subnets, route tables and security groups. Systems Manager: administration without inbound SSH, and storage for configuration values. STS: temporary credentials for people and for automated deployment. The workshop explains these three topics step by step. TODO: add evidence of the work done in the project\u0026rsquo;s AWS account.\nOther members\u0026rsquo; parts The catalogue API, the public web interface, the administration tool, containers and CI/CD. TODO: confirm the role of each member.\n5. Timeline These dates come from the Git history. TODO: add the official internship start and end dates.\nDate Milestone Status 19 Nov 2026 Architecture document and project skeleton Done 14 Dec 2026 Catalogue API, web interface, administration API Done 15 Dec 2026 Container setup, CI/CD, first IAM policy Done 17 Dec 2026 Pipeline, dbt models, analytics-service Done 18 Dec 2026 Data handoff; data work merged into the integration branch Done 19 Dec 2026 Workflow added to test GitHub sign-in to AWS Added; result TODO 21 Dec 2026 Deployment, logging and scheduling configuration on a feature branch In progress TODO AWS production deployment and acceptance checks TODO TODO Extensions: IGDB, SteamSpy, Prefect Not started 6. Budget The team\u0026rsquo;s rule is to stay within AWS credits. AWS Budgets alerts are planned at 50% and 80%.\nItem Planned configuration Monthly cost in Sydney Amazon EC2 1 instance with 2 GB RAM TODO Amazon RDS for PostgreSQL db.t4g.micro, single AZ, 20 GB TODO Amazon S3 1 bucket for raw data and dumps TODO Public IPv4 address 1 address TODO CloudWatch Logs and alarms TODO Total TODO An early project document estimated about USD 32–36 per month for us-east-1. That figure was never checked with the AWS Pricing Calculator and does not apply to Sydney. TODO: calculate the Sydney cost.\n7. Risk Assessment Risk Effect Response Player collection stops The missing hours cannot be recovered Monitor runs; keep the local scheduler until the AWS one is proven A source API limits or blocks requests Late or incomplete data Per-source rate limits, retries, and only one active scheduler A source changes its response format Failed loads or wrong values Raw responses are kept; dbt tests check the results Too little history for trend metrics Growth figures are unavailable at first Return \u0026ldquo;insufficient data\u0026rdquo; until enough days exist Credentials are exposed Unauthorised access Temporary credentials, Parameter Store, no secrets in Git The database is reachable from the internet Data loss or theft Private subnets and a security group limited to the application Costs exceed the credits Services must stop Budget alerts and removal of unused resources PostgreSQL client and server versions differ The daily dump fails Match the client version to RDS 8. Expected Outcomes Expected outcome Evidence so far 1,000 games tracked List fixed; 24 consecutive hours of player data collected locally on 17–18 Dec Reliable, tested data Local check on 17 Dec: 110 data tests, 109 passed, 1 known warning Price history 995 of 1,000 games had a current price in the 18 Dec dump Analytics API 7 endpoints built and checked locally Secure AWS deployment TODO Trend metrics Need 7–14 days of continuous data; TODO Longer-term value. The recorded player history grows more useful over time, and the same structure can take new sources and regions.\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-02/",
+	"title": "Week 2",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/blog-3/",
+	"title": "Blog 3",
+	"tags": [],
+	"description": "",
+	"content": " Title: TODO Published on: TODO Link: TODO Summary TODO\nWhat I learned from writing it TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/",
+	"title": "Blogs Posted",
+	"tags": [],
+	"description": "",
+	"content": "TODO: no blog post has been provided for this report yet. Add or remove pages to match the posts actually published.\nBlog 1 Blog 2 Blog 3 "
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/5-workshop/3-vpc/",
+	"title": "VPC",
+	"tags": [],
+	"description": "",
+	"content": "1. Create the VPC save VPC_ID \u0026quot;$(aws ec2 create-vpc --cidr-block \u0026quot;$VPC_CIDR\u0026quot; \\ --tag-specifications \u0026quot;ResourceType=vpc,Tags=[{Key=Name,Value=$PROJECT-vpc}]\u0026quot; \\ --query Vpc.VpcId --output text)\u0026quot; aws ec2 modify-vpc-attribute --vpc-id \u0026quot;$VPC_ID\u0026quot; --enable-dns-hostnames Value=true 2. Create the subnets The two private subnets are in different Availability Zones because an RDS subnet group needs at least two.\nread -r AZ_A AZ_B \u0026lt;\u0026lt;\u0026lt; \u0026quot;$(aws ec2 describe-availability-zones \\ --filters Name=zone-type,Values=availability-zone \\ --query 'AvailabilityZones[0:2].ZoneName' --output text)\u0026quot; make_subnet() { aws ec2 create-subnet --vpc-id \u0026quot;$VPC_ID\u0026quot; --cidr-block \u0026quot;$1\u0026quot; --availability-zone \u0026quot;$2\u0026quot; \\ --tag-specifications \u0026quot;ResourceType=subnet,Tags=[{Key=Name,Value=$PROJECT-$3}]\u0026quot; \\ --query Subnet.SubnetId --output text } save PUBLIC_SUBNET \u0026quot;$(make_subnet \u0026quot;$PUBLIC_CIDR\u0026quot; \u0026quot;$AZ_A\u0026quot; public-a)\u0026quot; save PRIVATE_SUBNET_A \u0026quot;$(make_subnet \u0026quot;$PRIVATE_A_CIDR\u0026quot; \u0026quot;$AZ_A\u0026quot; private-a)\u0026quot; save PRIVATE_SUBNET_B \u0026quot;$(make_subnet \u0026quot;$PRIVATE_B_CIDR\u0026quot; \u0026quot;$AZ_B\u0026quot; private-b)\u0026quot; 3. Add routing Only the public route table gets a route to the internet gateway. The private route table keeps just the local VPC route.\nsave IGW_ID \u0026quot;$(aws ec2 create-internet-gateway \\ --tag-specifications \u0026quot;ResourceType=internet-gateway,Tags=[{Key=Name,Value=$PROJECT-igw}]\u0026quot; \\ --query InternetGateway.InternetGatewayId --output text)\u0026quot; aws ec2 attach-internet-gateway --vpc-id \u0026quot;$VPC_ID\u0026quot; --internet-gateway-id \u0026quot;$IGW_ID\u0026quot; make_rt() { aws ec2 create-route-table --vpc-id \u0026quot;$VPC_ID\u0026quot; \\ --tag-specifications \u0026quot;ResourceType=route-table,Tags=[{Key=Name,Value=$PROJECT-$1}]\u0026quot; \\ --query RouteTable.RouteTableId --output text } save PUBLIC_RT \u0026quot;$(make_rt public)\u0026quot; save PRIVATE_RT \u0026quot;$(make_rt private)\u0026quot; aws ec2 create-route --route-table-id \u0026quot;$PUBLIC_RT\u0026quot; \\ --destination-cidr-block 0.0.0.0/0 --gateway-id \u0026quot;$IGW_ID\u0026quot; aws ec2 associate-route-table --route-table-id \u0026quot;$PUBLIC_RT\u0026quot; --subnet-id \u0026quot;$PUBLIC_SUBNET\u0026quot; aws ec2 associate-route-table --route-table-id \u0026quot;$PRIVATE_RT\u0026quot; --subnet-id \u0026quot;$PRIVATE_SUBNET_A\u0026quot; aws ec2 associate-route-table --route-table-id \u0026quot;$PRIVATE_RT\u0026quot; --subnet-id \u0026quot;$PRIVATE_SUBNET_B\u0026quot; TODO · VPC resource map with subnets and route tables\nstatic/images/5-workshop/02-vpc-resource-map.png 4. Create the security groups The application accepts web traffic. The database accepts PostgreSQL traffic only from the application\u0026rsquo;s security group. Neither group opens port 22.\nsave APP_SG \u0026quot;$(aws ec2 create-security-group --vpc-id \u0026quot;$VPC_ID\u0026quot; \\ --group-name \u0026quot;$PROJECT-app\u0026quot; --description \u0026quot;GamePulse application\u0026quot; \\ --query GroupId --output text)\u0026quot; save DB_SG \u0026quot;$(aws ec2 create-security-group --vpc-id \u0026quot;$VPC_ID\u0026quot; \\ --group-name \u0026quot;$PROJECT-db\u0026quot; --description \u0026quot;GamePulse database\u0026quot; \\ --query GroupId --output text)\u0026quot; for PORT in 80 443; do aws ec2 authorize-security-group-ingress --group-id \u0026quot;$APP_SG\u0026quot; \\ --protocol tcp --port \u0026quot;$PORT\u0026quot; --cidr 0.0.0.0/0 done aws ec2 authorize-security-group-ingress --group-id \u0026quot;$DB_SG\u0026quot; \\ --protocol tcp --port 5432 --source-group \u0026quot;$APP_SG\u0026quot; TODO · Inbound rules of the application and database security groups\nstatic/images/5-workshop/03-security-groups.png "
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-03/",
+	"title": "Week 3",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/4-events-participated/",
+	"title": "Events Participated",
+	"tags": [],
+	"description": "",
+	"content": "TODO: no event has been provided for this report yet. Add or remove pages to match the events actually attended.\nEvent 1 Event 2 "
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/5-workshop/4-systems-manager/",
+	"title": "Systems Manager",
+	"tags": [],
+	"description": "",
+	"content": "The Systems Manager agent on the instance makes an outbound HTTPS connection to AWS. No inbound port is needed.\n1. Create the instance role cat \u0026gt; ec2-trust.json \u0026lt;\u0026lt;'EOF' { \u0026quot;Version\u0026quot;: \u0026quot;2012-10-17\u0026quot;, \u0026quot;Statement\u0026quot;: [{ \u0026quot;Effect\u0026quot;: \u0026quot;Allow\u0026quot;, \u0026quot;Principal\u0026quot;: { \u0026quot;Service\u0026quot;: \u0026quot;ec2.amazonaws.com\u0026quot; }, \u0026quot;Action\u0026quot;: \u0026quot;sts:AssumeRole\u0026quot; }] } EOF aws iam create-role --role-name \u0026quot;$PROJECT-ec2-role\u0026quot; \\ --assume-role-policy-document file://ec2-trust.json aws iam attach-role-policy --role-name \u0026quot;$PROJECT-ec2-role\u0026quot; \\ --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore aws iam create-instance-profile --instance-profile-name \u0026quot;$PROJECT-ec2-profile\u0026quot; aws iam add-role-to-instance-profile \\ --instance-profile-name \u0026quot;$PROJECT-ec2-profile\u0026quot; --role-name \u0026quot;$PROJECT-ec2-role\u0026quot; aws iam wait instance-profile-exists --instance-profile-name \u0026quot;$PROJECT-ec2-profile\u0026quot; sleep 15 The short pause gives IAM time to make the new profile available to EC2.\n2. Launch the instance Amazon Linux 2023 includes the agent. The instance has no SSH key pair and requires IMDSv2.\nsave INSTANCE_ID \u0026quot;$(aws ec2 run-instances \\ --image-id resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 \\ --instance-type t3.micro \\ --subnet-id \u0026quot;$PUBLIC_SUBNET\u0026quot; --associate-public-ip-address \\ --security-group-ids \u0026quot;$APP_SG\u0026quot; \\ --iam-instance-profile Name=\u0026quot;$PROJECT-ec2-profile\u0026quot; \\ --metadata-options HttpTokens=required \\ --tag-specifications \u0026quot;ResourceType=instance,Tags=[{Key=Name,Value=$PROJECT-app}]\u0026quot; \\ --query 'Instances[0].InstanceId' --output text)\u0026quot; aws ec2 wait instance-status-ok --instance-ids \u0026quot;$INSTANCE_ID\u0026quot; 3. Check that it is managed aws ssm describe-instance-information \\ --filters \u0026quot;Key=InstanceIds,Values=$INSTANCE_ID\u0026quot; \\ --query 'InstanceInformationList[].[PingStatus,PlatformName]' --output table Wait until the status is Online. It can take a few minutes.\nTODO · The instance shown as Online in Systems Manager\nstatic/images/5-workshop/04-managed-node.png 4. Open a session aws ssm start-session --target \u0026quot;$INSTANCE_ID\u0026quot; Run whoami, then exit.\nTODO · A Session Manager shell on the instance\nstatic/images/5-workshop/05-session-manager.png 5. Run a command remotely COMMAND_ID=\u0026quot;$(aws ssm send-command --instance-ids \u0026quot;$INSTANCE_ID\u0026quot; \\ --document-name AWS-RunShellScript \\ --parameters 'commands=[\u0026quot;uptime\u0026quot;,\u0026quot;df -h /\u0026quot;]' \\ --query Command.CommandId --output text)\u0026quot; aws ssm wait command-executed --command-id \u0026quot;$COMMAND_ID\u0026quot; --instance-id \u0026quot;$INSTANCE_ID\u0026quot; aws ssm get-command-invocation --command-id \u0026quot;$COMMAND_ID\u0026quot; --instance-id \u0026quot;$INSTANCE_ID\u0026quot; \\ --query '[Status,StandardOutputContent]' --output text 6. Store a configuration value aws ssm put-parameter --name /gamepulse/workshop/demo --type SecureString \\ --value \u0026quot;$(openssl rand -hex 16)\u0026quot; aws ssm get-parameter --name /gamepulse/workshop/demo \\ --query 'Parameter.[Name,Type,Version]' --output table The second command does not decrypt the value, so nothing sensitive is printed.\nAmazonSSMManagedInstanceCore lets the instance read parameters across the account. For production, use a custom policy limited to the application\u0026rsquo;s own path, such as /gamepulse/prod/*.\nOptional: reach a private database If your VPC already has an RDS database that accepts the application\u0026rsquo;s security group, this forwards a local port to it through the instance:\naws ssm start-session --target \u0026quot;$INSTANCE_ID\u0026quot; \\ --document-name AWS-StartPortForwardingSessionToRemoteHost \\ --parameters '{\u0026quot;host\u0026quot;:[\u0026quot;\u0026lt;RDS_ENDPOINT\u0026gt;\u0026quot;],\u0026quot;portNumber\u0026quot;:[\u0026quot;5432\u0026quot;],\u0026quot;localPortNumber\u0026quot;:[\u0026quot;15432\u0026quot;]}' "
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-04/",
+	"title": "Week 4",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/5-workshop/5-sts/",
+	"title": "STS",
+	"tags": [],
+	"description": "",
+	"content": "AWS STS issues credentials that expire. A leaked temporary credential stops working by itself, unlike a permanent access key.\n1. See who you are The sed part hides the account ID.\naws sts get-caller-identity --query Arn --output text | sed -E 's/[0-9]{12}/************/' 2. See who the instance is COMMAND_ID=\u0026quot;$(aws ssm send-command --instance-ids \u0026quot;$INSTANCE_ID\u0026quot; \\ --document-name AWS-RunShellScript \\ --parameters 'commands=[\u0026quot;aws sts get-caller-identity --query Arn --output text\u0026quot;]' \\ --query Command.CommandId --output text)\u0026quot; aws ssm wait command-executed --command-id \u0026quot;$COMMAND_ID\u0026quot; --instance-id \u0026quot;$INSTANCE_ID\u0026quot; aws ssm get-command-invocation --command-id \u0026quot;$COMMAND_ID\u0026quot; --instance-id \u0026quot;$INSTANCE_ID\u0026quot; \\ --query StandardOutputContent --output text | sed -E 's/[0-9]{12}/************/' The result contains assumed-role/gamepulse-workshop-ec2-role. The instance received temporary credentials from its role, and no key was copied to it.\n3. Create a read-only role ACCOUNT_ID=\u0026quot;$(aws sts get-caller-identity --query Account --output text)\u0026quot; cat \u0026gt; viewer-trust.json \u0026lt;\u0026lt;EOF { \u0026quot;Version\u0026quot;: \u0026quot;2012-10-17\u0026quot;, \u0026quot;Statement\u0026quot;: [{ \u0026quot;Effect\u0026quot;: \u0026quot;Allow\u0026quot;, \u0026quot;Principal\u0026quot;: { \u0026quot;AWS\u0026quot;: \u0026quot;arn:aws:iam::${ACCOUNT_ID}:root\u0026quot; }, \u0026quot;Action\u0026quot;: \u0026quot;sts:AssumeRole\u0026quot; }] } EOF cat \u0026gt; viewer-policy.json \u0026lt;\u0026lt;'EOF' { \u0026quot;Version\u0026quot;: \u0026quot;2012-10-17\u0026quot;, \u0026quot;Statement\u0026quot;: [{ \u0026quot;Effect\u0026quot;: \u0026quot;Allow\u0026quot;, \u0026quot;Action\u0026quot;: [\u0026quot;ec2:DescribeVpcs\u0026quot;, \u0026quot;ec2:DescribeSubnets\u0026quot;, \u0026quot;ec2:DescribeSecurityGroups\u0026quot;], \u0026quot;Resource\u0026quot;: \u0026quot;*\u0026quot; }] } EOF aws iam create-role --role-name \u0026quot;$PROJECT-viewer\u0026quot; \\ --assume-role-policy-document file://viewer-trust.json aws iam put-role-policy --role-name \u0026quot;$PROJECT-viewer\u0026quot; \\ --policy-name network-read-only --policy-document file://viewer-policy.json rm viewer-trust.json sleep 15 Here root in the trust policy means the whole account, not the root user. Callers still need their own permission to use sts:AssumeRole.\n4. Use the role for 15 minutes The parentheses run everything in a subshell, so the temporary credentials disappear when it ends.\n( CREDS=\u0026quot;$(aws sts assume-role \\ --role-arn \u0026quot;arn:aws:iam::${ACCOUNT_ID}:role/$PROJECT-viewer\u0026quot; \\ --role-session-name workshop --duration-seconds 900 \\ --query 'Credentials.[AccessKeyId,SecretAccessKey,SessionToken]' --output text)\u0026quot; read -r AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN \u0026lt;\u0026lt;\u0026lt; \u0026quot;$CREDS\u0026quot; export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN echo \u0026quot;Allowed:\u0026quot; aws ec2 describe-vpcs --vpc-ids \u0026quot;$VPC_ID\u0026quot; --query 'Vpcs[].State' --output text echo \u0026quot;Denied:\u0026quot; aws ec2 create-vpc --cidr-block \u0026quot;$VPC_CIDR\u0026quot; --dry-run 2\u0026gt;\u0026amp;1 | grep -o UnauthorizedOperation ) The first call prints available. The second prints UnauthorizedOperation, because the role can read the network but not change it.\nTODO · Allowed and denied calls with the temporary role\nstatic/images/5-workshop/06-sts-assume-role.png How GamePulse uses this for deployment GitHub Actions can exchange its own identity token for AWS credentials through STS. This trust policy allows only the main branch of one repository. It is shown for explanation and is not created in this workshop.\n{ \u0026quot;Version\u0026quot;: \u0026quot;2012-10-17\u0026quot;, \u0026quot;Statement\u0026quot;: [{ \u0026quot;Effect\u0026quot;: \u0026quot;Allow\u0026quot;, \u0026quot;Principal\u0026quot;: { \u0026quot;Federated\u0026quot;: \u0026quot;arn:aws:iam::\u0026lt;ACCOUNT_ID\u0026gt;:oidc-provider/token.actions.githubusercontent.com\u0026quot; }, \u0026quot;Action\u0026quot;: \u0026quot;sts:AssumeRoleWithWebIdentity\u0026quot;, \u0026quot;Condition\u0026quot;: { \u0026quot;StringEquals\u0026quot;: { \u0026quot;token.actions.githubusercontent.com:aud\u0026quot;: \u0026quot;sts.amazonaws.com\u0026quot;, \u0026quot;token.actions.githubusercontent.com:sub\u0026quot;: \u0026quot;repo:\u0026lt;OWNER\u0026gt;/\u0026lt;REPOSITORY\u0026gt;:ref:refs/heads/main\u0026quot; } } }] } "
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-05/",
+	"title": "Week 5",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/5-workshop/",
+	"title": "Workshop",
+	"tags": [],
+	"description": "",
+	"content": "Secure Networking and Access for GamePulse on AWS This workshop builds a small version of the GamePulse network in the Sydney region. The server can be managed without SSH, and access uses temporary credentials.\nIntroduction Prerequisites VPC Systems Manager STS Verification Clean up "
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/6-self-assessment/",
+	"title": "Self-Assessment",
+	"tags": [],
+	"description": "",
+	"content": "The ratings and evidence are for me to complete personally.\nArea What it covers Rating Evidence Data engineering Pipeline, dbt models, data tests TODO TODO Backend development analytics-service API TODO TODO AWS VPC, STS, Systems Manager TODO TODO Problem solving Finding and fixing faults TODO TODO Teamwork Handoffs, communication, shared conventions TODO TODO Time management Planning and meeting deadlines TODO TODO Documentation Clear, usable technical writing TODO TODO Strengths TODO\nAreas to improve TODO\nNext steps TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/5-workshop/6-verification/",
+	"title": "Verification",
+	"tags": [],
+	"description": "",
+	"content": "Commands Internet routes. Counts the default routes in each route table.\naws ec2 describe-route-tables --route-table-ids \u0026quot;$PUBLIC_RT\u0026quot; \u0026quot;$PRIVATE_RT\u0026quot; \\ --query \u0026quot;RouteTables[].[Tags[?Key=='Name']|[0].Value, length(Routes[?DestinationCidrBlock=='0.0.0.0/0'])]\u0026quot; \\ --output table Open ports. Lists the inbound ports and source groups.\naws ec2 describe-security-groups --group-ids \u0026quot;$APP_SG\u0026quot; \u0026quot;$DB_SG\u0026quot; \\ --query 'SecurityGroups[].[GroupName, IpPermissions[].FromPort, IpPermissions[].UserIdGroupPairs[].GroupId]' \\ --output json Instance settings. Shows the SSH key name and the metadata setting.\naws ec2 describe-instances --instance-ids \u0026quot;$INSTANCE_ID\u0026quot; \\ --query 'Reservations[].Instances[].[KeyName, MetadataOptions.HttpTokens]' --output text Checklist Check Expected Actual Public route table 1 default route TODO Private route table 0 default routes TODO Application security group Ports 80 and 443 only TODO Database security group Port 5432, from the application group only TODO SSH key pair None TODO Instance metadata required TODO Systems Manager status (5.4) Online TODO Instance identity (5.5) assumed-role/gamepulse-workshop-ec2-role TODO Temporary role, read (5.5) available TODO Temporary role, change (5.5) UnauthorizedOperation TODO TODO · Output of the verification commands\nstatic/images/5-workshop/07-verification.png "
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-06/",
+	"title": "Week 6",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/5-workshop/7-clean-up/",
+	"title": "Clean up",
+	"tags": [],
+	"description": "",
+	"content": "Delete the resources in this order, because later items depend on earlier ones.\n1. Instance and parameter aws ec2 terminate-instances --instance-ids \u0026quot;$INSTANCE_ID\u0026quot; aws ec2 wait instance-terminated --instance-ids \u0026quot;$INSTANCE_ID\u0026quot; aws ssm delete-parameter --name /gamepulse/workshop/demo 2. Network aws ec2 delete-security-group --group-id \u0026quot;$DB_SG\u0026quot; aws ec2 delete-security-group --group-id \u0026quot;$APP_SG\u0026quot; for SUBNET in \u0026quot;$PUBLIC_SUBNET\u0026quot; \u0026quot;$PRIVATE_SUBNET_A\u0026quot; \u0026quot;$PRIVATE_SUBNET_B\u0026quot;; do aws ec2 delete-subnet --subnet-id \u0026quot;$SUBNET\u0026quot; done aws ec2 delete-route-table --route-table-id \u0026quot;$PUBLIC_RT\u0026quot; aws ec2 delete-route-table --route-table-id \u0026quot;$PRIVATE_RT\u0026quot; aws ec2 detach-internet-gateway --internet-gateway-id \u0026quot;$IGW_ID\u0026quot; --vpc-id \u0026quot;$VPC_ID\u0026quot; aws ec2 delete-internet-gateway --internet-gateway-id \u0026quot;$IGW_ID\u0026quot; aws ec2 delete-vpc --vpc-id \u0026quot;$VPC_ID\u0026quot; 3. IAM roles aws iam remove-role-from-instance-profile \\ --instance-profile-name \u0026quot;$PROJECT-ec2-profile\u0026quot; --role-name \u0026quot;$PROJECT-ec2-role\u0026quot; aws iam delete-instance-profile --instance-profile-name \u0026quot;$PROJECT-ec2-profile\u0026quot; aws iam detach-role-policy --role-name \u0026quot;$PROJECT-ec2-role\u0026quot; \\ --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore aws iam delete-role --role-name \u0026quot;$PROJECT-ec2-role\u0026quot; aws iam delete-role-policy --role-name \u0026quot;$PROJECT-viewer\u0026quot; --policy-name network-read-only aws iam delete-role --role-name \u0026quot;$PROJECT-viewer\u0026quot; 4. Confirm aws ec2 describe-vpcs --filters \u0026quot;Name=tag:Name,Values=$PROJECT-vpc\u0026quot; --query 'length(Vpcs)' aws ec2 describe-instances \\ --filters \u0026quot;Name=tag:Name,Values=$PROJECT-app\u0026quot; \\ \u0026quot;Name=instance-state-name,Values=pending,running,stopping,stopped\u0026quot; \\ --query 'length(Reservations)' aws iam list-roles --query \u0026quot;length(Roles[?starts_with(RoleName, '$PROJECT')])\u0026quot; rm -f ec2-trust.json viewer-policy.json ~/gamepulse-workshop.vars All three counts should be 0. If a deletion fails with DependencyViolation, wait a minute and run it again. Run the last line only when everything is gone, because it deletes the saved resource IDs.\nTODO · No workshop resources left\nstatic/images/5-workshop/08-clean-up.png "
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/7-sharing-and-feedback/",
+	"title": "Sharing and Feedback",
+	"tags": [],
+	"description": "",
+	"content": "Sharing The most useful thing I learned: TODO The hardest part and how I handled it: TODO What I would do differently: TODO Feedback Working environment: TODO Mentor and team support: TODO How well the work matched my studies: TODO Suggestions for the programme: TODO "
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-07/",
+	"title": "Week 7",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-08/",
+	"title": "Week 8",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-09/",
+	"title": "Week 9",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-10/",
+	"title": "Week 10",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-11/",
+	"title": "Week 11",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-12/",
+	"title": "Week 12",
+	"tags": [],
+	"description": "",
+	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+},
+{
+	"uri": "https://b1dit.github.io/gamepulse-internship-report/",
+	"title": "Internship Report",
+	"tags": [],
+	"description": "",
+	"content": "Internship Report Project: GamePulse, a data platform for the PC game market\nStudent information Field Details Full name TODO University TODO Major / class TODO Internship company TODO Internship position TODO Internship period TODO About the project GamePulse collects PC game data from several public sources and turns it into prices, player counts and review metrics that can be explored by game, by genre and over time. It is a four-person project hosted in the AWS Sydney region (ap-southeast-2).\nMy part covers:\nData: the collection pipeline, the dbt transformations, the analytics-service API and the dashboard. AWS: VPC networking, AWS STS and AWS Systems Manager. Report contents Worklog Proposal Blogs Posted Events Participated Workshop Self-Assessment Sharing and Feedback "
+}]

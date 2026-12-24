@@ -1,0 +1,37 @@
+baseURL = "https://b1dit.github.io/gamepulse-internship-report/"
+theme = "hugo-theme-learn"
+publishDir = "docs"
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+  home = ["HTML", "JSON"]
+  section = ["HTML"]
+
+[params]
+  themeVariant = "blue"
+  custom_css = ["css/custom.css"]
+  disableAssetsBusting = true
+  disableInlineCopyToClipBoard = true
+
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.highlight]
+  codeFences = false
+
+[languages.en]
+  title = "GamePulse Internship Report"
+  label = "English"
+  weight = 1
+  [languages.en.params]
+    landingPageName = "<i class='fas fa-home'></i> Home"
+    description = "Internship report: GamePulse, a PC game data platform"
+
+[languages.vi]
+  title = "Báo cáo thực tập GamePulse"
+  label = "Tiếng Việt"
+  weight = 2
+  [languages.vi.params]
+    landingPageName = "<i class='fas fa-home'></i> Trang chủ"
+    description = "Báo cáo thực tập: GamePulse, nền tảng dữ liệu game PC"

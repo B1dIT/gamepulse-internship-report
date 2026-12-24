@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.173.0">
+    <meta name="description" content="Internship report: GamePulse, a PC game data platform">
+
+
+    <link rel="icon" href="/gamepulse-internship-report/images/favicon.png" type="image/png">
+
+    <title>Systems Manager :: GamePulse Internship Report</title>
+
+    
+    <link href="/gamepulse-internship-report/css/nucleus.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/fontawesome-all.min.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/hybrid.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/featherlight.min.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/perfect-scrollbar.min.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/auto-complete.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/atom-one-dark-reasonable.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/theme.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/tabs.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/hugo-theme.css" rel="stylesheet">
+    
+    <link href="/gamepulse-internship-report/css/theme-blue.css" rel="stylesheet">
+    
+    <link href="/gamepulse-internship-report/css/custom.css" rel="stylesheet">
+
+    <script src="/gamepulse-internship-report/js/jquery-3.3.1.min.js"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+        :not(pre) > code + span.copy-to-clipboard {
+            display: none;
+        }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="/gamepulse-internship-report/5-workshop/4-systems-manager/">
+    <nav id="sidebar" class="">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" class="site-logo" href="/gamepulse-internship-report/">
+  <span class="site-logo-name">GamePulse</span>
+  <span class="site-logo-sub">Internship Report</span>
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Search...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="/gamepulse-internship-report/js/lunr.min.js"></script>
+<script type="text/javascript" src="/gamepulse-internship-report/js/auto-complete.js"></script>
+<script type="text/javascript">
+    var baseurl = "https:\/\/b1dit.github.io\/gamepulse-internship-report\/";
+</script>
+<script type="text/javascript" src="/gamepulse-internship-report/js/search.js"></script>
+
+    
+  </div>
+  
+    <section id="homelinks">
+      <ul>
+        <li>
+            <a class="padding" href='/gamepulse-internship-report/'><i class='fas fa-home'></i> Home</a>
+        </li>
+      </ul>
+    </section>
+  
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/" title="Worklog" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/">
+          <b>1.</b> Worklog
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-01/" title="Week 1" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-01/">
+          <b>1.1.</b> Week 1
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-02/" title="Week 2" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-02/">
+          <b>1.2.</b> Week 2
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-03/" title="Week 3" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-03/">
+          <b>1.3.</b> Week 3
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-04/" title="Week 4" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-04/">
+          <b>1.4.</b> Week 4
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-05/" title="Week 5" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-05/">
+          <b>1.5.</b> Week 5
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-06/" title="Week 6" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-06/">
+          <b>1.6.</b> Week 6
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-07/" title="Week 7" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-07/">
+          <b>1.7.</b> Week 7
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-08/" title="Week 8" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-08/">
+          <b>1.8.</b> Week 8
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-09/" title="Week 9" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-09/">
+          <b>1.9.</b> Week 9
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-10/" title="Week 10" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-10/">
+          <b>1.10.</b> Week 10
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-11/" title="Week 11" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-11/">
+          <b>1.11.</b> Week 11
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/1-worklog/week-12/">
+          <b>1.12.</b> Week 12
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/2-proposal/" title="Proposal" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/2-proposal/">
+          <b>2.</b> Proposal
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/" title="Blogs Posted" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/3-blogs-posted/">
+          <b>3.</b> Blogs Posted
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-1/" title="Blog 1" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/3-blogs-posted/blog-1/">
+          <b>3.1.</b> Blog 1
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-2/" title="Blog 2" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/3-blogs-posted/blog-2/">
+          <b>3.2.</b> Blog 2
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-3/" title="Blog 3" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/3-blogs-posted/blog-3/">
+          <b>3.3.</b> Blog 3
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/4-events-participated/" title="Events Participated" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/4-events-participated/">
+          <b>4.</b> Events Participated
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-1/" title="Event 1" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/4-events-participated/event-1/">
+          <b>4.1.</b> Event 1
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-2/" title="Event 2" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/4-events-participated/event-2/">
+          <b>4.2.</b> Event 2
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/5-workshop/" title="Workshop" class="dd-item
+        parent
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/5-workshop/">
+          <b>5.</b> Workshop
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/5-workshop/1-introduction/" title="Introduction" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/5-workshop/1-introduction/">
+          <b>5.1.</b> Introduction
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/5-workshop/2-prerequisites/" title="Prerequisites" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/5-workshop/2-prerequisites/">
+          <b>5.2.</b> Prerequisites
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/5-workshop/3-vpc/" title="VPC" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/5-workshop/3-vpc/">
+          <b>5.3.</b> VPC
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/5-workshop/4-systems-manager/" title="Systems Manager" class="dd-item
+        
+        active
+        
+        ">
+      <a href="/gamepulse-internship-report/5-workshop/4-systems-manager/">
+          <b>5.4.</b> Systems Manager
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/5-workshop/5-sts/" title="STS" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/5-workshop/5-sts/">
+          <b>5.5.</b> STS
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/5-workshop/6-verification/" title="Verification" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/5-workshop/6-verification/">
+          <b>5.6.</b> Verification
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/5-workshop/7-clean-up/" title="Clean up" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/5-workshop/7-clean-up/">
+          <b>5.7.</b> Clean up
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/6-self-assessment/" title="Self-Assessment" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/6-self-assessment/">
+          <b>6.</b> Self-Assessment
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/7-sharing-and-feedback/" title="Sharing and Feedback" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/7-sharing-and-feedback/">
+          <b>7.</b> Sharing and Feedback
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+        
+    </ul>
+
+    
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+            <option value="/gamepulse-internship-report/5-workshop/4-systems-manager/" selected>English</option>
+          
+            <option value="/gamepulse-internship-report/vi/5-workshop/4-systems-manager/">Tiếng Việt</option>
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <p>Hugo · <a href="https://github.com/matcornic/hugo-theme-learn">Learn theme</a></p>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='/gamepulse-internship-report/'>Internship Report</a> > <a href='/gamepulse-internship-report/5-workshop/'>Workshop</a> > Systems Manager
+          
+        
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#1-create-the-instance-role">1. Create the instance role</a></li>
+    <li><a href="#2-launch-the-instance">2. Launch the instance</a></li>
+    <li><a href="#3-check-that-it-is-managed">3. Check that it is managed</a></li>
+    <li><a href="#4-open-a-session">4. Open a session</a></li>
+    <li><a href="#5-run-a-command-remotely">5. Run a command remotely</a></li>
+    <li><a href="#6-store-a-configuration-value">6. Store a configuration value</a></li>
+    <li><a href="#optional-reach-a-private-database">Optional: reach a private database</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Systems Manager
+            </h1>
+          
+
+        
+
+
+
+	<p>The Systems Manager agent on the instance makes an outbound HTTPS connection to AWS. No inbound port is needed.</p>
+<h2 id="1-create-the-instance-role">1. Create the instance role</h2>
+<pre><code class="language-bash">cat &gt; ec2-trust.json &lt;&lt;'EOF'
+{
+  &quot;Version&quot;: &quot;2012-10-17&quot;,
+  &quot;Statement&quot;: [{
+    &quot;Effect&quot;: &quot;Allow&quot;,
+    &quot;Principal&quot;: { &quot;Service&quot;: &quot;ec2.amazonaws.com&quot; },
+    &quot;Action&quot;: &quot;sts:AssumeRole&quot;
+  }]
+}
+EOF
+
+aws iam create-role --role-name &quot;$PROJECT-ec2-role&quot; \
+  --assume-role-policy-document file://ec2-trust.json
+aws iam attach-role-policy --role-name &quot;$PROJECT-ec2-role&quot; \
+  --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+aws iam create-instance-profile --instance-profile-name &quot;$PROJECT-ec2-profile&quot;
+aws iam add-role-to-instance-profile \
+  --instance-profile-name &quot;$PROJECT-ec2-profile&quot; --role-name &quot;$PROJECT-ec2-role&quot;
+aws iam wait instance-profile-exists --instance-profile-name &quot;$PROJECT-ec2-profile&quot;
+sleep 15
+</code></pre>
+<p>The short pause gives IAM time to make the new profile available to EC2.</p>
+<h2 id="2-launch-the-instance">2. Launch the instance</h2>
+<p>Amazon Linux 2023 includes the agent. The instance has no SSH key pair and requires IMDSv2.</p>
+<pre><code class="language-bash">save INSTANCE_ID &quot;$(aws ec2 run-instances \
+  --image-id resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 \
+  --instance-type t3.micro \
+  --subnet-id &quot;$PUBLIC_SUBNET&quot; --associate-public-ip-address \
+  --security-group-ids &quot;$APP_SG&quot; \
+  --iam-instance-profile Name=&quot;$PROJECT-ec2-profile&quot; \
+  --metadata-options HttpTokens=required \
+  --tag-specifications &quot;ResourceType=instance,Tags=[{Key=Name,Value=$PROJECT-app}]&quot; \
+  --query 'Instances[0].InstanceId' --output text)&quot;
+
+aws ec2 wait instance-status-ok --instance-ids &quot;$INSTANCE_ID&quot;
+</code></pre>
+<h2 id="3-check-that-it-is-managed">3. Check that it is managed</h2>
+<pre><code class="language-bash">aws ssm describe-instance-information \
+  --filters &quot;Key=InstanceIds,Values=$INSTANCE_ID&quot; \
+  --query 'InstanceInformationList[].[PingStatus,PlatformName]' --output table
+</code></pre>
+<p>Wait until the status is <code>Online</code>. It can take a few minutes.</p>
+<div class="shot-todo"><strong>TODO</strong> · The instance shown as Online in Systems Manager<br><code>static/images/5-workshop/04-managed-node.png</code></div>
+<h2 id="4-open-a-session">4. Open a session</h2>
+<pre><code class="language-bash">aws ssm start-session --target &quot;$INSTANCE_ID&quot;
+</code></pre>
+<p>Run <code>whoami</code>, then <code>exit</code>.</p>
+<div class="shot-todo"><strong>TODO</strong> · A Session Manager shell on the instance<br><code>static/images/5-workshop/05-session-manager.png</code></div>
+<h2 id="5-run-a-command-remotely">5. Run a command remotely</h2>
+<pre><code class="language-bash">COMMAND_ID=&quot;$(aws ssm send-command --instance-ids &quot;$INSTANCE_ID&quot; \
+  --document-name AWS-RunShellScript \
+  --parameters 'commands=[&quot;uptime&quot;,&quot;df -h /&quot;]' \
+  --query Command.CommandId --output text)&quot;
+
+aws ssm wait command-executed --command-id &quot;$COMMAND_ID&quot; --instance-id &quot;$INSTANCE_ID&quot;
+aws ssm get-command-invocation --command-id &quot;$COMMAND_ID&quot; --instance-id &quot;$INSTANCE_ID&quot; \
+  --query '[Status,StandardOutputContent]' --output text
+</code></pre>
+<h2 id="6-store-a-configuration-value">6. Store a configuration value</h2>
+<pre><code class="language-bash">aws ssm put-parameter --name /gamepulse/workshop/demo --type SecureString \
+  --value &quot;$(openssl rand -hex 16)&quot;
+
+aws ssm get-parameter --name /gamepulse/workshop/demo \
+  --query 'Parameter.[Name,Type,Version]' --output table
+</code></pre>
+<p>The second command does not decrypt the value, so nothing sensitive is printed.</p>
+
+<div class="notices note" ><p><code>AmazonSSMManagedInstanceCore</code> lets the instance read parameters across the account. For production, use a custom policy limited to the application&rsquo;s own path, such as <code>/gamepulse/prod/*</code>.</p>
+</div>
+
+<h2 id="optional-reach-a-private-database">Optional: reach a private database</h2>
+<p>If your VPC already has an RDS database that accepts the application&rsquo;s security group, this forwards a local port to it through the instance:</p>
+<pre><code class="language-bash">aws ssm start-session --target &quot;$INSTANCE_ID&quot; \
+  --document-name AWS-StartPortForwardingSessionToRemoteHost \
+  --parameters '{&quot;host&quot;:[&quot;&lt;RDS_ENDPOINT&gt;&quot;],&quot;portNumber&quot;:[&quot;5432&quot;],&quot;localPortNumber&quot;:[&quot;15432&quot;]}'
+</code></pre>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div>
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/gamepulse-internship-report/5-workshop/3-vpc/" title="VPC"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/gamepulse-internship-report/5-workshop/5-sts/" title="STS" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/gamepulse-internship-report/js/clipboard.min.js"></script>
+    <script src="/gamepulse-internship-report/js/perfect-scrollbar.min.js"></script>
+    <script src="/gamepulse-internship-report/js/perfect-scrollbar.jquery.min.js"></script>
+    <script src="/gamepulse-internship-report/js/jquery.sticky.js"></script>
+    <script src="/gamepulse-internship-report/js/featherlight.min.js"></script>
+    <script src="/gamepulse-internship-report/js/highlight.pack.js"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/gamepulse-internship-report/js/modernizr.custom-3.6.0.js"></script>
+    <script src="/gamepulse-internship-report/js/learn.js"></script>
+    <script src="/gamepulse-internship-report/js/hugo-learn.js"></script>
+    
+        
+            <script src="/gamepulse-internship-report/mermaid/mermaid.js"></script>
+        
+        <script>
+            mermaid.initialize({ startOnLoad: true });
+        </script>
+    
+    
+
+  </body>
+</html>
