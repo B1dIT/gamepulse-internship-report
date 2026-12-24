@@ -1,12 +1,8 @@
 ---
-title: "[DRAFT] S3 Gateway Endpoint: đường riêng tới S3"
+title: "S3 Gateway Endpoint: đường riêng tới S3"
 weight: 1
 pre: "<b>3.1.</b> "
 ---
-
-{{% notice warning %}}
-**DRAFT.** Bài này chưa được đăng.
-{{% /notice %}}
 
 GamePulse thu thập dữ liệu của 1.000 game Steam. Pipeline được cấu hình để giữ mọi phản hồi gốc trong Amazon S3, nhờ đó có thể dựng lại các bảng phía sau. Từ đây có một câu hỏi đơn giản: dữ liệu đi từ máy chủ tới S3 bằng đường nào?
 

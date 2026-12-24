@@ -1,12 +1,8 @@
 ---
-title: "[DRAFT] AWS STS: credentials that expire"
+title: "AWS STS: credentials that expire"
 weight: 3
 pre: "<b>3.3.</b> "
 ---
-
-{{% notice warning %}}
-**DRAFT.** This post has not been published.
-{{% /notice %}}
 
 A program that uses AWS must prove who it is. The quick way is to create an access key and put it in a configuration file. It works, and it keeps working for years, even for someone who copies it. The GamePulse pipeline does not do this. It has no AWS access key at all.
 

@@ -124,7 +124,7 @@ Thời gian thực tập từ 17/10/2026 đến 01/01/2027. Các ngày đến 21
 
 Nhóm làm việc trong khoảng 200 USD AWS credit. AWS Budgets gửi thông báo, nhưng không tự dừng chi phí.
 
-**Đây là ước tính, không phải hoá đơn.** Số lượng lấy từ bản ước tính nhóm lập bằng AWS Pricing Calculator ngày 19/12/2026, đăng trong [báo cáo của trưởng nhóm](https://kaymeo.github.io/GamePulse-FCAJ-Report/vi/2-proposal/). Em đã đối chiếu các đơn giá dưới đây với bảng giá công khai của AWS tại Sydney ngày 24/12/2026. Một tháng tính 730 giờ, chưa trừ credit và chưa gồm thuế.
+**Đây là ước tính, không phải hoá đơn.** Số lượng lấy từ bản ước tính nhóm lập bằng AWS Pricing Calculator ngày 19/12/2026, đăng trong [báo cáo của trưởng nhóm](https://kaymeo.github.io/GamePulse-FCAJ-Report/vi/2-proposal/). Đơn giá là giá công khai của AWS tại Sydney. Một tháng tính 730 giờ, chưa trừ credit và chưa gồm thuế.
 
 | Hạng mục | Số lượng | Đơn giá (USD) | Mỗi tháng (USD) |
 |---|---|---|---|

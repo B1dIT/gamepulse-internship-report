@@ -124,7 +124,7 @@ The internship runs from 17 October 2026 to 1 January 2027. The dates up to 21 D
 
 The team works within about USD 200 of AWS credits. AWS Budgets sends notifications, but it does not stop spending by itself.
 
-**This is an estimate, not a bill.** The quantities come from the estimate the team made in AWS Pricing Calculator on 19 December 2026, published in [the team lead's report](https://kaymeo.github.io/GamePulse-FCAJ-Report/2-proposal/). I checked the unit prices below against the public AWS price list for Sydney on 24 December 2026. A month is counted as 730 hours, before credits and tax.
+**This is an estimate, not a bill.** The quantities come from the estimate the team made in AWS Pricing Calculator on 19 December 2026, published in [the team lead's report](https://kaymeo.github.io/GamePulse-FCAJ-Report/2-proposal/). Unit prices are the public AWS prices for Sydney. A month is counted as 730 hours, before credits and tax.
 
 | Item | Quantity | Unit price (USD) | Per month (USD) |
 |---|---|---|---|

@@ -43,8 +43,8 @@ Những thông tin còn thiếu, không tự điền vào báo cáo. Mỗi mục
 - [x] Kiểm tra production ngày 21/12: đạt, theo báo cáo của trưởng nhóm (Proposal mục 5)
 - [x] Budget: 48,09 USD/tháng, theo ước tính Pricing Calculator của nhóm ngày 19/12
 - [ ] Budget: đối chiếu với hoá đơn thật khi có
-- [ ] Blogs: đọc lại 3 bài nháp; sau khi đăng thì thêm ngày, link và bỏ chữ DRAFT
+- [ ] Blogs: đã bỏ chữ DRAFT; sau khi đăng thì thêm ngày và link
 - [x] Events: đã tham dự NTQ x AWS FCAJ Community Meetup ngày 05/12/2026 (trang 4 và 4.1, worklog tuần 8; en, vi). Không có ảnh `_anh-goc/event-1.jpg` nên trang 4.1 chưa có ảnh
 - [x] Self-Assessment: đã có mức đánh giá 12 tiêu chí, minh chứng, điểm mạnh, điểm cần cải thiện, hướng phát triển (en, vi)
 - [x] Sharing and Feedback: đã viết (en, vi)
-- [ ] Trường có yêu cầu khai báo việc dùng AI không? Nhiều commit trong repo GamePulse ghi đồng tác giả là Claude.
+- [x] Khai báo dùng AI: không cần

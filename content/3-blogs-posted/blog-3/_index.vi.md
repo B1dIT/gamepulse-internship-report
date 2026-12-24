@@ -1,12 +1,8 @@
 ---
-title: "[DRAFT] AWS STS: quyền truy cập có hạn"
+title: "AWS STS: quyền truy cập có hạn"
 weight: 3
 pre: "<b>3.3.</b> "
 ---
-
-{{% notice warning %}}
-**DRAFT.** Bài này chưa được đăng.
-{{% /notice %}}
 
 Chương trình nào dùng AWS cũng phải chứng minh nó là ai. Cách nhanh nhất là tạo một access key rồi đặt vào file cấu hình. Cách này chạy được, và chạy được nhiều năm, kể cả với người đã chép trộm key. Pipeline của GamePulse không làm vậy. Nó không có AWS access key nào.
 

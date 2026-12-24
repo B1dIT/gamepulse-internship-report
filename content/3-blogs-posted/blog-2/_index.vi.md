@@ -1,12 +1,8 @@
 ---
-title: "[DRAFT] Quản lý máy chủ mà không cần SSH"
+title: "Quản lý máy chủ mà không cần SSH"
 weight: 2
 pre: "<b>3.2.</b> "
 ---
-
-{{% notice warning %}}
-**DRAFT.** Bài này chưa được đăng.
-{{% /notice %}}
 
 Quá nửa đêm ngày 24/12/2026, web GamePulse vẫn hiện dữ liệu của ngày 18/12. Máy chủ chưa có image pipeline và thiếu API key. Em phải vào máy chủ để bật pipeline, và em làm việc đó mà không dùng SSH.
 

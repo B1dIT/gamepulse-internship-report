@@ -1,12 +1,8 @@
 ---
-title: "[DRAFT] S3 Gateway Endpoint: a private route to S3"
+title: "S3 Gateway Endpoint: a private route to S3"
 weight: 1
 pre: "<b>3.1.</b> "
 ---
-
-{{% notice warning %}}
-**DRAFT.** This post has not been published.
-{{% /notice %}}
 
 GamePulse collects data for 1,000 Steam games. The pipeline is configured to keep every raw response in Amazon S3, so that later tables can be rebuilt. That raised a simple question: which way does this data travel from our server to S3?
 

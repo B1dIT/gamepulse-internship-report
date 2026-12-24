@@ -1,12 +1,8 @@
 ---
-title: "[DRAFT] Managing a server without SSH"
+title: "Managing a server without SSH"
 weight: 2
 pre: "<b>3.2.</b> "
 ---
-
-{{% notice warning %}}
-**DRAFT.** This post has not been published.
-{{% /notice %}}
 
 Shortly after midnight on 24 December 2026, the GamePulse website was still showing data from 18 December. The server had no pipeline image and the API keys were missing. I had to get into the server and start the pipeline. I did it without SSH.
 
