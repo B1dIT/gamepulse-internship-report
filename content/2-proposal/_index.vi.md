@@ -104,7 +104,7 @@ Phần [workshop]({{< relref "/5-workshop" >}}) hướng dẫn từng bước c�
 
 ## 5. Tiến độ
 
-Thời gian thực tập từ 17/10/2026 đến 01/01/2027. Các ngày đến 21/12 lấy từ lịch sử Git; ngày 24/12 là việc em làm trên AWS.
+Thời gian thực tập từ 17/10/2026 đến 01/01/2027. Các ngày đến 21/12 lấy từ lịch sử Git; ngày 24/12 là việc em làm trên AWS. Kết quả thử đăng nhập, HTTPS, Athena và kiểm tra production lấy từ [báo cáo của trưởng nhóm](https://kaymeo.github.io/GamePulse-FCAJ-Report/vi/5-workshop/5.7-verification/).
 
 | Ngày | Cột mốc | Trạng thái |
 |---|---|---|
@@ -113,30 +113,37 @@ Thời gian thực tập từ 17/10/2026 đến 01/01/2027. Các ngày đến 21
 | 15/12/2026 | Thiết lập container, CI/CD, chính sách IAM đầu tiên | Xong |
 | 17/12/2026 | Pipeline, model dbt, analytics-service | Xong |
 | 18/12/2026 | Bàn giao dữ liệu; gộp phần dữ liệu vào nhánh integration | Xong |
-| 19/12/2026 | Thêm workflow thử đăng nhập từ GitHub vào AWS | Đã thêm; kết quả TODO |
+| 19/12/2026 | Thêm workflow thử đăng nhập từ GitHub vào AWS | Đạt: GitHub nhận được quyền tạm thời của AWS. Luồng triển khai chính vẫn dùng SSH |
+| 21/12/2026 | Bật HTTPS bằng Caddy và Let's Encrypt; dùng Athena truy vấn bản chụp dữ liệu 1.000 game trong S3 | Xong; bản chụp được xuất bằng tay |
+| 21/12/2026 | Kiểm tra production: trang web, Catalog API, Analytics API, kết nối database | Đạt |
 | 21/12/2026 | Cấu hình triển khai, log và lập lịch | Nằm trên một nhánh tính năng, chưa gộp tính đến 24/12 |
 | 24/12/2026 | Bật pipeline trên EC2; dbt chạy thành công trên RDS; lần chạy hằng ngày đầu tiên trên AWS | Xong, trừ bước dump |
-| TODO | Nghiệm thu production | TODO |
-| TODO | Mở rộng: IGDB, SteamSpy, Prefect | Chưa bắt đầu |
+| Chưa lên lịch | Mở rộng: IGDB, SteamSpy, Prefect | Chưa bắt đầu |
 
 ## 6. Ngân sách
 
-Nguyên tắc của nhóm là chỉ dùng trong phạm vi AWS credit. Dự kiến đặt cảnh báo AWS Budgets ở mức 50% và 80%.
+Nhóm làm việc trong khoảng 200 USD AWS credit. AWS Budgets gửi thông báo, nhưng không tự dừng chi phí.
 
-**Đây là ước tính, không phải hoá đơn.** Hiện chưa có hoá đơn thật. Đơn giá là giá on-demand tại Sydney trong bảng giá công khai của AWS, tra ngày 24/12/2026. Một tháng tính 730 giờ, chưa trừ credit và chưa gồm thuế.
+**Đây là ước tính, không phải hoá đơn.** Số lượng lấy từ bản ước tính nhóm lập bằng AWS Pricing Calculator ngày 19/12/2026, đăng trong [báo cáo của trưởng nhóm](https://kaymeo.github.io/GamePulse-FCAJ-Report/vi/2-proposal/). Em đã đối chiếu các đơn giá dưới đây với bảng giá công khai của AWS tại Sydney ngày 24/12/2026. Một tháng tính 730 giờ, chưa trừ credit và chưa gồm thuế.
 
 | Hạng mục | Số lượng | Đơn giá (USD) | Mỗi tháng (USD) |
 |---|---|---|---|
 | EC2 `t3.small`, Linux | 730 giờ | 0,0264 / giờ | 19,27 |
+| Ổ đĩa EC2 (gp3) | 30 GB | 0,096 / GB | 2,88 |
 | RDS PostgreSQL `db.t4g.micro`, Single-AZ | 730 giờ | 0,025 / giờ | 18,25 |
-| Ổ lưu trữ RDS | 20 GB (theo kế hoạch) | 0,138 / GB | 2,76 |
+| Ổ lưu trữ RDS (gp3) | 20 GB | 0,138 / GB | 2,76 |
 | Địa chỉ IPv4 công khai | 1 địa chỉ, 730 giờ | 0,005 / giờ | 3,65 |
-| **Tạm tính** | | | **43,93** |
-| Ổ đĩa EC2 (gp3) | TODO: dung lượng | 0,096 / GB | TODO |
-| Amazon S3 Standard | TODO: dung lượng | 0,025 / GB | TODO |
-| CloudWatch, truyền dữ liệu | TODO | TODO | TODO |
+| Truyền dữ liệu | Ước tính của nhóm | | 1,14 |
+| Amazon S3 | 5 GB và 11.000 request | 0,025 / GB, cộng request | 0,13 |
+| **Tổng** | | | **48,09** |
 
-**TODO:** đối chiếu với hoá đơn thật đầu tiên.
+Cộng các dòng ra 48,08 vì từng dòng đã làm tròn; 48,09 là tổng do công cụ tính.
+
+- **Máy chủ tốn nhiều nhất.** EC2 và RDS, gồm cả ổ đĩa, chiếm khoảng 90% tổng chi phí.
+- **Credit đủ cho khoảng bốn tháng** với mức này (200 ÷ 48,09).
+- **Chưa tính:** CloudWatch, truy vấn Athena, Glue Data Catalog, sao lưu và thuế.
+
+Hiện chưa có hoá đơn thật, nên em chưa so được các số này với chi phí thực tế.
 
 ## 7. Đánh giá rủi ro
 
@@ -149,6 +156,7 @@ Nguyên tắc của nhóm là chỉ dùng trong phạm vi AWS credit. Dự kiế
 | Lộ thông tin xác thực | Truy cập trái phép | Dùng thông tin xác thực tạm thời, không để bí mật trong Git; chuyển API key sang Parameter Store là hướng cải thiện |
 | Database truy cập được từ internet | Mất hoặc bị đánh cắp dữ liệu | Subnet riêng tư, Publicly accessible là No, security group giới hạn cổng 5432 |
 | Chi phí vượt credit | Phải dừng dịch vụ | Cảnh báo ngân sách và xoá tài nguyên không dùng |
+| Máy chủ hoặc database duy nhất gặp sự cố | Web ngừng hoạt động | Sao lưu và có sẵn quy trình khôi phục; thêm máy hoặc dùng Multi-AZ nếu ngân sách cho phép |
 | Phiên bản client và server PostgreSQL khác nhau | Bước dump hằng ngày bị lỗi | Dùng client khớp phiên bản với RDS |
 | Đối tượng khôi phục từ dump thuộc sai user database | dbt không thay được view | Sau mỗi lần khôi phục, kiểm tra chủ sở hữu của cả bảng và view |
 
@@ -159,6 +167,8 @@ Nguyên tắc của nhóm là chỉ dùng trong phạm vi AWS credit. Dự kiế
 - **Chỉ số tăng trưởng 7 ngày cần 14 ngày dữ liệu.** Tính từ lúc chạy lại ngày 24/12, đủ 14 ngày liên tục là 07/01/2027, sau khi kỳ thực tập kết thúc. Công thức chỉ xét thời gian từ lần ghi đầu tiên, nên con số có thể hiện ra từ 31/12. Khi đó nó so với một tuần thiếu phần lớn dữ liệu, nên chưa đáng tin.
 - **API key nằm trong file.** Pipeline đọc key từ `.env.prod` trên máy chủ. Key chưa có trong Parameter Store.
 - **Nhãn môi trường sai.** Đầu trang web hiện Development, dù web chạy trên máy chủ production.
+- **Triển khai vẫn dùng SSH.** Việc đăng nhập từ GitHub vào AWS mới thử ở một workflow riêng, chưa đưa vào luồng triển khai chính.
+- **Athena đọc một bản chụp dữ liệu.** Dữ liệu được xuất bằng tay, nên không tự cập nhật.
 - **Bước dump hằng ngày bị lỗi.** Ngày 24/12, bước cuối `dump_core_marts` không chạy được. Nguyên nhân chưa được xác nhận. Một khả năng là image pipeline cài `pg_dump` 16, còn server chạy PostgreSQL 18. Lỗi này không ảnh hưởng web.
 - **Ngân sách là ước tính.** Em chưa đối chiếu với hoá đơn thật.
 
@@ -169,7 +179,7 @@ Nguyên tắc của nhóm là chỉ dùng trong phạm vi AWS credit. Dự kiế
 | Theo dõi 1.000 game | Lấy số người chơi mỗi giờ trên AWS từ ngày 24/12; lượt đầu tiên bắt đầu lúc 00:05 và hoàn tất lúc 00:08 |
 | Dữ liệu tin cậy, có kiểm thử | Lần chạy hằng ngày đầu tiên trên AWS, ngày 24/12: dbt thành công 151/151 |
 | Lịch sử giá | 995/1.000 game có giá hiện tại trong bản dump ngày 18/12 |
-| API phân tích | Đã xây và kiểm tra 7 endpoint trên máy cá nhân |
+| API phân tích | Đã xây và kiểm tra 7 endpoint trên máy cá nhân; kiểm tra health trên AWS đạt |
 | Triển khai AWS an toàn | Đã dùng Session Manager và quyền tạm thời; RDS không mở công khai; S3 gateway endpoint ở trạng thái Available |
 | Chỉ số xu hướng | Chưa có: cần 14 ngày dữ liệu |
 

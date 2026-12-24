@@ -104,7 +104,7 @@ The [workshop]({{< relref "/5-workshop" >}}) explains these topics step by step.
 
 ## 5. Timeline
 
-The internship runs from 17 October 2026 to 1 January 2027. The dates up to 21 December come from the Git history; 24 December comes from my work on AWS.
+The internship runs from 17 October 2026 to 1 January 2027. The dates up to 21 December come from the Git history; 24 December comes from my work on AWS. The results of the sign-in test, HTTPS, Athena and the production checks come from [the team lead's report](https://kaymeo.github.io/GamePulse-FCAJ-Report/5-workshop/5.7-verification/).
 
 | Date | Milestone | Status |
 |---|---|---|
@@ -113,30 +113,37 @@ The internship runs from 17 October 2026 to 1 January 2027. The dates up to 21 D
 | 15 Dec 2026 | Container setup, CI/CD, first IAM policy | Done |
 | 17 Dec 2026 | Pipeline, dbt models, analytics-service | Done |
 | 18 Dec 2026 | Data handoff; data work merged into the integration branch | Done |
-| 19 Dec 2026 | Workflow added to test GitHub sign-in to AWS | Added; result TODO |
+| 19 Dec 2026 | Workflow added to test GitHub sign-in to AWS | Passed: GitHub received temporary AWS credentials. The main deployment still uses SSH |
+| 21 Dec 2026 | HTTPS enabled with Caddy and Let's Encrypt; Athena queried a snapshot of 1,000 games in S3 | Done; the snapshot was exported by hand |
+| 21 Dec 2026 | Production checks: website, Catalog API, Analytics API, database connection | Passed |
 | 21 Dec 2026 | Deployment, logging and scheduling configuration | On a feature branch, not merged as of 24 Dec |
 | 24 Dec 2026 | Pipeline started on EC2; dbt succeeds on RDS; first daily run on AWS | Done, except the dump step |
-| TODO | Production acceptance checks | TODO |
-| TODO | Extensions: IGDB, SteamSpy, Prefect | Not started |
+| Not scheduled | Extensions: IGDB, SteamSpy, Prefect | Not started |
 
 ## 6. Budget
 
-The team's rule is to stay within AWS credits. AWS Budgets alerts are planned at 50% and 80%.
+The team works within about USD 200 of AWS credits. AWS Budgets sends notifications, but it does not stop spending by itself.
 
-**This is an estimate, not a bill.** No real invoice is available yet. Unit prices are the on-demand prices for Sydney in the public AWS price list, read on 24 December 2026. A month is counted as 730 hours, before credits and tax.
+**This is an estimate, not a bill.** The quantities come from the estimate the team made in AWS Pricing Calculator on 19 December 2026, published in [the team lead's report](https://kaymeo.github.io/GamePulse-FCAJ-Report/2-proposal/). I checked the unit prices below against the public AWS price list for Sydney on 24 December 2026. A month is counted as 730 hours, before credits and tax.
 
 | Item | Quantity | Unit price (USD) | Per month (USD) |
 |---|---|---|---|
 | EC2 `t3.small`, Linux | 730 hours | 0.0264 / hour | 19.27 |
+| EC2 disk (gp3) | 30 GB | 0.096 / GB | 2.88 |
 | RDS PostgreSQL `db.t4g.micro`, Single-AZ | 730 hours | 0.025 / hour | 18.25 |
-| RDS storage | 20 GB (planned size) | 0.138 / GB | 2.76 |
+| RDS storage (gp3) | 20 GB | 0.138 / GB | 2.76 |
 | Public IPv4 address | 1 address, 730 hours | 0.005 / hour | 3.65 |
-| **Subtotal** | | | **43.93** |
-| EC2 disk (gp3) | TODO: size | 0.096 / GB | TODO |
-| Amazon S3 Standard | TODO: size | 0.025 / GB | TODO |
-| CloudWatch, data transfer | TODO | TODO | TODO |
+| Data transfer | Team estimate | | 1.14 |
+| Amazon S3 | 5 GB and 11,000 requests | 0.025 / GB, plus requests | 0.13 |
+| **Total** | | | **48.09** |
 
-**TODO:** compare with the first real bill.
+The rows add up to 48.08 because each one is rounded; 48.09 is the calculator's own total.
+
+- **The servers cost the most.** EC2 and RDS, with their disks, make up about 90% of the total.
+- **Credits cover about four months** at this rate (200 ÷ 48.09).
+- **Not included:** CloudWatch, Athena queries, the Glue Data Catalog, backups and tax.
+
+No real invoice is available yet, so these figures have not been compared with actual spending.
 
 ## 7. Risk Assessment
 
@@ -149,6 +156,7 @@ The team's rule is to stay within AWS credits. AWS Budgets alerts are planned at
 | Credentials are exposed | Unauthorised access | Temporary credentials, no secrets in Git; moving the API keys to Parameter Store is a planned improvement |
 | The database is reachable from the internet | Data loss or theft | Private subnets, Publicly accessible set to No, and a security group that limits port 5432 |
 | Costs exceed the credits | Services must stop | Budget alerts and removal of unused resources |
+| The only server or database instance fails | The website stops | Backups and a written recovery procedure; more instances or Multi-AZ if the budget allows |
 | PostgreSQL client and server versions differ | The daily dump fails | Match the client version to RDS |
 | Restored objects belong to the wrong database user | dbt cannot replace its views | Check the owner of both tables and views after every restore |
 
@@ -159,6 +167,8 @@ The team's rule is to stay within AWS credits. AWS Budgets alerts are planned at
 - **Seven-day growth needs 14 days of data.** Counting from the restart on 24 December, 14 unbroken days end on 7 January 2027, after the internship. The formula checks only the time since the first snapshot, so a figure may appear from 31 December. It would then compare against a week that is mostly missing and should not be relied on.
 - **API keys sit in a file.** The pipeline reads them from `.env.prod` on the server. They are not in Parameter Store yet.
 - **Wrong environment label.** The website header shows Development, although the site runs on the production server.
+- **Deployment still uses SSH.** The GitHub sign-in to AWS was tested in a separate workflow and is not part of the main deployment yet.
+- **Athena reads a snapshot.** The data was exported by hand, so it does not update by itself.
 - **The daily dump fails.** On 24 December the last step, `dump_core_marts`, failed. The cause is not confirmed. A likely one is that the pipeline image installs `pg_dump` 16 while the server runs PostgreSQL 18. The website is not affected.
 - **The budget is an estimate.** It has not been checked against a real bill.
 
@@ -169,7 +179,7 @@ The team's rule is to stay within AWS credits. AWS Budgets alerts are planned at
 | 1,000 games tracked | Hourly player counts on AWS since 24 Dec; the first run started at 00:05 and finished at 00:08 |
 | Reliable, tested data | First daily run on AWS, 24 Dec: dbt 151/151 successful |
 | Price history | 995 of 1,000 games had a current price in the 18 Dec dump |
-| Analytics API | 7 endpoints built and checked locally |
+| Analytics API | 7 endpoints built and checked locally; the health check on AWS passed |
 | Secure AWS deployment | Session Manager access and temporary credentials are in use; RDS is not publicly accessible; the S3 gateway endpoint is Available |
 | Trend metrics | Not available yet: 14 days of data are needed |
 

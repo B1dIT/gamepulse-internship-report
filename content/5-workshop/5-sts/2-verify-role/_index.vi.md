@@ -55,4 +55,4 @@ STS cũng cấp được quyền tạm thời cho GitHub Actions, nhờ đó kh�
 }
 ```
 
-Ngày 19/12/2026, nhóm thêm một bước thử đăng nhập. **TODO:** ghi kết quả.
+Ngày 19/12/2026, nhóm thêm một bước thử đăng nhập. Theo [báo cáo của trưởng nhóm](https://kaymeo.github.io/GamePulse-FCAJ-Report/vi/3-blogs/3.2-blog-2/), bước thử đã đạt: workflow nhận được quyền tạm thời và chạy được lệnh trên EC2 qua Systems Manager. Luồng triển khai chính vẫn dùng SSH.
