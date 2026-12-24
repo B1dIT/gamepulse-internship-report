@@ -82,6 +82,6 @@ The daily run gave these results:
 | dbt | 151/151 | Success |
 | `dump_core_marts` | | Failed |
 
-The cause of the failed dump is not known yet, and the website is not affected. One possible cause is a version mismatch: the project's image installs `pg_dump` 16, and that version refuses to dump a PostgreSQL 18 server. **TODO:** confirm in the log.
+The failed dump does not affect the website. The most likely cause is a version mismatch: the project's image uses `pg_dump` 16 while RDS runs PostgreSQL 18, and `pg_dump` refuses to dump a server newer than itself. This has not been confirmed in the log yet.
 
 Player data from 17:08 on 18 December to the first collection on 24 December (started 00:05, finished 00:08) is missing. Steam gives only the current count, so it cannot be recovered.

@@ -23,3 +23,6 @@ pre code,pre .hljs{background:transparent!important}
 /* Phones: long file names wrap and hidden heading links take no room */
 .shot-todo code{overflow-wrap:anywhere;white-space:normal}
 @media (max-width:600px){#body-inner .anchor{display:none}#body-inner p code,#body-inner li code{overflow-wrap:anywhere;white-space:normal}}
+
+/* Profile photo on the home page */
+figure.shot img[src$="profile.jpg"]{max-width:220px;height:auto;border-radius:4px}

@@ -24,7 +24,13 @@ title: "Internship Report"
 
 **Internship period:** 17 October 2026 – 1 January 2027
 
+**Phone:** 0359318661
+
+**Email:** B1dgenz@gmail.com
+
 </div>
+
+{{< screenshot src="profile.jpg" caption="Profile photo" >}}
 
 ## About the project
 
@@ -32,8 +38,10 @@ GamePulse collects PC game data from several public sources and turns it into pr
 
 My part covers:
 
-- **Data:** the collection pipeline, the dbt transformations, the analytics-service API, and the Home, Analytics and Data Sources pages.
+- **Data:** the Python collection pipeline, the dbt transformations with 11 marts tables, and the analytics-service API with 7 endpoints.
 - **AWS:** VPC networking, AWS STS and AWS Systems Manager.
+
+Kiên, the team lead, built the Home, Analytics and Data Sources pages and is in charge of EC2, RDS and IAM. These pages show data from analytics-service and the marts tables I built.
 
 ## Report contents
 

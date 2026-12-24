@@ -593,6 +593,46 @@
       </a>
       
       
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-1/" title="NTQ x AWS FCAJ Community Meetup" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/4-events-participated/event-1/">
+          <b>4.1.</b> NTQ x AWS FCAJ Community Meetup
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
     </li>
   
  
@@ -1248,7 +1288,7 @@
         <ul>
           
               <li>
-                  <a class="padding" href="https://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+                  <a class="padding" href="https://aws.amazon.com/blogs/"><i class='fab fa-aws'></i> AWS Blog</a>
               </li>
           
               <li>
@@ -1390,7 +1430,10 @@
 	<p><strong>Period:</strong> 14 November 2026 – 20 November 2026</p>
 <h3 id="week-5-objectives">Week 5 objectives:</h3>
 <ul>
-<li>Set up a shared structure for the GamePulse repository</li>
+<li>Agree on the scope and target users of GamePulse</li>
+<li>Choose the data sources and check the limits of each one</li>
+<li>Design the architecture, database and data flow before writing code</li>
+<li>Set up a shared structure for the repository</li>
 </ul>
 <h3 id="tasks-for-the-week">Tasks for the week:</h3>
 <table>
@@ -1406,17 +1449,54 @@
 	<tbody>
 			<tr>
 					<td>1</td>
-					<td>Created the initial project skeleton: architecture document, database schema scripts, role grants, metric catalogue, and the folder layout for the pipeline, dbt and the services</td>
+					<td>Defined the problem, users, use cases and first-release scope: 1,000 Steam games</td>
+					<td>18/11/2026</td>
+					<td>18/11/2026</td>
+					<td>Project planning documents</td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>Compared Steam, IsThereAnyDeal, IGDB, SteamSpy and RAWG; recorded rate limits and terms of use</td>
+					<td>18/11/2026</td>
+					<td>18/11/2026</td>
+					<td>Documentation of each API</td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>Studied AWS credits and the cost of EC2 and RDS; set the rule that nothing may cost more than the credits</td>
+					<td>18/11/2026</td>
+					<td>19/11/2026</td>
+					<td><a href="https://aws.amazon.com/free/">AWS Free Tier</a></td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>Designed the architecture and database schema, including SCD Type 2 price history and a separate database user for each service</td>
+					<td>18/11/2026</td>
+					<td>18/11/2026</td>
+					<td>Project planning documents</td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>Designed the pipeline, metric catalogue, 11 marts tables and development roadmap</td>
+					<td>19/11/2026</td>
+					<td>19/11/2026</td>
+					<td>Project planning documents</td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>Created the repository skeleton: schema scripts, permissions, metric catalogue, and folders for the pipeline, dbt and services</td>
 					<td>19/11/2026</td>
 					<td>19/11/2026</td>
 					<td><code>25465ff</code></td>
 			</tr>
 	</tbody>
 </table>
-<p><em>Dates and references come from my Git commits.</em></p>
+<p><em>The date of task 6 comes from the Git commit; the others come from the project decision log.</em></p>
 <h3 id="week-5-results">Week 5 results:</h3>
 <ul>
-<li>The repository has its agreed structure, architecture document and database scripts.</li>
+<li>Scope, data sources and team responsibilities were agreed before coding started.</li>
+<li>Every metric is classified as provided by a source, calculated by us, or estimated.</li>
+<li>The repository has a consistent structure, architecture documents and database scripts for the whole team.</li>
 </ul>
 
 
@@ -1747,8 +1827,26 @@
 
                     
                     
+                        
+                    
                     
 
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
                     
             
         

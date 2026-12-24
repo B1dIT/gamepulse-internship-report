@@ -593,6 +593,46 @@
       </a>
       
       
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-1/" title="NTQ x AWS FCAJ Community Meetup" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/4-events-participated/event-1/">
+          <b>4.1.</b> NTQ x AWS FCAJ Community Meetup
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
     </li>
   
  
@@ -1248,7 +1288,7 @@
         <ul>
           
               <li>
-                  <a class="padding" href="https://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+                  <a class="padding" href="https://aws.amazon.com/blogs/"><i class='fab fa-aws'></i> AWS Blog</a>
               </li>
           
               <li>
@@ -1484,16 +1524,16 @@ graph TB
 <h3 id="my-part-data">My part: data</h3>
 <ul>
 <li><strong>Pipeline.</strong> Hourly player collection and daily store, review and price collection. Each source has its own rate limit. Requests retry on network errors, HTTP 429 and server errors. Raw responses are only ever added, so later tables can be rebuilt.</li>
-<li><strong>dbt.</strong> Staging, intermediate, core and marts layers. Price history is rebuilt daily as non-overlapping periods. The marts tables act as a contract with the APIs.</li>
+<li><strong>dbt.</strong> Staging, intermediate, core and marts layers, with 11 marts tables. Price history is rebuilt daily as non-overlapping periods. The marts tables act as a contract with the APIs.</li>
 <li><strong>analytics-service.</strong> Seven read-only endpoints: health, overview, genre trends, price distribution, top discounts, platforms and source status.</li>
-<li><strong>Dashboard.</strong> The Home, Analytics and Data Sources pages of the GamePulse website.</li>
+<li><strong>Website pages.</strong> Kiên built the Home, Analytics and Data Sources pages. These pages show data from analytics-service and the marts tables I built.</li>
 </ul>
 <h3 id="my-part-aws">My part: AWS</h3>
 <ul>
 <li><strong>VPC:</strong> GamePulse uses the default VPC (<code>172.31.0.0/16</code>); the team did not create a new one. I checked its subnets, route tables and security groups, and on the afternoon of 24 December 2026 I associated the S3 gateway endpoint with the public route table. <a href="/gamepulse-internship-report/5-workshop/3-vpc/">Workshop 5.3</a> has the screenshots.</li>
 <li><strong>Systems Manager:</strong> on 24 December 2026 I opened a Session Manager shell on the EC2 instance, built the pipeline image and started the pipeline.</li>
 <li><strong>STS:</strong> the pipeline uses temporary credentials from the instance role. No AWS access key is stored for it.</li>
-<li><strong>Database permissions:</strong> dbt first failed with <code>must be owner of view</code>, because 11 restored views belonged to <code>postgres</code>. I moved them to <code>pipeline</code>, and dbt has succeeded since 02:20 the same day, Vietnam time (19:20 UTC on 23 December).</li>
+<li><strong>Database permissions:</strong> dbt first failed with <code>must be owner of view</code>, because 11 restored views belonged to <code>postgres</code>. I found the cause and prepared the command that moves them to <code>pipeline</code>; Kiên ran it on RDS. dbt has succeeded since 02:20 the same day, Vietnam time (19:20 UTC on 23 December).</li>
 </ul>
 <p>The pipeline reads its API keys from the <code>.env.prod</code> file on the server. Parameter Store so far holds only <code>AWS_REGION</code> and <code>SECRET_TEST</code>; the API keys are not stored there yet.</p>
 <p>The <a href="/gamepulse-internship-report/5-workshop/">workshop</a> explains these topics step by step.</p>
@@ -1733,7 +1773,7 @@ graph TB
 <li><strong>Wrong environment label.</strong> The website header shows Development, although the site runs on the production server.</li>
 <li><strong>Deployment still uses SSH.</strong> The GitHub sign-in to AWS was tested in a separate workflow and is not part of the main deployment yet.</li>
 <li><strong>Athena reads a snapshot.</strong> The data was exported by hand, so it does not update by itself.</li>
-<li><strong>The daily dump fails.</strong> On 24 December the last step, <code>dump_core_marts</code>, failed. The cause is not confirmed. A likely one is that the pipeline image installs <code>pg_dump</code> 16 while the server runs PostgreSQL 18. The website is not affected.</li>
+<li><strong>The daily dump fails.</strong> On 24 December the last step, <code>dump_core_marts</code>, failed. The most likely cause is that the pipeline image uses <code>pg_dump</code> 16 while RDS runs PostgreSQL 18; this has not been confirmed in the log yet. The website is not affected.</li>
 <li><strong>The budget is an estimate.</strong> It has not been checked against a real bill.</li>
 </ul>
 <h2 id="8-expected-outcomes">8. Expected Outcomes</h2>
@@ -2100,8 +2140,26 @@ graph TB
 
                     
                     
+                        
+                    
                     
 
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
                     
             
         

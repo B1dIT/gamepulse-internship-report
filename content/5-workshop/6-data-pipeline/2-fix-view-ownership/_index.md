@@ -24,7 +24,7 @@ The number matches the project: 7 staging views, 3 intermediate views and `sourc
 
 ## What I did
 
-I found the cause in the pipeline log, listed the 11 views, moved them to `pipeline` and checked the log again.
+I found the cause in the pipeline log, listed the 11 views and prepared the command that moves them to `pipeline`. Kiên ran the command on RDS, and I checked the log again afterwards.
 
 ## 1. Find the affected views
 

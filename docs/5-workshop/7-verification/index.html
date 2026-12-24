@@ -593,6 +593,46 @@
       </a>
       
       
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-1/" title="NTQ x AWS FCAJ Community Meetup" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/4-events-participated/event-1/">
+          <b>4.1.</b> NTQ x AWS FCAJ Community Meetup
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
     </li>
   
  
@@ -1248,7 +1288,7 @@
         <ul>
           
               <li>
-                  <a class="padding" href="https://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+                  <a class="padding" href="https://aws.amazon.com/blogs/"><i class='fab fa-aws'></i> AWS Blog</a>
               </li>
           
               <li>
@@ -1389,7 +1429,7 @@
 <p><strong>Steps.</strong> Open the website, or run this from any computer.</p>
 <pre><code class="language-bash">curl -sS -o /dev/null -w '%{http_code} %{ssl_verify_result}\n' https://&lt;DOMAIN&gt;/
 </code></pre>
-<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/website-home.png" alt="GamePulse home page: Market overview with 1,000 tracked games and the most played games"><figcaption>GamePulse home page: Market overview with 1,000 tracked games and the most played games</figcaption></figure>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/website-home.png" alt="GamePulse home page: Market overview with 1,000 tracked games and the most played games. Page interface built by Kiên; it shows data from analytics-service and the marts tables I built"><figcaption>GamePulse home page: Market overview with 1,000 tracked games and the most played games. Page interface built by Kiên; it shows data from analytics-service and the marts tables I built</figcaption></figure>
 <p><strong>Expected result.</strong> <code>200 0</code>: the page loads and the HTTPS certificate is valid.</p>
 <h2 id="2-check-that-data-is-fresh">2. Check that data is fresh</h2>
 <p><strong>Purpose.</strong> A website can load normally and still show old data, as it did from 18 to 24 December.</p>
@@ -1398,9 +1438,9 @@
 <li>Open the <strong>Data Sources</strong> page of GamePulse.</li>
 <li>Compare the last update time of each source with the schedule.</li>
 </ol>
-<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/07-verification.png" alt="Data Sources page: 4 sources healthy, IGDB and SteamSpy stale; Steam Players last collected at 9:08 AM UTC on 24 Dec 2026"><figcaption>Data Sources page: 4 sources healthy, IGDB and SteamSpy stale; Steam Players last collected at 9:08 AM UTC on 24 Dec 2026</figcaption></figure>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/07-verification.png" alt="Data Sources page: 4 sources healthy, IGDB and SteamSpy stale; Steam Players last collected at 9:08 AM UTC on 24 Dec 2026. Page interface built by Kiên; it shows data from analytics-service and the marts tables I built"><figcaption>Data Sources page: 4 sources healthy, IGDB and SteamSpy stale; Steam Players last collected at 9:08 AM UTC on 24 Dec 2026. Page interface built by Kiên; it shows data from analytics-service and the marts tables I built</figcaption></figure>
 <p><strong>Expected result.</strong> Player data is about an hour old or newer. Prices and reviews are from the last 08:00 run. IGDB and SteamSpy have no data yet.</p>
-<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/market-analytics.png" alt="Analytics page, Genre player trends: player volume of six genres on an axis from 16 to 25 Dec 2026. Each line has two points before the middle of the chart and two after it, with none in between, where player data from 18 to 24 December is missing. Price and discount distributions are below"><figcaption>Analytics page, Genre player trends: player volume of six genres on an axis from 16 to 25 Dec 2026. Each line has two points before the middle of the chart and two after it, with none in between, where player data from 18 to 24 December is missing. Price and discount distributions are below</figcaption></figure>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/market-analytics.png" alt="Analytics page, Genre player trends: player volume of six genres on an axis from 16 to 25 Dec 2026. Each line has two points before the middle of the chart and two after it, with none in between, where player data from 18 to 24 December is missing. Price and discount distributions are below. Page interface built by Kiên; it shows data from analytics-service and the marts tables I built"><figcaption>Analytics page, Genre player trends: player volume of six genres on an axis from 16 to 25 Dec 2026. Each line has two points before the middle of the chart and two after it, with none in between, where player data from 18 to 24 December is missing. Price and discount distributions are below. Page interface built by Kiên; it shows data from analytics-service and the marts tables I built</figcaption></figure>
 <h2 id="checklist">Checklist</h2>
 <table>
 	<thead>
@@ -1465,7 +1505,7 @@
 <li>Seven-day growth needs 14 days of data.</li>
 <li>The pipeline still reads its API keys from <code>.env.prod</code>. They are not in Parameter Store yet.</li>
 <li>The website header shows the label Development, although it runs on the production server.</li>
-<li><code>dump_core_marts</code> failed on 24 December.</li>
+<li><code>dump_core_marts</code> failed on 24 December, most likely because the image uses <code>pg_dump</code> 16 while RDS runs PostgreSQL 18.</li>
 </ul>
 
 
@@ -1791,8 +1831,26 @@
 
                     
                     
+                        
+                    
                     
 
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
                     
             
         

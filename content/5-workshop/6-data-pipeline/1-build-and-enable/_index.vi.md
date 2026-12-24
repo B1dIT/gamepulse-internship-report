@@ -82,6 +82,6 @@ Kết quả lần chạy hằng ngày:
 | dbt | 151/151 | Thành công |
 | `dump_core_marts` | | Lỗi |
 
-Chưa rõ vì sao bước dump lỗi, và web không bị ảnh hưởng. Một khả năng là lệch phiên bản: image của dự án cài `pg_dump` 16, bản này từ chối dump server PostgreSQL 18. **TODO:** xác nhận trong log.
+Bước dump lỗi không ảnh hưởng web. Nguyên nhân nhiều khả năng là lệch phiên bản: image của dự án dùng `pg_dump` 16 trong khi RDS chạy PostgreSQL 18, và `pg_dump` không dump được server mới hơn nó. Điều này chưa được xác nhận bằng log.
 
 Dữ liệu người chơi từ 17:08 ngày 18/12 đến lượt lấy đầu tiên ngày 24/12 (bắt đầu 00:05, hoàn tất 00:08) bị thiếu. Steam chỉ cho biết số người chơi hiện tại, nên không lấy bù được.

@@ -8,14 +8,19 @@ pre: "<b>1.7.</b> "
 
 ### Week 7 objectives:
 
-- TODO
+- Study data transformation with dbt
+- Study how to store price history
 
 ### Tasks for the week:
 
 | No. | Task | Start date | End date | Reference |
 |---|---|---|---|---|
-| 1 | TODO | TODO | TODO | TODO |
+| 1 | Studied dbt: staging and marts layers, and data tests | 28/11/2026 | 04/12/2026 | [dbt](https://docs.getdbt.com/) |
+| 2 | Studied SCD Type 2 for storing price history | 28/11/2026 | 04/12/2026 | [dbt snapshots](https://docs.getdbt.com/docs/build/snapshots) |
+
+*Dates cover the whole week.*
 
 ### Week 7 results:
 
-- TODO
+- Understood why raw, cleaned and reporting data are kept separate.
+- Understood how each price is stored with its start and end time.

@@ -14,7 +14,7 @@ pre: "<b>5.7.</b> "
 curl -sS -o /dev/null -w '%{http_code} %{ssl_verify_result}\n' https://<DOMAIN>/
 ```
 
-{{< screenshot src="5-workshop/website-home.png" caption="GamePulse home page: Market overview with 1,000 tracked games and the most played games" >}}
+{{< screenshot src="5-workshop/website-home.png" caption="GamePulse home page: Market overview with 1,000 tracked games and the most played games. Page interface built by Kiên; it shows data from analytics-service and the marts tables I built" >}}
 
 **Expected result.** `200 0`: the page loads and the HTTPS certificate is valid.
 
@@ -27,11 +27,11 @@ curl -sS -o /dev/null -w '%{http_code} %{ssl_verify_result}\n' https://<DOMAIN>/
 1. Open the **Data Sources** page of GamePulse.
 2. Compare the last update time of each source with the schedule.
 
-{{< screenshot src="5-workshop/07-verification.png" caption="Data Sources page: 4 sources healthy, IGDB and SteamSpy stale; Steam Players last collected at 9:08 AM UTC on 24 Dec 2026" need="Needed: the Data Sources page of GamePulse, showing the last update time of each source." >}}
+{{< screenshot src="5-workshop/07-verification.png" caption="Data Sources page: 4 sources healthy, IGDB and SteamSpy stale; Steam Players last collected at 9:08 AM UTC on 24 Dec 2026. Page interface built by Kiên; it shows data from analytics-service and the marts tables I built" need="Needed: the Data Sources page of GamePulse, showing the last update time of each source." >}}
 
 **Expected result.** Player data is about an hour old or newer. Prices and reviews are from the last 08:00 run. IGDB and SteamSpy have no data yet.
 
-{{< screenshot src="5-workshop/market-analytics.png" caption="Analytics page, Genre player trends: player volume of six genres on an axis from 16 to 25 Dec 2026. Each line has two points before the middle of the chart and two after it, with none in between, where player data from 18 to 24 December is missing. Price and discount distributions are below" >}}
+{{< screenshot src="5-workshop/market-analytics.png" caption="Analytics page, Genre player trends: player volume of six genres on an axis from 16 to 25 Dec 2026. Each line has two points before the middle of the chart and two after it, with none in between, where player data from 18 to 24 December is missing. Price and discount distributions are below. Page interface built by Kiên; it shows data from analytics-service and the marts tables I built" >}}
 
 ## Checklist
 
@@ -54,4 +54,4 @@ curl -sS -o /dev/null -w '%{http_code} %{ssl_verify_result}\n' https://<DOMAIN>/
 - Seven-day growth needs 14 days of data.
 - The pipeline still reads its API keys from `.env.prod`. They are not in Parameter Store yet.
 - The website header shows the label Development, although it runs on the production server.
-- `dump_core_marts` failed on 24 December.
+- `dump_core_marts` failed on 24 December, most likely because the image uses `pg_dump` 16 while RDS runs PostgreSQL 18.

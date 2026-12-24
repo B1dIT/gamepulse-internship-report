@@ -593,6 +593,46 @@
       </a>
       
       
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/4-events-participated/event-1/" title="NTQ x AWS FCAJ Community Meetup" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/4-events-participated/event-1/">
+          <b>4.1.</b> NTQ x AWS FCAJ Community Meetup
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
     </li>
   
  
@@ -1248,7 +1288,7 @@
         <ul>
           
               <li>
-                  <a class="padding" href="https://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+                  <a class="padding" href="https://aws.amazon.com/vi/blogs/"><i class='fab fa-aws'></i> AWS Blog</a>
               </li>
           
               <li>
@@ -1360,6 +1400,7 @@
         <li><a href="#mục-tiêu-tuần-10">Mục tiêu tuần 10:</a></li>
         <li><a href="#các-công-việc-trong-tuần">Các công việc trong tuần:</a></li>
         <li><a href="#kết-quả-đạt-được-trong-tuần-10">Kết quả đạt được trong tuần 10:</a></li>
+        <li><a href="#vấn-đề-còn-lại">Vấn đề còn lại:</a></li>
       </ul>
     </li>
   </ul>
@@ -1392,6 +1433,8 @@
 <ul>
 <li>Bật pipeline trên AWS để web có dữ liệu mới trở lại</li>
 <li>Làm cho các lần chạy dbt theo lịch thành công trên Amazon RDS</li>
+<li>Hoàn thành phần VPC, Systems Manager và STS</li>
+<li>Dựng website báo cáo thực tập</li>
 </ul>
 <h3 id="các-công-việc-trong-tuần">Các công việc trong tuần:</h3>
 <table>
@@ -1407,42 +1450,66 @@
 	<tbody>
 			<tr>
 					<td>1</td>
-					<td>Vào máy EC2 bằng Session Manager, build image pipeline và bật pipeline (00:03, giờ Việt Nam)</td>
-					<td>24/12/2026</td>
-					<td>24/12/2026</td>
+					<td>Tìm nguyên nhân web đứng dữ liệu từ 18/12: máy chủ chưa có image pipeline và thiếu API key</td>
+					<td>23/12/2026</td>
+					<td>23/12/2026</td>
 					<td><a href="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/1-build-and-enable/">Workshop 5.6.1</a></td>
 			</tr>
 			<tr>
 					<td>2</td>
-					<td>Sửa lỗi dbt <code>must be owner of view</code> bằng cách chuyển 11 view khôi phục từ dump từ <code>postgres</code> sang <code>pipeline</code></td>
+					<td>Vào máy EC2 bằng Session Manager, build image và bật pipeline (00:03, giờ Việt Nam)</td>
+					<td>23/12/2026</td>
+					<td>24/12/2026</td>
+					<td><a href="/gamepulse-internship-report/vi/5-workshop/4-systems-manager/1-session-manager/">Workshop 5.4.1</a></td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>Kiểm tra pipeline dùng quyền tạm thời của instance role qua AWS STS</td>
+					<td>24/12/2026</td>
+					<td>24/12/2026</td>
+					<td><a href="/gamepulse-internship-report/vi/5-workshop/5-sts/2-verify-role/">Workshop 5.5.2</a></td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>Tìm nguyên nhân lỗi dbt <code>must be owner of view</code> và chuẩn bị lệnh sửa cho 11 view; anh Kiên chạy lệnh trên RDS, em kiểm tra lại log</td>
 					<td>24/12/2026</td>
 					<td>24/12/2026</td>
 					<td><a href="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/2-fix-view-ownership/">Workshop 5.6.2</a></td>
 			</tr>
 			<tr>
-					<td>3</td>
+					<td>5</td>
 					<td>Kiểm tra lần chạy hằng ngày đầu tiên trên AWS (08:00)</td>
 					<td>24/12/2026</td>
 					<td>24/12/2026</td>
-					<td><a href="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/1-build-and-enable/">Workshop 5.6.1</a></td>
+					<td><a href="/gamepulse-internship-report/vi/5-workshop/7-verification/">Workshop 5.7</a></td>
 			</tr>
 			<tr>
-					<td>4</td>
-					<td>TODO: việc khác trong tuần</td>
-					<td>TODO</td>
-					<td>TODO</td>
-					<td>TODO</td>
+					<td>6</td>
+					<td>Rà soát subnet, route table và security group; gắn S3 gateway endpoint vào route table công khai</td>
+					<td>24/12/2026</td>
+					<td>24/12/2026</td>
+					<td><a href="/gamepulse-internship-report/vi/5-workshop/3-vpc/">Workshop 5.3</a></td>
+			</tr>
+			<tr>
+					<td>7</td>
+					<td>Dựng website báo cáo bằng Hugo, chọn và che thông tin nhạy cảm trong ảnh</td>
+					<td>24/12/2026</td>
+					<td>24/12/2026</td>
+					<td><a href="https://gohugo.io/documentation/">Hugo</a></td>
 			</tr>
 	</tbody>
 </table>
 <h3 id="kết-quả-đạt-được-trong-tuần-10">Kết quả đạt được trong tuần 10:</h3>
 <ul>
-<li>Việc thu thập số người chơi chạy lại ngày 24/12: lượt đầu tiên bắt đầu lúc 00:05 và hoàn tất lúc 00:08. Trước đó dữ liệu đứng yên từ 18/12 vì thiếu image pipeline và API key.</li>
+<li>Việc thu thập số người chơi chạy lại ngày 24/12: lượt đầu tiên bắt đầu lúc 00:05 và hoàn tất lúc 00:08.</li>
 <li>dbt chạy thành công từ 02:20 ngày 24/12.</li>
-<li>Lần chạy hằng ngày đầu tiên lúc 08:00 ngày 24/12 đều thành công: cửa hàng 1.000, đánh giá 1.010, IsThereAnyDeal 1.005, dbt 151/151.</li>
-<li>Bước cuối của lần chạy này, <code>dump_core_marts</code>, bị lỗi. Chưa rõ nguyên nhân, và web không bị ảnh hưởng.</li>
+<li>Lần chạy hằng ngày đầu tiên lúc 08:00 ngày 24/12 lấy đủ dữ liệu: cửa hàng 1.000, đánh giá 1.010, IsThereAnyDeal 1.005, dbt 151/151.</li>
 <li>Pipeline gọi AWS bằng quyền tạm thời của instance role, không lưu access key nào.</li>
-<li>Dữ liệu người chơi từ 17:08 ngày 18/12 đến lượt lấy đầu tiên ngày 24/12 (bắt đầu 00:05, hoàn tất 00:08) bị thiếu và không lấy bù được.</li>
+</ul>
+<h3 id="vấn-đề-còn-lại">Vấn đề còn lại:</h3>
+<ul>
+<li>Bước cuối của lần chạy hằng ngày, <code>dump_core_marts</code>, bị lỗi. Nguyên nhân nhiều khả năng là image dùng <code>pg_dump</code> 16 trong khi RDS chạy PostgreSQL 18. Web không bị ảnh hưởng.</li>
+<li>Dữ liệu người chơi từ 17:08 ngày 18/12 đến 00:05 ngày 24/12 bị thiếu và không lấy bù được.</li>
 </ul>
 
 
@@ -1773,8 +1840,26 @@
 
                     
                     
+                        
+                    
                     
 
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
                     
             
         

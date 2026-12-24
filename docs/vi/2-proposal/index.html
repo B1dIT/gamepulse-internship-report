@@ -593,6 +593,46 @@
       </a>
       
       
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/4-events-participated/event-1/" title="NTQ x AWS FCAJ Community Meetup" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/4-events-participated/event-1/">
+          <b>4.1.</b> NTQ x AWS FCAJ Community Meetup
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
     </li>
   
  
@@ -1248,7 +1288,7 @@
         <ul>
           
               <li>
-                  <a class="padding" href="https://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+                  <a class="padding" href="https://aws.amazon.com/vi/blogs/"><i class='fab fa-aws'></i> AWS Blog</a>
               </li>
           
               <li>
@@ -1484,16 +1524,16 @@ graph TB
 <h3 id="phần-của-em-dữ-liệu">Phần của em: dữ liệu</h3>
 <ul>
 <li><strong>Pipeline.</strong> Thu thập số người chơi mỗi giờ; thu thập dữ liệu cửa hàng, đánh giá và giá mỗi ngày. Mỗi nguồn có giới hạn tốc độ riêng. Yêu cầu được thử lại khi gặp lỗi mạng, HTTP 429 hoặc lỗi máy chủ. Phản hồi gốc chỉ được thêm, không sửa, nên có thể dựng lại các bảng phía sau.</li>
-<li><strong>dbt.</strong> Gồm các lớp staging, intermediate, core và marts. Lịch sử giá được dựng lại hằng ngày thành các khoảng không chồng lấn. Các bảng marts là hợp đồng dữ liệu với API.</li>
+<li><strong>dbt.</strong> Gồm các lớp staging, intermediate, core và marts, với 11 bảng marts. Lịch sử giá được dựng lại hằng ngày thành các khoảng không chồng lấn. Các bảng marts là hợp đồng dữ liệu với API.</li>
 <li><strong>analytics-service.</strong> Bảy endpoint chỉ đọc: health, tổng quan, xu hướng thể loại, phân bố giá, giảm giá nhiều nhất, nền tảng và trạng thái nguồn.</li>
-<li><strong>Dashboard.</strong> Các trang Home, Analytics và Data Sources trên web GamePulse.</li>
+<li><strong>Các trang web.</strong> Anh Kiên làm các trang Home, Analytics và Data Sources. Các trang này hiển thị dữ liệu từ analytics-service và các bảng marts do em xây dựng.</li>
 </ul>
 <h3 id="phần-của-em-aws">Phần của em: AWS</h3>
 <ul>
 <li><strong>VPC:</strong> GamePulse dùng VPC mặc định (<code>172.31.0.0/16</code>); nhóm không tạo VPC mới. Em đã kiểm tra subnet, bảng định tuyến và security group, và chiều ngày 24/12/2026 em gắn S3 gateway endpoint vào bảng định tuyến công khai. Ảnh nằm ở <a href="/gamepulse-internship-report/vi/5-workshop/3-vpc/">Workshop 5.3</a>.</li>
 <li><strong>Systems Manager:</strong> ngày 24/12/2026, em mở shell trên máy EC2 bằng Session Manager, build image pipeline và bật pipeline.</li>
 <li><strong>STS:</strong> pipeline dùng quyền tạm thời của instance role. Không lưu AWS access key nào cho pipeline.</li>
-<li><strong>Quyền trong database:</strong> ban đầu dbt báo lỗi <code>must be owner of view</code>, vì 11 view khôi phục từ dump thuộc user <code>postgres</code>. Em chuyển chúng sang <code>pipeline</code>, và dbt chạy thành công từ 02:20 cùng ngày, giờ Việt Nam (19:20 UTC ngày 23/12).</li>
+<li><strong>Quyền trong database:</strong> ban đầu dbt báo lỗi <code>must be owner of view</code>, vì 11 view khôi phục từ dump thuộc user <code>postgres</code>. Em tìm ra nguyên nhân và chuẩn bị lệnh chuyển chúng sang <code>pipeline</code>; anh Kiên chạy lệnh trên RDS. dbt chạy thành công từ 02:20 cùng ngày, giờ Việt Nam (19:20 UTC ngày 23/12).</li>
 </ul>
 <p>Pipeline đọc API key từ file <code>.env.prod</code> trên máy chủ. Parameter Store hiện mới có <code>AWS_REGION</code> và <code>SECRET_TEST</code>; API key chưa được lưu ở đó.</p>
 <p>Phần <a href="/gamepulse-internship-report/vi/5-workshop/">workshop</a> hướng dẫn từng bước các chủ đề này.</p>
@@ -1733,7 +1773,7 @@ graph TB
 <li><strong>Nhãn môi trường sai.</strong> Đầu trang web hiện Development, dù web chạy trên máy chủ production.</li>
 <li><strong>Triển khai vẫn dùng SSH.</strong> Việc đăng nhập từ GitHub vào AWS mới thử ở một workflow riêng, chưa đưa vào luồng triển khai chính.</li>
 <li><strong>Athena đọc một bản chụp dữ liệu.</strong> Dữ liệu được xuất bằng tay, nên không tự cập nhật.</li>
-<li><strong>Bước dump hằng ngày bị lỗi.</strong> Ngày 24/12, bước cuối <code>dump_core_marts</code> không chạy được. Nguyên nhân chưa được xác nhận. Một khả năng là image pipeline cài <code>pg_dump</code> 16, còn server chạy PostgreSQL 18. Lỗi này không ảnh hưởng web.</li>
+<li><strong>Bước dump hằng ngày bị lỗi.</strong> Ngày 24/12, bước cuối <code>dump_core_marts</code> không chạy được. Nguyên nhân nhiều khả năng là image pipeline dùng <code>pg_dump</code> 16 trong khi RDS chạy PostgreSQL 18; chưa xác nhận bằng log. Lỗi này không ảnh hưởng web.</li>
 <li><strong>Ngân sách là ước tính.</strong> Em chưa đối chiếu với hoá đơn thật.</li>
 </ul>
 <h2 id="8-kết-quả-kỳ-vọng">8. Kết quả kỳ vọng</h2>
@@ -2100,8 +2140,26 @@ graph TB
 
                     
                     
+                        
+                    
                     
 
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
                     
             
         

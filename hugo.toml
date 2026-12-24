@@ -39,9 +39,9 @@ disableKinds = ["taxonomy", "term"]
     description = "Báo cáo thực tập: GamePulse, nền tảng dữ liệu game PC"
 
 [[languages.en.menus.shortcuts]]
-  name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+  name = "<i class='fab fa-aws'></i> AWS Blog"
   identifier = "asg-blog"
-  url = "https://awsstudygroup.com"
+  url = "https://aws.amazon.com/blogs/"
   weight = 10
 [[languages.en.menus.shortcuts]]
   name = "<i class='fab fa-facebook'></i> AWS Study Group - FB Group"
@@ -50,9 +50,9 @@ disableKinds = ["taxonomy", "term"]
   weight = 20
 
 [[languages.vi.menus.shortcuts]]
-  name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+  name = "<i class='fab fa-aws'></i> AWS Blog"
   identifier = "asg-blog"
-  url = "https://awsstudygroup.com"
+  url = "https://aws.amazon.com/vi/blogs/"
   weight = 10
 [[languages.vi.menus.shortcuts]]
   name = "<i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB"

@@ -78,16 +78,16 @@ Production được cấu hình lưu phản hồi gốc vào Amazon S3 (`RAW_STO
 ### Phần của em: dữ liệu
 
 - **Pipeline.** Thu thập số người chơi mỗi giờ; thu thập dữ liệu cửa hàng, đánh giá và giá mỗi ngày. Mỗi nguồn có giới hạn tốc độ riêng. Yêu cầu được thử lại khi gặp lỗi mạng, HTTP 429 hoặc lỗi máy chủ. Phản hồi gốc chỉ được thêm, không sửa, nên có thể dựng lại các bảng phía sau.
-- **dbt.** Gồm các lớp staging, intermediate, core và marts. Lịch sử giá được dựng lại hằng ngày thành các khoảng không chồng lấn. Các bảng marts là hợp đồng dữ liệu với API.
+- **dbt.** Gồm các lớp staging, intermediate, core và marts, với 11 bảng marts. Lịch sử giá được dựng lại hằng ngày thành các khoảng không chồng lấn. Các bảng marts là hợp đồng dữ liệu với API.
 - **analytics-service.** Bảy endpoint chỉ đọc: health, tổng quan, xu hướng thể loại, phân bố giá, giảm giá nhiều nhất, nền tảng và trạng thái nguồn.
-- **Dashboard.** Các trang Home, Analytics và Data Sources trên web GamePulse.
+- **Các trang web.** Anh Kiên làm các trang Home, Analytics và Data Sources. Các trang này hiển thị dữ liệu từ analytics-service và các bảng marts do em xây dựng.
 
 ### Phần của em: AWS
 
 - **VPC:** GamePulse dùng VPC mặc định (`172.31.0.0/16`); nhóm không tạo VPC mới. Em đã kiểm tra subnet, bảng định tuyến và security group, và chiều ngày 24/12/2026 em gắn S3 gateway endpoint vào bảng định tuyến công khai. Ảnh nằm ở [Workshop 5.3]({{< relref "/5-workshop/3-vpc" >}}).
 - **Systems Manager:** ngày 24/12/2026, em mở shell trên máy EC2 bằng Session Manager, build image pipeline và bật pipeline.
 - **STS:** pipeline dùng quyền tạm thời của instance role. Không lưu AWS access key nào cho pipeline.
-- **Quyền trong database:** ban đầu dbt báo lỗi `must be owner of view`, vì 11 view khôi phục từ dump thuộc user `postgres`. Em chuyển chúng sang `pipeline`, và dbt chạy thành công từ 02:20 cùng ngày, giờ Việt Nam (19:20 UTC ngày 23/12).
+- **Quyền trong database:** ban đầu dbt báo lỗi `must be owner of view`, vì 11 view khôi phục từ dump thuộc user `postgres`. Em tìm ra nguyên nhân và chuẩn bị lệnh chuyển chúng sang `pipeline`; anh Kiên chạy lệnh trên RDS. dbt chạy thành công từ 02:20 cùng ngày, giờ Việt Nam (19:20 UTC ngày 23/12).
 
 Pipeline đọc API key từ file `.env.prod` trên máy chủ. Parameter Store hiện mới có `AWS_REGION` và `SECRET_TEST`; API key chưa được lưu ở đó.
 
@@ -169,7 +169,7 @@ Hiện chưa có hoá đơn thật, nên em chưa so được các số này v�
 - **Nhãn môi trường sai.** Đầu trang web hiện Development, dù web chạy trên máy chủ production.
 - **Triển khai vẫn dùng SSH.** Việc đăng nhập từ GitHub vào AWS mới thử ở một workflow riêng, chưa đưa vào luồng triển khai chính.
 - **Athena đọc một bản chụp dữ liệu.** Dữ liệu được xuất bằng tay, nên không tự cập nhật.
-- **Bước dump hằng ngày bị lỗi.** Ngày 24/12, bước cuối `dump_core_marts` không chạy được. Nguyên nhân chưa được xác nhận. Một khả năng là image pipeline cài `pg_dump` 16, còn server chạy PostgreSQL 18. Lỗi này không ảnh hưởng web.
+- **Bước dump hằng ngày bị lỗi.** Ngày 24/12, bước cuối `dump_core_marts` không chạy được. Nguyên nhân nhiều khả năng là image pipeline dùng `pg_dump` 16 trong khi RDS chạy PostgreSQL 18; chưa xác nhận bằng log. Lỗi này không ảnh hưởng web.
 - **Ngân sách là ước tính.** Em chưa đối chiếu với hoá đơn thật.
 
 ## 8. Kết quả kỳ vọng

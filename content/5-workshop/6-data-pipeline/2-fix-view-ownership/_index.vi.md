@@ -24,7 +24,7 @@ Con số 11 khớp với dự án: 7 view staging, 3 view intermediate và `sour
 
 ## Việc em đã làm
 
-Em tìm ra nguyên nhân từ log của pipeline, liệt kê 11 view, chuyển chúng sang `pipeline`, rồi kiểm tra lại log.
+Em tìm ra nguyên nhân từ log của pipeline, liệt kê 11 view và chuẩn bị lệnh chuyển chúng sang `pipeline`. Anh Kiên chạy lệnh trên RDS, sau đó em kiểm tra lại log.
 
 ## 1. Tìm các view bị lỗi
 

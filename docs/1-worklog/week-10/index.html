@@ -593,6 +593,46 @@
       </a>
       
       
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-1/" title="NTQ x AWS FCAJ Community Meetup" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/4-events-participated/event-1/">
+          <b>4.1.</b> NTQ x AWS FCAJ Community Meetup
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
     </li>
   
  
@@ -1248,7 +1288,7 @@
         <ul>
           
               <li>
-                  <a class="padding" href="https://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+                  <a class="padding" href="https://aws.amazon.com/blogs/"><i class='fab fa-aws'></i> AWS Blog</a>
               </li>
           
               <li>
@@ -1360,6 +1400,7 @@
         <li><a href="#week-10-objectives">Week 10 objectives:</a></li>
         <li><a href="#tasks-for-the-week">Tasks for the week:</a></li>
         <li><a href="#week-10-results">Week 10 results:</a></li>
+        <li><a href="#open-issues">Open issues:</a></li>
       </ul>
     </li>
   </ul>
@@ -1392,6 +1433,8 @@
 <ul>
 <li>Start the pipeline on AWS so the website receives new data again</li>
 <li>Get the scheduled dbt runs to succeed on Amazon RDS</li>
+<li>Finish the VPC, Systems Manager and STS work</li>
+<li>Build the internship report website</li>
 </ul>
 <h3 id="tasks-for-the-week">Tasks for the week:</h3>
 <table>
@@ -1407,42 +1450,66 @@
 	<tbody>
 			<tr>
 					<td>1</td>
-					<td>Opened a shell on the EC2 instance with Session Manager, built the pipeline image and started the pipeline (00:03, Vietnam time)</td>
-					<td>24/12/2026</td>
-					<td>24/12/2026</td>
+					<td>Found out why the website data had been frozen since 18 December: the server had no pipeline image and the API keys were missing</td>
+					<td>23/12/2026</td>
+					<td>23/12/2026</td>
 					<td><a href="/gamepulse-internship-report/5-workshop/6-data-pipeline/1-build-and-enable/">Workshop 5.6.1</a></td>
 			</tr>
 			<tr>
 					<td>2</td>
-					<td>Fixed the dbt error <code>must be owner of view</code> by moving 11 restored views from <code>postgres</code> to <code>pipeline</code></td>
+					<td>Opened a shell on the EC2 instance with Session Manager, built the image and started the pipeline (00:03, Vietnam time)</td>
+					<td>23/12/2026</td>
+					<td>24/12/2026</td>
+					<td><a href="/gamepulse-internship-report/5-workshop/4-systems-manager/1-session-manager/">Workshop 5.4.1</a></td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>Checked that the pipeline uses temporary credentials from the instance role through AWS STS</td>
+					<td>24/12/2026</td>
+					<td>24/12/2026</td>
+					<td><a href="/gamepulse-internship-report/5-workshop/5-sts/2-verify-role/">Workshop 5.5.2</a></td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>Found the cause of the dbt error <code>must be owner of view</code> and prepared the fix for 11 views; Kien ran the command on RDS and I checked the logs afterwards</td>
 					<td>24/12/2026</td>
 					<td>24/12/2026</td>
 					<td><a href="/gamepulse-internship-report/5-workshop/6-data-pipeline/2-fix-view-ownership/">Workshop 5.6.2</a></td>
 			</tr>
 			<tr>
-					<td>3</td>
+					<td>5</td>
 					<td>Checked the first daily run on AWS (08:00)</td>
 					<td>24/12/2026</td>
 					<td>24/12/2026</td>
-					<td><a href="/gamepulse-internship-report/5-workshop/6-data-pipeline/1-build-and-enable/">Workshop 5.6.1</a></td>
+					<td><a href="/gamepulse-internship-report/5-workshop/7-verification/">Workshop 5.7</a></td>
 			</tr>
 			<tr>
-					<td>4</td>
-					<td>TODO: other work this week</td>
-					<td>TODO</td>
-					<td>TODO</td>
-					<td>TODO</td>
+					<td>6</td>
+					<td>Reviewed the subnets, route tables and security groups; attached an S3 gateway endpoint to the public route table</td>
+					<td>24/12/2026</td>
+					<td>24/12/2026</td>
+					<td><a href="/gamepulse-internship-report/5-workshop/3-vpc/">Workshop 5.3</a></td>
+			</tr>
+			<tr>
+					<td>7</td>
+					<td>Built the report website with Hugo; selected screenshots and masked sensitive details</td>
+					<td>24/12/2026</td>
+					<td>24/12/2026</td>
+					<td><a href="https://gohugo.io/documentation/">Hugo</a></td>
 			</tr>
 	</tbody>
 </table>
 <h3 id="week-10-results">Week 10 results:</h3>
 <ul>
-<li>Player collection resumed on 24 December: the first run started at 00:05 and finished at 00:08. The data had been frozen since 18 December because the pipeline image and the API keys were missing.</li>
+<li>Player collection resumed on 24 December: the first run started at 00:05 and finished at 00:08.</li>
 <li>dbt has run successfully since 02:20 on 24 December.</li>
-<li>First daily run at 08:00 on 24 December, all successful: store 1,000, reviews 1,010, IsThereAnyDeal 1,005, dbt 151/151.</li>
-<li>The last step of that run, <code>dump_core_marts</code>, failed. The cause is still unknown and the website is not affected.</li>
+<li>The first daily run at 08:00 on 24 December collected everything: store 1,000, reviews 1,010, IsThereAnyDeal 1,005, dbt 151/151.</li>
 <li>The pipeline calls AWS with temporary credentials from the instance role. No access key is stored for it.</li>
-<li>Player data between 17:08 on 18 December and the first collection on 24 December (started 00:05, finished 00:08) is missing and cannot be recovered.</li>
+</ul>
+<h3 id="open-issues">Open issues:</h3>
+<ul>
+<li>The last step of the daily run, <code>dump_core_marts</code>, failed. The likely cause is that the image ships <code>pg_dump</code> 16 while RDS runs PostgreSQL 18. The website is not affected.</li>
+<li>Player data between 17:08 on 18 December and 00:05 on 24 December is missing and cannot be recovered.</li>
 </ul>
 
 
@@ -1773,8 +1840,26 @@
 
                     
                     
+                        
+                    
                     
 
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
                     
             
         

@@ -78,16 +78,16 @@ Production is configured to store raw responses in Amazon S3 (`RAW_STORAGE=s3`).
 ### My part: data
 
 - **Pipeline.** Hourly player collection and daily store, review and price collection. Each source has its own rate limit. Requests retry on network errors, HTTP 429 and server errors. Raw responses are only ever added, so later tables can be rebuilt.
-- **dbt.** Staging, intermediate, core and marts layers. Price history is rebuilt daily as non-overlapping periods. The marts tables act as a contract with the APIs.
+- **dbt.** Staging, intermediate, core and marts layers, with 11 marts tables. Price history is rebuilt daily as non-overlapping periods. The marts tables act as a contract with the APIs.
 - **analytics-service.** Seven read-only endpoints: health, overview, genre trends, price distribution, top discounts, platforms and source status.
-- **Dashboard.** The Home, Analytics and Data Sources pages of the GamePulse website.
+- **Website pages.** Kiên built the Home, Analytics and Data Sources pages. These pages show data from analytics-service and the marts tables I built.
 
 ### My part: AWS
 
 - **VPC:** GamePulse uses the default VPC (`172.31.0.0/16`); the team did not create a new one. I checked its subnets, route tables and security groups, and on the afternoon of 24 December 2026 I associated the S3 gateway endpoint with the public route table. [Workshop 5.3]({{< relref "/5-workshop/3-vpc" >}}) has the screenshots.
 - **Systems Manager:** on 24 December 2026 I opened a Session Manager shell on the EC2 instance, built the pipeline image and started the pipeline.
 - **STS:** the pipeline uses temporary credentials from the instance role. No AWS access key is stored for it.
-- **Database permissions:** dbt first failed with `must be owner of view`, because 11 restored views belonged to `postgres`. I moved them to `pipeline`, and dbt has succeeded since 02:20 the same day, Vietnam time (19:20 UTC on 23 December).
+- **Database permissions:** dbt first failed with `must be owner of view`, because 11 restored views belonged to `postgres`. I found the cause and prepared the command that moves them to `pipeline`; Kiên ran it on RDS. dbt has succeeded since 02:20 the same day, Vietnam time (19:20 UTC on 23 December).
 
 The pipeline reads its API keys from the `.env.prod` file on the server. Parameter Store so far holds only `AWS_REGION` and `SECRET_TEST`; the API keys are not stored there yet.
 
@@ -169,7 +169,7 @@ No real invoice is available yet, so these figures have not been compared with a
 - **Wrong environment label.** The website header shows Development, although the site runs on the production server.
 - **Deployment still uses SSH.** The GitHub sign-in to AWS was tested in a separate workflow and is not part of the main deployment yet.
 - **Athena reads a snapshot.** The data was exported by hand, so it does not update by itself.
-- **The daily dump fails.** On 24 December the last step, `dump_core_marts`, failed. The cause is not confirmed. A likely one is that the pipeline image installs `pg_dump` 16 while the server runs PostgreSQL 18. The website is not affected.
+- **The daily dump fails.** On 24 December the last step, `dump_core_marts`, failed. The most likely cause is that the pipeline image uses `pg_dump` 16 while RDS runs PostgreSQL 18; this has not been confirmed in the log yet. The website is not affected.
 - **The budget is an estimate.** It has not been checked against a real bill.
 
 ## 8. Expected Outcomes

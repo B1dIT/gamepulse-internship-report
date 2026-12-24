@@ -14,7 +14,7 @@ pre: "<b>5.7.</b> "
 curl -sS -o /dev/null -w '%{http_code} %{ssl_verify_result}\n' https://<DOMAIN>/
 ```
 
-{{< screenshot src="5-workshop/website-home.png" caption="Trang chủ GamePulse: Market overview với 1.000 game được theo dõi và các game nhiều người chơi nhất" >}}
+{{< screenshot src="5-workshop/website-home.png" caption="Trang chủ GamePulse: Market overview với 1.000 game được theo dõi và các game nhiều người chơi nhất. Giao diện trang do anh Kiên làm; trang hiển thị dữ liệu từ analytics-service và các bảng marts do em xây dựng" >}}
 
 **Kết quả mong đợi.** `200 0`: trang tải được và chứng chỉ HTTPS hợp lệ.
 
@@ -27,11 +27,11 @@ curl -sS -o /dev/null -w '%{http_code} %{ssl_verify_result}\n' https://<DOMAIN>/
 1. Mở trang **Data Sources** của GamePulse.
 2. So thời điểm cập nhật cuối của từng nguồn với lịch chạy.
 
-{{< screenshot src="5-workshop/07-verification.png" caption="Trang Data Sources: 4 nguồn Ok, IGDB và SteamSpy Stale; Steam Players lấy lần cuối lúc 9:08 AM UTC ngày 24/12/2026" need="Ảnh cần có: trang Data Sources của GamePulse, thấy thời điểm cập nhật cuối của từng nguồn." >}}
+{{< screenshot src="5-workshop/07-verification.png" caption="Trang Data Sources: 4 nguồn Ok, IGDB và SteamSpy Stale; Steam Players lấy lần cuối lúc 9:08 AM UTC ngày 24/12/2026. Giao diện trang do anh Kiên làm; trang hiển thị dữ liệu từ analytics-service và các bảng marts do em xây dựng" need="Ảnh cần có: trang Data Sources của GamePulse, thấy thời điểm cập nhật cuối của từng nguồn." >}}
 
 **Kết quả mong đợi.** Dữ liệu người chơi cũ khoảng một giờ trở lại. Giá và đánh giá là của lần chạy 08:00 gần nhất. IGDB và SteamSpy chưa có dữ liệu.
 
-{{< screenshot src="5-workshop/market-analytics.png" caption="Trang Analytics, biểu đồ Genre player trends: số người chơi của sáu thể loại trên trục từ 16 đến 25/12/2026. Mỗi đường có hai điểm trước giữa biểu đồ và hai điểm sau, ở giữa không có điểm nào, đúng khoảng thiếu dữ liệu người chơi từ 18 đến 24/12. Bên dưới là phân bố giá và mức giảm giá" >}}
+{{< screenshot src="5-workshop/market-analytics.png" caption="Trang Analytics, biểu đồ Genre player trends: số người chơi của sáu thể loại trên trục từ 16 đến 25/12/2026. Mỗi đường có hai điểm trước giữa biểu đồ và hai điểm sau, ở giữa không có điểm nào, đúng khoảng thiếu dữ liệu người chơi từ 18 đến 24/12. Bên dưới là phân bố giá và mức giảm giá. Giao diện trang do anh Kiên làm; trang hiển thị dữ liệu từ analytics-service và các bảng marts do em xây dựng" >}}
 
 ## Danh sách kiểm tra
 
@@ -54,4 +54,4 @@ curl -sS -o /dev/null -w '%{http_code} %{ssl_verify_result}\n' https://<DOMAIN>/
 - Chỉ số tăng trưởng 7 ngày cần 14 ngày dữ liệu.
 - Pipeline vẫn đọc API key từ `.env.prod`. Key chưa có trong Parameter Store.
 - Đầu trang web hiện nhãn Development, dù web chạy trên máy chủ production.
-- `dump_core_marts` bị lỗi ngày 24/12.
+- `dump_core_marts` bị lỗi ngày 24/12, nhiều khả năng vì image dùng `pg_dump` 16 trong khi RDS chạy PostgreSQL 18.

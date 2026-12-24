@@ -4,32 +4,42 @@ weight: 7
 pre: "<b>7.</b> "
 ---
 
-I will write these answers myself.
+## Overall evaluation
 
-## Overall experience
+### 1. Working environment
 
-TODO
+The environment is relaxed and friendly, so it is easy to focus and to ask questions when I need help.
 
-## Working environment
+### 2. Support from mentors and admins
 
-TODO
+The mentors and admins are enthusiastic and highly skilled.
 
-## Support from mentors and the team
+### 3. How well the work matched my studies
 
-TODO
+The work fits my field of study. I could apply what I know to a project with real data.
 
-## How well the work matched my studies
+### 4. Learning and skill development
 
-TODO
+I learned the most in three areas:
 
-## What I learned
+- **Teamwork:** splitting work, handing it over and coordinating in a team of four.
+- **Data:** collecting, processing and serving data for a product.
+- **AWS services:** hands-on work with VPC, Systems Manager and STS.
 
-TODO
+### 5. Culture and team spirit
 
-## Suggestions for the programme
+People are sociable and close to one another.
 
-TODO
+## Other questions
 
-## Advice for future interns
+**What satisfied me most during the internship?**
+The mentors, the admins and the workspace.
 
-TODO
+**What should the programme improve?**
+I do not have a specific suggestion at the moment.
+
+**Would I recommend the programme to a friend?**
+Yes, because the environment is friendly, the mentors are supportive and the work is close to my field of study.
+
+**Would I like to continue with the programme?**
+Yes.

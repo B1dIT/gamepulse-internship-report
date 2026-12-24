@@ -26,16 +26,25 @@ Những thông tin còn thiếu, không tự điền vào báo cáo. Mỗi mục
 
 ## Thông tin còn thiếu
 
-- [ ] Worklog tuần 1–4, 6–8, 11: mục tiêu, công việc, kết quả
-- [ ] Worklog tuần 10: việc khác ngoài ngày 24/12
+- [x] Trang đầu: thêm số điện thoại, email và ảnh cá nhân (`_anh-goc/anhava.jpg` → `static/images/profile.jpg`, đã xoá EXIF và Photoshop metadata) theo yêu cầu của em, cả en và vi
+- [x] Worklog tuần 1–8 và 10: đã cập nhật (en, vi)
+- [x] Worklog tuần 11: đã có kế hoạch (en, vi), viết ngày 24/12
+- [ ] Trang tổng Worklog (en, vi) còn ghi "Các tuần còn lại ghi TODO", nay đã cũ vì các tuần đều có nội dung
+- [ ] Worklog tuần 11: thay kế hoạch bằng kết quả thật vào cuối tuần
+- [ ] Worklog tuần 10, phần Open issues: còn ghi thiếu dữ liệu "đến 00:05 ngày 24/12", các trang khác ghi "đến lượt lấy đầu tiên (bắt đầu 00:05, hoàn tất 00:08)"
 - [x] Mốc thời gian: lượt lấy số người chơi đầu tiên bắt đầu 00:05, hoàn tất 00:08 ngày 24/12 giờ Việt Nam (5.6.1, 5.7, worklog tuần 10, Proposal, Blog 2); chú thích ảnh log chỉ dùng mốc 00:08
 - [x] Kết quả thử đăng nhập GitHub vào AWS: đạt, theo báo cáo của trưởng nhóm (Proposal, 5.5.2)
-- [ ] Nguyên nhân bước `dump_core_marts` lỗi: đọc log (khả năng: `pg_dump` 16 với server PostgreSQL 18)
+- [x] `dump_core_marts` lỗi: đã ghi nhiều khả năng do image dùng `pg_dump` 16 còn RDS chạy PostgreSQL 18 (Proposal, 5.6.1, 5.7, worklog tuần 10)
+- [ ] Xác nhận nguyên nhân `dump_core_marts` bằng log
+- [x] Người làm: các trang Home, Analytics, Data Sources do anh Kiên làm (Kiên phụ trách EC2, RDS, IAM); phần của em là pipeline Python, dbt, 11 bảng marts, analytics-service (7 endpoint), VPC, Systems Manager, STS (trang đầu, Proposal, chú thích ảnh 5.7). "Dashboard tiến độ" ở tuần 9 là việc khác của em, giữ nguyên
+- [x] Quyền database (11 view): em tìm nguyên nhân và chuẩn bị lệnh sửa, anh Kiên chạy lệnh trên RDS, em kiểm tra lại log. Đã khớp ở worklog tuần 10, Self-Assessment tiêu chí 10, Proposal mục 4 và Workshop 5.6.2
+- [x] Link tài liệu: đã kiểm tra 44 link; thay `https://awsstudygroup.com` (tên miền không còn tồn tại) bằng AWS Blogs chính thức trong menu `hugo.toml` (en: aws.amazon.com/blogs/, vi: aws.amazon.com/vi/blogs/)
+- [ ] Link nhóm Facebook AWS Study Group yêu cầu đăng nhập Facebook để xem
 - [x] Kiểm tra production ngày 21/12: đạt, theo báo cáo của trưởng nhóm (Proposal mục 5)
 - [x] Budget: 48,09 USD/tháng, theo ước tính Pricing Calculator của nhóm ngày 19/12
 - [ ] Budget: đối chiếu với hoá đơn thật khi có
 - [ ] Blogs: đọc lại 3 bài nháp; sau khi đăng thì thêm ngày, link và bỏ chữ DRAFT
-- [ ] Events: chưa tham dự sự kiện nào
-- [ ] Self-Assessment: mức đánh giá 12 tiêu chí, minh chứng còn trống, điểm mạnh, điểm cần cải thiện, hướng phát triển
-- [ ] Sharing and Feedback: toàn bộ
+- [x] Events: đã tham dự NTQ x AWS FCAJ Community Meetup ngày 05/12/2026 (trang 4 và 4.1, worklog tuần 8; en, vi). Không có ảnh `_anh-goc/event-1.jpg` nên trang 4.1 chưa có ảnh
+- [x] Self-Assessment: đã có mức đánh giá 12 tiêu chí, minh chứng, điểm mạnh, điểm cần cải thiện, hướng phát triển (en, vi)
+- [x] Sharing and Feedback: đã viết (en, vi)
 - [ ] Trường có yêu cầu khai báo việc dùng AI không? Nhiều commit trong repo GamePulse ghi đồng tác giả là Claude.
