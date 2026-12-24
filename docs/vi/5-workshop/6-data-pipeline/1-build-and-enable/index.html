@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="vi" class="js csstransforms3d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="generator" content="Hugo 0.173.0">
+    <meta name="description" content="Báo cáo thực tập: GamePulse, nền tảng dữ liệu game PC">
+
+
+    <link rel="icon" href="/gamepulse-internship-report/images/favicon.png" type="image/png">
+
+    <title>Build và bật pipeline :: Báo cáo thực tập GamePulse</title>
+
+    
+    <link href="/gamepulse-internship-report/css/nucleus.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/fontawesome-all.min.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/hybrid.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/featherlight.min.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/perfect-scrollbar.min.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/auto-complete.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/atom-one-dark-reasonable.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/theme.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/tabs.css" rel="stylesheet">
+    <link href="/gamepulse-internship-report/css/hugo-theme.css" rel="stylesheet">
+    
+    <link href="/gamepulse-internship-report/css/theme-workshop.css" rel="stylesheet">
+    
+    <link href="/gamepulse-internship-report/css/custom.css" rel="stylesheet">
+
+    <script src="/gamepulse-internship-report/js/jquery-3.3.1.min.js"></script>
+
+    <style>
+      :root #header + #content > #left > #rlblock_left{
+          display:none !important;
+      }
+      
+        :not(pre) > code + span.copy-to-clipboard {
+            display: none;
+        }
+      
+    </style>
+    
+  </head>
+  <body class="" data-url="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/1-build-and-enable/">
+    <nav id="sidebar" class="showVisitedLinks">
+
+
+
+  <div id="header-wrapper">
+    <div id="header">
+      <a id="logo" href="/gamepulse-internship-report/vi/" aria-label="Báo cáo thực tập GamePulse">
+
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="30%"><defs><style>.cls-1{fill:#fff;}.cls-2{fill:#f90;fill-rule:evenodd;}</style></defs><title>AWS-Logo_White-Color</title><path class="cls-1" d="M14.09,10.85a4.7,4.7,0,0,0,.19,1.48,7.73,7.73,0,0,0,.54,1.19.77.77,0,0,1,.12.38.64.64,0,0,1-.32.49l-1,.7a.83.83,0,0,1-.44.15.69.69,0,0,1-.49-.23,3.8,3.8,0,0,1-.6-.77q-.25-.42-.51-1a6.14,6.14,0,0,1-4.89,2.3,4.54,4.54,0,0,1-3.32-1.19,4.27,4.27,0,0,1-1.22-3.2A4.28,4.28,0,0,1,3.61,7.75,6.06,6.06,0,0,1,7.69,6.46a12.47,12.47,0,0,1,1.76.13q.92.13,1.91.36V5.73a3.65,3.65,0,0,0-.79-2.66A3.81,3.81,0,0,0,7.86,2.3a7.71,7.71,0,0,0-1.79.22,12.78,12.78,0,0,0-1.79.57,4.55,4.55,0,0,1-.58.22l-.26,0q-.35,0-.35-.52V2a1.09,1.09,0,0,1,.12-.58,1.2,1.2,0,0,1,.47-.35A10.88,10.88,0,0,1,5.77.32,10.19,10.19,0,0,1,8.36,0a6,6,0,0,1,4.35,1.35,5.49,5.49,0,0,1,1.38,4.09ZM7.34,13.38a5.36,5.36,0,0,0,1.72-.31A3.63,3.63,0,0,0,10.63,12,2.62,2.62,0,0,0,11.19,11a5.63,5.63,0,0,0,.16-1.44v-.7a14.35,14.35,0,0,0-1.53-.28,12.37,12.37,0,0,0-1.56-.1,3.84,3.84,0,0,0-2.47.67A2.34,2.34,0,0,0,5,11a2.35,2.35,0,0,0,.61,1.76A2.4,2.4,0,0,0,7.34,13.38Zm13.35,1.8a1,1,0,0,1-.64-.16,1.3,1.3,0,0,1-.35-.65L15.81,1.51a3,3,0,0,1-.15-.67.36.36,0,0,1,.41-.41H17.7a1,1,0,0,1,.65.16,1.4,1.4,0,0,1,.33.65l2.79,11,2.59-11A1.17,1.17,0,0,1,24.39.6a1.1,1.1,0,0,1,.67-.16H26.4a1.1,1.1,0,0,1,.67.16,1.17,1.17,0,0,1,.32.65L30,12.39,32.88,1.25A1.39,1.39,0,0,1,33.22.6a1,1,0,0,1,.65-.16h1.54a.36.36,0,0,1,.41.41,1.36,1.36,0,0,1,0,.26,3.64,3.64,0,0,1-.12.41l-4,12.86a1.3,1.3,0,0,1-.35.65,1,1,0,0,1-.64.16H29.25a1,1,0,0,1-.67-.17,1.26,1.26,0,0,1-.32-.67L25.67,3.64,23.11,14.34a1.26,1.26,0,0,1-.32.67,1,1,0,0,1-.67.17Zm21.36.44a11.28,11.28,0,0,1-2.56-.29,7.44,7.44,0,0,1-1.92-.67,1,1,0,0,1-.61-.93v-.84q0-.52.38-.52a.9.9,0,0,1,.31.06l.42.17a8.77,8.77,0,0,0,1.83.58,9.78,9.78,0,0,0,2,.2,4.48,4.48,0,0,0,2.43-.55,1.76,1.76,0,0,0,.86-1.57,1.61,1.61,0,0,0-.45-1.16A4.29,4.29,0,0,0,43,9.22l-2.41-.76A5.15,5.15,0,0,1,38,6.78a3.94,3.94,0,0,1-.83-2.41,3.7,3.7,0,0,1,.45-1.85,4.47,4.47,0,0,1,1.19-1.37A5.27,5.27,0,0,1,40.51.29,7.4,7.4,0,0,1,42.6,0a8.87,8.87,0,0,1,1.12.07q.57.07,1.08.19t.95.26a4.27,4.27,0,0,1,.7.29,1.59,1.59,0,0,1,.49.41.94.94,0,0,1,.15.55v.79q0,.52-.38.52a1.76,1.76,0,0,1-.64-.2,7.74,7.74,0,0,0-3.2-.64,4.37,4.37,0,0,0-2.21.47,1.6,1.6,0,0,0-.79,1.48,1.58,1.58,0,0,0,.49,1.18,4.94,4.94,0,0,0,1.83.92L44.55,7a5.08,5.08,0,0,1,2.57,1.6A3.76,3.76,0,0,1,47.9,11a4.21,4.21,0,0,1-.44,1.93,4.4,4.4,0,0,1-1.21,1.47,5.43,5.43,0,0,1-1.85.93A8.25,8.25,0,0,1,42.05,15.62Z"></path><path class="cls-2" d="M45.19,23.81C39.72,27.85,31.78,30,25,30A36.64,36.64,0,0,1,.22,20.57c-.51-.46-.06-1.09.56-.74A49.78,49.78,0,0,0,25.53,26.4,49.23,49.23,0,0,0,44.4,22.53C45.32,22.14,46.1,23.14,45.19,23.81Z"></path><path class="cls-2" d="M47.47,21.21c-.7-.9-4.63-.42-6.39-.21-.53.06-.62-.4-.14-.74,3.13-2.2,8.27-1.57,8.86-.83s-.16,5.89-3.09,8.35c-.45.38-.88.18-.68-.32C46.69,25.8,48.17,22.11,47.47,21.21Z"></path></svg>
+
+</a>
+
+    </div>
+    
+        <div class="searchbox">
+    <label for="search-by"><i class="fas fa-search"></i></label>
+    <input data-search-input id="search-by" type="search" placeholder="Tìm kiếm...">
+    <span data-search-clear=""><i class="fas fa-times"></i></span>
+</div>
+
+<script type="text/javascript" src="/gamepulse-internship-report/js/lunr.min.js"></script>
+<script type="text/javascript" src="/gamepulse-internship-report/js/auto-complete.js"></script>
+<script type="text/javascript">
+    var baseurl = "https:\/\/b1dit.github.io\/gamepulse-internship-report\/vi\/";
+</script>
+<script type="text/javascript" src="/gamepulse-internship-report/js/search.js"></script>
+
+    
+  </div>
+  
+
+    <div class="highlightable">
+    <ul class="topics">
+
+        
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/" title="Nhật ký công việc" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/">
+          <b>1.</b> Nhật ký công việc
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-01/" title="Nhật ký công việc tuần 1" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/week-01/">
+          <b>1.1.</b> Nhật ký công việc tuần 1
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-02/" title="Nhật ký công việc tuần 2" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/week-02/">
+          <b>1.2.</b> Nhật ký công việc tuần 2
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-03/" title="Nhật ký công việc tuần 3" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/week-03/">
+          <b>1.3.</b> Nhật ký công việc tuần 3
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-04/" title="Nhật ký công việc tuần 4" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/week-04/">
+          <b>1.4.</b> Nhật ký công việc tuần 4
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-05/" title="Nhật ký công việc tuần 5" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/week-05/">
+          <b>1.5.</b> Nhật ký công việc tuần 5
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-06/" title="Nhật ký công việc tuần 6" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/week-06/">
+          <b>1.6.</b> Nhật ký công việc tuần 6
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-07/" title="Nhật ký công việc tuần 7" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/week-07/">
+          <b>1.7.</b> Nhật ký công việc tuần 7
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-08/" title="Nhật ký công việc tuần 8" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/week-08/">
+          <b>1.8.</b> Nhật ký công việc tuần 8
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-09/" title="Nhật ký công việc tuần 9" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/week-09/">
+          <b>1.9.</b> Nhật ký công việc tuần 9
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-10/" title="Nhật ký công việc tuần 10" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/week-10/">
+          <b>1.10.</b> Nhật ký công việc tuần 10
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-11/" title="Nhật ký công việc tuần 11" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/1-worklog/week-11/">
+          <b>1.11.</b> Nhật ký công việc tuần 11
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/2-proposal/" title="Bản đề xuất" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/2-proposal/">
+          <b>2.</b> Bản đề xuất
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/" title="Các bài blog" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/3-blogs-posted/">
+          <b>3.</b> Các bài blog
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-1/" title="[DRAFT] S3 Gateway Endpoint: đường riêng tới S3" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-1/">
+          <b>3.1.</b> [DRAFT] S3 Gateway Endpoint: đường riêng tới S3
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-2/" title="[DRAFT] Quản lý máy chủ mà không cần SSH" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-2/">
+          <b>3.2.</b> [DRAFT] Quản lý máy chủ mà không cần SSH
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-3/" title="[DRAFT] AWS STS: quyền truy cập có hạn" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-3/">
+          <b>3.3.</b> [DRAFT] AWS STS: quyền truy cập có hạn
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/4-events-participated/" title="Các sự kiện đã tham gia" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/4-events-participated/">
+          <b>4.</b> Các sự kiện đã tham gia
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/" title="Workshop" class="dd-item
+        parent
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/">
+          <b>5.</b> Workshop
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/1-overview/" title="Kiến trúc và tổng quan" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/1-overview/">
+          <b>5.1.</b> Kiến trúc và tổng quan
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/2-prerequisites/" title="Chuẩn bị" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/2-prerequisites/">
+          <b>5.2.</b> Chuẩn bị
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/3-vpc/" title="Amazon VPC" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/3-vpc/">
+          <b>5.3.</b> Amazon VPC
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/3-vpc/1-subnets-route-tables/" title="Subnet và bảng định tuyến" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/3-vpc/1-subnets-route-tables/">
+          <b>5.3.1.</b> Subnet và bảng định tuyến
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/3-vpc/2-security-groups/" title="Security group" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/3-vpc/2-security-groups/">
+          <b>5.3.2.</b> Security group
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/3-vpc/3-s3-gateway-endpoint/" title="S3 Gateway Endpoint" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/3-vpc/3-s3-gateway-endpoint/">
+          <b>5.3.3.</b> S3 Gateway Endpoint
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/4-systems-manager/" title="AWS Systems Manager" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/4-systems-manager/">
+          <b>5.4.</b> AWS Systems Manager
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/4-systems-manager/1-session-manager/" title="Session Manager" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/4-systems-manager/1-session-manager/">
+          <b>5.4.1.</b> Session Manager
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/4-systems-manager/2-parameter-store/" title="Parameter Store" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/4-systems-manager/2-parameter-store/">
+          <b>5.4.2.</b> Parameter Store
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/5-sts/" title="AWS STS" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/5-sts/">
+          <b>5.5.</b> AWS STS
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/5-sts/1-temporary-credentials/" title="Thông tin xác thực tạm thời" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/5-sts/1-temporary-credentials/">
+          <b>5.5.1.</b> Thông tin xác thực tạm thời
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/5-sts/2-verify-role/" title="Kiểm tra role đang dùng" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/5-sts/2-verify-role/">
+          <b>5.5.2.</b> Kiểm tra role đang dùng
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/" title="Pipeline dữ liệu trên AWS" class="dd-item
+        parent
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/">
+          <b>5.6.</b> Pipeline dữ liệu trên AWS
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+        <ul>
+          
+          
+            
+          
+          
+
+        
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/1-build-and-enable/" title="Build và bật pipeline" class="dd-item
+        
+        active
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/1-build-and-enable/">
+          <b>5.6.1.</b> Build và bật pipeline
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/2-fix-view-ownership/" title="Sửa quyền sở hữu view cho dbt" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/2-fix-view-ownership/">
+          <b>5.6.2.</b> Sửa quyền sở hữu view cho dbt
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/7-verification/" title="Kiểm tra hệ thống" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/7-verification/">
+          <b>5.7.</b> Kiểm tra hệ thống
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+            
+            
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/5-workshop/8-cleanup/" title="Dọn dẹp" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/5-workshop/8-cleanup/">
+          <b>5.8.</b> Dọn dẹp
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+            
+          
+        
+        </ul>
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/6-self-assessment/" title="Tự đánh giá" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/6-self-assessment/">
+          <b>6.</b> Tự đánh giá
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/7-sharing-and-feedback/" title="Chia sẻ và góp ý" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/7-sharing-and-feedback/">
+          <b>7.</b> Chia sẻ và góp ý
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+          
+
+
+
+
+ 
+  
+    
+    <li data-nav-id="/gamepulse-internship-report/vi/8-references/" title="Tài liệu tham khảo" class="dd-item
+        
+        
+        
+        ">
+      <a href="/gamepulse-internship-report/vi/8-references/">
+          <b>8.</b> Tài liệu tham khảo
+          
+            <i class="fas fa-check read-icon"></i>
+          
+      </a>
+      
+      
+    </li>
+  
+ 
+
+          
+        
+    </ul>
+
+    
+    
+      <section id="shortcuts">
+        <h3>Nội dung khác</h3>
+        <ul>
+          
+              <li>
+                  <a class="padding" href="https://awsstudygroup.com"><i class='fab fa-aws'></i> AWS Study Group - Blog</a>
+              </li>
+          
+              <li>
+                  <a class="padding" href="https://www.facebook.com/groups/awsstudygroupfcj"><i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB</a>
+              </li>
+          
+        </ul>
+      </section>
+    
+
+    
+    <section id="prefooter">
+      <hr/>
+      <ul>
+      
+        <li>
+          <a class="padding">
+            <i class="fas fa-language fa-fw"></i>
+          <div class="select-style">
+            <select id="select-language" onchange="location = this.value;">
+          
+            <option value="/gamepulse-internship-report/5-workshop/6-data-pipeline/1-build-and-enable/">English</option>
+          
+            <option value="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/1-build-and-enable/" selected>Tiếng Việt</option>
+          
+        </select>
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+          width="255px" height="255px" viewBox="0 0 255 255" style="enable-background:new 0 0 255 255;" xml:space="preserve">
+          <g>
+            <g id="arrow-drop-down">
+              <polygon points="0,63.75 127.5,191.25 255,63.75 		" />
+            </g>
+          </g>
+        </svg>
+        </div>
+        </a>
+        </li>
+      
+
+      
+        <li><a class="padding" href="#" data-clear-history-toggle=""><i class="fas fa-history fa-fw"></i> Xóa lịch sử..</a></li>
+      
+      </ul>
+    </section>
+    
+    <section id="footer">
+      <div class="report-meta">
+  <p><b>Workshop</b><br><span>GamePulse</span></p>
+  <p><b>Chương trình</b><br>First Cloud AI Journey</p>
+  <p><b>Cập nhật lần cuối</b><br><i>24-12-2026</i></p>
+  <p><b>Tác giả</b><br><i>Khổng Quang Hưng</i></p>
+</div>
+
+    </section>
+  </div>
+</nav>
+
+
+
+
+        <section id="body">
+        <div id="overlay"></div>
+        <div class="padding highlightable">
+              
+              <div>
+                <div id="top-bar">
+                
+                
+                <div id="breadcrumbs" itemscope="" itemtype="http://data-vocabulary.org/Breadcrumb">
+                    <span id="sidebar-toggle-span">
+                        <a href="#" id="sidebar-toggle" data-sidebar-toggle="">
+                          <i class="fas fa-bars"></i>
+                        </a>
+                    </span>
+                  
+                  <span id="toc-menu"><i class="fas fa-list-alt"></i></span>
+                  
+                  <span class="links">
+                 
+                 
+                    
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            
+            
+          
+          
+            <a href='/gamepulse-internship-report/vi/'>Báo cáo thực tập</a> > <a href='/gamepulse-internship-report/vi/5-workshop/'>Workshop</a> > <a href='/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/'>Pipeline dữ liệu trên AWS</a> > Build và bật pipeline
+          
+        
+          
+        
+          
+        
+          
+        
+                 
+                  </span>
+                </div>
+                
+                    <div class="progress">
+    <div class="wrapper">
+<nav id="TableOfContents">
+  <ul>
+    <li><a href="#vấn-đề">Vấn đề</a></li>
+    <li><a href="#1-kiểm-tra-key">1. Kiểm tra key</a></li>
+    <li><a href="#2-build-image">2. Build image</a></li>
+    <li><a href="#3-bật-pipeline">3. Bật pipeline</a></li>
+    <li><a href="#4-kiểm-tra-lượt-chạy-đầu">4. Kiểm tra lượt chạy đầu</a></li>
+    <li><a href="#diễn-biến-ngày-24122026">Diễn biến ngày 24/12/2026</a></li>
+  </ul>
+</nav>
+    </div>
+</div>
+
+                
+              </div>
+            </div>
+            
+        <div id="head-tags">
+        
+        </div>
+        
+        <div id="body-inner">
+          
+            <h1>
+              
+              Build và bật pipeline
+            </h1>
+          
+
+        
+
+
+
+	<h2 id="vấn-đề">Vấn đề</h2>
+<p>Trang web đứng ở dữ liệu ngày 18/12, vì máy chủ chưa có image pipeline và thiếu API key.</p>
+<p>Các lệnh dưới đây viết theo file Docker và hướng dẫn triển khai của dự án. Chúng minh hoạ cách làm, không phải bản chép lại lệnh em đã gõ.</p>
+<h2 id="1-kiểm-tra-key">1. Kiểm tra key</h2>
+<p><strong>Mục đích.</strong> Thiếu key thì pipeline vẫn chạy nhưng không lấy được dữ liệu.</p>
+<p><strong>Thao tác.</strong> Mở shell <a href="/gamepulse-internship-report/vi/5-workshop/4-systems-manager/1-session-manager/">Session Manager</a> và vào thư mục dự án. Đếm số key mà không in chúng ra.</p>
+<pre><code class="language-bash">grep -cE '^(STEAM_API_KEY|ITAD_API_KEY)=.+' .env.prod
+</code></pre>
+<p><strong>Kết quả mong đợi.</strong> <code>2</code>.</p>
+<h2 id="2-build-image">2. Build image</h2>
+<p><strong>Mục đích.</strong> Image chứa các collector Python và dbt.</p>
+<p><strong>Thao tác.</strong> Build ngay trên máy chủ.</p>
+<pre><code class="language-bash">docker build -t ghcr.io/&lt;OWNER&gt;/gamepulse-pipeline:latest \
+  -f pipeline/Dockerfile .
+</code></pre>
+<p><strong>Kết quả mong đợi.</strong> Quá trình build kết thúc mà không báo lỗi.</p>
+<h2 id="3-bật-pipeline">3. Bật pipeline</h2>
+<p><strong>Mục đích.</strong> Pipeline không tự chạy theo mặc định, để việc thu thập luôn là lựa chọn có chủ ý.</p>
+<p><strong>Thao tác.</strong> Chắc chắn không có bộ lập lịch nào khác đang chạy, rồi bật service.</p>
+<pre><code class="language-bash">docker compose -f docker-compose.prod.yml --env-file .env.prod up -d pipeline
+</code></pre>
+<p><strong>Kết quả mong đợi.</strong> Container khởi động.</p>
+<h2 id="4-kiểm-tra-lượt-chạy-đầu">4. Kiểm tra lượt chạy đầu</h2>
+<p><strong>Mục đích.</strong> Container đang chạy chưa chứng minh là có dữ liệu về.</p>
+<p><strong>Thao tác.</strong> Đọc trạng thái và những dòng log cuối.</p>
+<pre><code class="language-bash">docker compose -f docker-compose.prod.yml --env-file .env.prod ps pipeline
+docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 50 pipeline
+</code></pre>
+<div class="shot-todo"><strong>TODO</strong> · Trạng thái và log của pipeline trên máy chủ<br>Ảnh cần có: trạng thái container pipeline hoặc log lượt lấy số người chơi đầu tiên, có giờ. Che key và địa chỉ.<br><code>static/images/5-workshop/pipeline-running.png</code></div>
+<p><strong>Kết quả mong đợi.</strong> Trạng thái là <strong>Up</strong> và log có một lượt lấy số người chơi.</p>
+<h2 id="diễn-biến-ngày-24122026">Diễn biến ngày 24/12/2026</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Giờ Việt Nam</th>
+					<th>Sự việc</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>00:03</td>
+					<td>Em mở Session Manager, build image và bật pipeline</td>
+			</tr>
+			<tr>
+					<td>00:05</td>
+					<td>Số người chơi bắt đầu về lại</td>
+			</tr>
+			<tr>
+					<td>02:20</td>
+					<td>dbt thành công sau khi <a href="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/2-fix-view-ownership/">sửa quyền sở hữu</a></td>
+			</tr>
+			<tr>
+					<td>08:00</td>
+					<td>Lần chạy hằng ngày đầu tiên</td>
+			</tr>
+	</tbody>
+</table>
+<p>Kết quả lần chạy hằng ngày:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Bước</th>
+					<th>Kết quả</th>
+					<th>Trạng thái</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Cửa hàng</td>
+					<td>1.000</td>
+					<td>Thành công</td>
+			</tr>
+			<tr>
+					<td>Đánh giá</td>
+					<td>1.010</td>
+					<td>Thành công</td>
+			</tr>
+			<tr>
+					<td>IsThereAnyDeal</td>
+					<td>1.005</td>
+					<td>Thành công</td>
+			</tr>
+			<tr>
+					<td>dbt</td>
+					<td>151/151</td>
+					<td>Thành công</td>
+			</tr>
+			<tr>
+					<td><code>dump_core_marts</code></td>
+					<td></td>
+					<td>Lỗi</td>
+			</tr>
+	</tbody>
+</table>
+<p>Chưa rõ vì sao bước dump lỗi, và web không bị ảnh hưởng. Một khả năng là lệch phiên bản: image của dự án cài <code>pg_dump</code> 16, bản này từ chối dump server PostgreSQL 18. <strong>TODO:</strong> xác nhận trong log.</p>
+<p>Dữ liệu người chơi từ 17:08 ngày 18/12 đến 00:05 ngày 24/12 bị thiếu. Steam chỉ cho biết số người chơi hiện tại, nên không lấy bù được.</p>
+
+
+
+
+
+<footer class=" footline" >
+	
+</footer>
+
+        
+        </div>
+        
+
+      </div>
+
+    <div id="navigation">
+        
+        
+
+        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                        
+                    
+                    
+
+                    
+                        
+            
+            
+                
+                    
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                        
+                        
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+                        
+            
+            
+                
+                    
+                
+                
+
+                    
+                    
+                    
+
+                    
+            
+        
+                    
+            
+        
+
+        
+
+
+	 
+	 
+		
+			<a class="nav nav-prev" href="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/" title="Pipeline dữ liệu trên AWS"> <i class="fa fa-chevron-left"></i></a>
+		
+		
+			<a class="nav nav-next" href="/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/2-fix-view-ownership/" title="Sửa quyền sở hữu view cho dbt" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>
+		
+	
+    </div>
+
+    </section>
+
+    <div style="left: -1000px; overflow: scroll; position: absolute; top: -1000px; border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;">
+      <div style="border: none; box-sizing: content-box; height: 200px; margin: 0px; padding: 0px; width: 200px;"></div>
+    </div>
+    <script src="/gamepulse-internship-report/js/clipboard.min.js"></script>
+    <script src="/gamepulse-internship-report/js/perfect-scrollbar.min.js"></script>
+    <script src="/gamepulse-internship-report/js/perfect-scrollbar.jquery.min.js"></script>
+    <script src="/gamepulse-internship-report/js/jquery.sticky.js"></script>
+    <script src="/gamepulse-internship-report/js/featherlight.min.js"></script>
+    <script src="/gamepulse-internship-report/js/highlight.pack.js"></script>
+    <script>hljs.initHighlightingOnLoad();</script>
+    <script src="/gamepulse-internship-report/js/modernizr.custom-3.6.0.js"></script>
+    <script src="/gamepulse-internship-report/js/learn.js"></script>
+    <script src="/gamepulse-internship-report/js/hugo-learn.js"></script>
+    
+        
+            <script src="/gamepulse-internship-report/mermaid/mermaid.js"></script>
+        
+        <script>
+            mermaid.initialize({ startOnLoad: true });
+        </script>
+    
+    
+
+  </body>
+</html>

@@ -12,10 +12,6 @@ title: "Báo cáo thực tập"
 
 **Họ và tên:** Khổng Quang Hưng
 
-**Số điện thoại:** 0359318661
-
-**Email:** B1dgenz@gmail.com
-
 **Trường:** FPT Greenwich
 
 **Ngành:** Công nghệ thông tin
@@ -38,7 +34,7 @@ GamePulse thu thập dữ liệu game PC từ nhiều nguồn công khai, rồi 
 
 Phần em phụ trách:
 
-- **Dữ liệu:** pipeline thu thập, các bước biến đổi bằng dbt, API analytics-service và dashboard.
+- **Dữ liệu:** pipeline thu thập, các bước biến đổi bằng dbt, API analytics-service và các trang Home, Analytics, Data Sources.
 - **AWS:** mạng VPC, AWS STS và AWS Systems Manager.
 
 ## Nội dung báo cáo
@@ -50,3 +46,4 @@ Phần em phụ trách:
 5. [Workshop]({{< relref "/5-workshop" >}})
 6. [Tự đánh giá]({{< relref "/6-self-assessment" >}})
 7. [Chia sẻ và góp ý]({{< relref "/7-sharing-and-feedback" >}})
+8. [Tài liệu tham khảo]({{< relref "/8-references" >}})

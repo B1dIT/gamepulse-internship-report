@@ -74,12 +74,14 @@ graph TB
 
 - **EC2 `t3.small`** chạy các container của ứng dụng bằng Docker Compose.
 - **RDS PostgreSQL 18, `db.t4g.micro`, Single-AZ** lưu dữ liệu. Theo thiết kế, database không mở ra internet và chỉ nhận kết nối từ security group của ứng dụng.
+- **Caddy** phục vụ trang web qua HTTPS với tên miền DuckDNS.
+- **Không dùng NAT gateway**, vì chỉ máy EC2 cần gọi ra internet.
 - **Session Manager** cho quản trị viên mở shell mà không cần SSH key.
 - **AWS STS** cấp quyền tạm thời cho instance role, nên pipeline không cần AWS access key.
 
 Production được cấu hình lưu phản hồi gốc vào Amazon S3 (`RAW_STORAGE=s3`). **TODO:** xác nhận bằng ảnh rằng file đã có ở đó.
 
-{{< screenshot src="2-proposal/s3-raw-data.png" caption="Dữ liệu gốc trong Amazon S3" >}}
+{{< screenshot src="2-proposal/s3-raw-data.png" caption="Dữ liệu gốc trong Amazon S3" need="Ảnh cần có: thư mục dữ liệu gốc trong bucket S3, thấy file và giờ tải lên. Che tên bucket và Account ID." >}}
 
 **Đánh đổi chính.** Các service dùng chung một database ở chế độ chỉ đọc. Toàn bộ dữ liệu do một pipeline tạo ra, nên ở quy mô này việc tách database làm tăng công sức mà không có lợi ích rõ ràng.
 
@@ -108,7 +110,7 @@ Phần [workshop]({{< relref "/5-workshop" >}}) hướng dẫn từng bước c�
 | Thành viên | Dịch vụ AWS |
 |---|---|
 | Hưng (em) | VPC, STS, Systems Manager |
-| Kiên | EC2, RDS, IAM |
+| Kiên (trưởng nhóm) | EC2, RDS, IAM |
 | Linh | CloudWatch, SNS, S3 Lifecycle |
 | Gia | Glue, Athena, Budgets |
 

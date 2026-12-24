@@ -4,6 +4,4 @@ weight: 4
 pre: "<b>4.</b> "
 ---
 
-There are no events in this report yet. **TODO:** add the events I attended.
-
-{{% children %}}
+I have not attended any events yet. **TODO:** add an event here if I attend one before the internship ends.

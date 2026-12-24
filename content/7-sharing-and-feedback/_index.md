@@ -4,15 +4,32 @@ weight: 7
 pre: "<b>7.</b> "
 ---
 
-## Sharing
+I will write these answers myself.
 
-- **The most useful thing I learned:** TODO
-- **The hardest part and how I handled it:** TODO
-- **What I would do differently:** TODO
+## Overall experience
 
-## Feedback
+TODO
 
-- **Working environment:** TODO
-- **Mentor and team support:** TODO
-- **How well the work matched my studies:** TODO
-- **Suggestions for the programme:** TODO
+## Working environment
+
+TODO
+
+## Support from mentors and the team
+
+TODO
+
+## How well the work matched my studies
+
+TODO
+
+## What I learned
+
+TODO
+
+## Suggestions for the programme
+
+TODO
+
+## Advice for future interns
+
+TODO

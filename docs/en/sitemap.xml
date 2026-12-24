@@ -2,16 +2,76 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/1-introduction/</loc>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/blog-1/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/1-introduction/"
+                href="https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/blog-1/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/1-introduction/"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/3-blogs-posted/blog-1/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/1-overview/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/1-overview/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/1-overview/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/6-data-pipeline/1-build-and-enable/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/6-data-pipeline/1-build-and-enable/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/1-build-and-enable/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/4-systems-manager/1-session-manager/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/4-systems-manager/1-session-manager/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/4-systems-manager/1-session-manager/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/3-vpc/1-subnets-route-tables/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/3-vpc/1-subnets-route-tables/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/3-vpc/1-subnets-route-tables/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/5-sts/1-temporary-credentials/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/5-sts/1-temporary-credentials/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/5-sts/1-temporary-credentials/"
                 />
   </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-01/</loc>
@@ -38,6 +98,42 @@
                 href="https://b1dit.github.io/gamepulse-internship-report/vi/1-worklog/"
                 />
   </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/blog-2/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/blog-2/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/3-blogs-posted/blog-2/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/6-data-pipeline/2-fix-view-ownership/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/6-data-pipeline/2-fix-view-ownership/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/2-fix-view-ownership/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/4-systems-manager/2-parameter-store/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/4-systems-manager/2-parameter-store/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/4-systems-manager/2-parameter-store/"
+                />
+  </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/2-prerequisites/</loc>
     <xhtml:link
                 rel="alternate"
@@ -62,6 +158,30 @@
                 href="https://b1dit.github.io/gamepulse-internship-report/vi/2-proposal/"
                 />
   </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/3-vpc/2-security-groups/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/3-vpc/2-security-groups/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/3-vpc/2-security-groups/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/5-sts/2-verify-role/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/5-sts/2-verify-role/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/5-sts/2-verify-role/"
+                />
+  </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-02/</loc>
     <xhtml:link
                 rel="alternate"
@@ -74,16 +194,16 @@
                 href="https://b1dit.github.io/gamepulse-internship-report/vi/1-worklog/week-02/"
                 />
   </url><url>
-    <loc>https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/</loc>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/blog-3/</loc>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
-                href="https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/"
+                href="https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/blog-3/"
                 />
     <xhtml:link
                 rel="alternate"
                 hreflang="vi"
-                href="https://b1dit.github.io/gamepulse-internship-report/vi/3-blogs-posted/"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/3-blogs-posted/blog-3/"
                 />
   </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/3-vpc/</loc>
@@ -98,6 +218,30 @@
                 href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/3-vpc/"
                 />
   </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/3-blogs-posted/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/3-vpc/3-s3-gateway-endpoint/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/3-vpc/3-s3-gateway-endpoint/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/3-vpc/3-s3-gateway-endpoint/"
+                />
+  </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-03/</loc>
     <xhtml:link
                 rel="alternate"
@@ -110,18 +254,6 @@
                 href="https://b1dit.github.io/gamepulse-internship-report/vi/1-worklog/week-03/"
                 />
   </url><url>
-    <loc>https://b1dit.github.io/gamepulse-internship-report/4-events-participated/</loc>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://b1dit.github.io/gamepulse-internship-report/4-events-participated/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="vi"
-                href="https://b1dit.github.io/gamepulse-internship-report/vi/4-events-participated/"
-                />
-  </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/4-systems-manager/</loc>
     <xhtml:link
                 rel="alternate"
@@ -132,6 +264,18 @@
                 rel="alternate"
                 hreflang="vi"
                 href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/4-systems-manager/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/4-events-participated/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/4-events-participated/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/4-events-participated/"
                 />
   </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-04/</loc>
@@ -182,6 +326,18 @@
                 href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/"
                 />
   </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/6-data-pipeline/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/6-data-pipeline/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/6-data-pipeline/"
+                />
+  </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/6-self-assessment/</loc>
     <xhtml:link
                 rel="alternate"
@@ -192,18 +348,6 @@
                 rel="alternate"
                 hreflang="vi"
                 href="https://b1dit.github.io/gamepulse-internship-report/vi/6-self-assessment/"
-                />
-  </url><url>
-    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/6-verification/</loc>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/6-verification/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="vi"
-                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/6-verification/"
                 />
   </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-06/</loc>
@@ -218,18 +362,6 @@
                 href="https://b1dit.github.io/gamepulse-internship-report/vi/1-worklog/week-06/"
                 />
   </url><url>
-    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/7-clean-up/</loc>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/7-clean-up/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="vi"
-                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/7-clean-up/"
-                />
-  </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/7-sharing-and-feedback/</loc>
     <xhtml:link
                 rel="alternate"
@@ -242,6 +374,18 @@
                 href="https://b1dit.github.io/gamepulse-internship-report/vi/7-sharing-and-feedback/"
                 />
   </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/7-verification/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/7-verification/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/7-verification/"
+                />
+  </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-07/</loc>
     <xhtml:link
                 rel="alternate"
@@ -252,6 +396,30 @@
                 rel="alternate"
                 hreflang="vi"
                 href="https://b1dit.github.io/gamepulse-internship-report/vi/1-worklog/week-07/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/5-workshop/8-cleanup/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/5-workshop/8-cleanup/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/5-workshop/8-cleanup/"
+                />
+  </url><url>
+    <loc>https://b1dit.github.io/gamepulse-internship-report/8-references/</loc>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://b1dit.github.io/gamepulse-internship-report/8-references/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="vi"
+                href="https://b1dit.github.io/gamepulse-internship-report/vi/8-references/"
                 />
   </url><url>
     <loc>https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-08/</loc>

@@ -15,9 +15,9 @@ pre: "<b>1.10.</b> "
 
 | STT | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 |---|---|---|---|---|
-| 1 | Vào máy EC2 bằng Session Manager, build image pipeline và bật pipeline (00:03, giờ Việt Nam) | 24/12/2026 | 24/12/2026 | [Workshop 5.4]({{< relref "/5-workshop/4-systems-manager" >}}) |
-| 2 | Sửa lỗi dbt `must be owner of view` bằng cách chuyển 11 view khôi phục từ dump từ `postgres` sang `pipeline` | 24/12/2026 | 24/12/2026 | [Workshop 5.6]({{< relref "/5-workshop/6-verification" >}}) |
-| 3 | Kiểm tra lần chạy hằng ngày đầu tiên trên AWS (08:00) | 24/12/2026 | 24/12/2026 | [Workshop 5.4]({{< relref "/5-workshop/4-systems-manager" >}}) |
+| 1 | Vào máy EC2 bằng Session Manager, build image pipeline và bật pipeline (00:03, giờ Việt Nam) | 24/12/2026 | 24/12/2026 | [Workshop 5.6.1]({{< relref "/5-workshop/6-data-pipeline/1-build-and-enable" >}}) |
+| 2 | Sửa lỗi dbt `must be owner of view` bằng cách chuyển 11 view khôi phục từ dump từ `postgres` sang `pipeline` | 24/12/2026 | 24/12/2026 | [Workshop 5.6.2]({{< relref "/5-workshop/6-data-pipeline/2-fix-view-ownership" >}}) |
+| 3 | Kiểm tra lần chạy hằng ngày đầu tiên trên AWS (08:00) | 24/12/2026 | 24/12/2026 | [Workshop 5.6.1]({{< relref "/5-workshop/6-data-pipeline/1-build-and-enable" >}}) |
 | 4 | TODO: việc khác trong tuần | TODO | TODO | TODO |
 
 ### Kết quả đạt được trong tuần 10:

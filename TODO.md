@@ -2,50 +2,45 @@
 
 Những thông tin còn thiếu, không tự điền vào báo cáo. Mỗi mục cần sửa ở cả bản Anh và bản Việt.
 
-## Cần trả lời
+## Ảnh cần chụp
 
-- [ ] Trường có yêu cầu khai báo việc dùng AI không? Nhiều commit trong repo GamePulse ghi đồng tác giả là Claude.
+Ảnh gốc để trong `_anh-goc/` (đã gitignore, không bao giờ commit). Che bằng khối đặc: Account ID, ARN, IP, email, số điện thoại, tên tài khoản, endpoint RDS, key, mật khẩu. Xoá metadata rồi lưu đúng tên dưới đây; khung TODO tự biến mất. Kiểm tra lại chú thích cho khớp với ảnh.
 
-## 1 Worklog
+Trong `static/images/5-workshop/`:
 
-- [ ] Tuần 1–4, 6–8, 11: mục tiêu, công việc, kết quả
-- [ ] Tuần 10: việc khác ngoài ngày 24/12
+- [ ] `02-vpc-resource-map.png` (5.3.1): tab Resource map của VPC
+- [ ] `03-security-groups.png` (5.3.2): quy tắc inbound của group EC2 và RDS
+- [ ] `s3-gateway-endpoint.png` (5.3.3): endpoint kiểu Gateway, trạng thái Available
+- [ ] `04-managed-node.png` (5.4.1, không bắt buộc, chưa có thì không hiện khung): Fleet Manager
+- [ ] `05-session-manager.png` (5.4.1): shell Session Manager
+- [ ] `parameter-store.png` (5.4.2): danh sách parameter, không có giá trị
+- [ ] `06-sts-assume-role.png` (5.5.2): kết quả get-caller-identity
+- [ ] `pipeline-running.png` (5.6.1): trạng thái hoặc log pipeline
+- [ ] `dbt-success.png` (5.6.2): log dbt thành công
+- [ ] `07-verification.png` (5.7): trang Data Sources
 
-## 2 Proposal
+Nơi khác:
 
-- [ ] Ảnh `static/images/2-proposal/s3-raw-data.png`; có ảnh mới viết là dữ liệu đã ghi vào S3
-- [ ] Minh chứng phần VPC trong tài khoản AWS của dự án
-- [ ] Kết quả thử đăng nhập GitHub vào AWS ngày 19/12 (có ở cả Workshop 5.5)
+- [ ] `static/images/2-proposal/s3-raw-data.png` (Proposal mục 3): file dữ liệu gốc trong S3
+- [ ] `static/images/profile.jpg` (trang đầu, không bắt buộc; không dùng thì xoá dòng `screenshot`)
+
+## Chỉ viết là "đã làm" khi có ảnh
+
+- [ ] Đã tạo S3 gateway endpoint (5.3.3, 5.7, Blog 1)
+- [ ] Đã tạo parameter (5.4.2)
+- [ ] Đã ghi dữ liệu gốc vào S3 (Proposal, 5.7)
+- [ ] Subnet và security group đúng như thiết kế (5.1, 5.3, 5.7, Proposal)
+
+## Thông tin còn thiếu
+
+- [ ] Worklog tuần 1–4, 6–8, 11: mục tiêu, công việc, kết quả
+- [ ] Worklog tuần 10: việc khác ngoài ngày 24/12
+- [ ] Kết quả thử đăng nhập GitHub vào AWS ngày 19/12 (Proposal, 5.5.2)
 - [ ] Nguyên nhân bước `dump_core_marts` lỗi: đọc log (khả năng: `pg_dump` 16 với server PostgreSQL 18)
 - [ ] Nghiệm thu production và ngày thực hiện
 - [ ] Budget: dung lượng ổ EC2, S3, CloudWatch; xác nhận RDS 20 GB; đối chiếu hoá đơn thật
-
-## 3 Blogs Posted, 4 Events Participated
-
-- [ ] Các trang con đang ẩn bằng `draft: true`. Khi có nội dung: điền rồi xoá dòng đó, và sửa câu ở trang chính.
-
-## 5 Workshop
-
-- [ ] Làm thử các bước trên AWS Console (chưa được kiểm tra lại trên AWS)
-- [ ] Điền cột "Thực tế" ở trang Verification
-- [ ] Ghi chi phí thực tế
-- [ ] Dọn dẹp: chưa thực hiện
-- [ ] Ảnh trong `static/images/5-workshop/` (che Account ID, ARN, IP, email, tên tài khoản, endpoint RDS, key, mật khẩu):
-  - [ ] `02-vpc-resource-map.png`
-  - [ ] `03-security-groups.png`
-  - [ ] `04-managed-node.png` (không bắt buộc, chưa có thì trang không hiện khung)
-  - [ ] `05-session-manager.png`
-  - [ ] `06-sts-assume-role.png`
-  - [ ] `07-verification.png`
-
-## 6 Self-Assessment
-
-- [ ] Mức đánh giá, minh chứng quản lý thời gian và VPC, điểm mạnh, điểm cần cải thiện, hướng phát triển
-
-## 7 Sharing and Feedback
-
-- [ ] Toàn bộ phần chia sẻ và góp ý
-
-## Trang đầu
-
-- [ ] Ảnh cá nhân `static/images/profile.jpg` (không bắt buộc; không dùng thì xoá dòng `screenshot` ở trang đầu)
+- [ ] Blogs: đọc lại 3 bài nháp; sau khi đăng thì thêm ngày, link và bỏ chữ DRAFT
+- [ ] Events: chưa tham dự sự kiện nào
+- [ ] Self-Assessment: mức đánh giá 12 tiêu chí, minh chứng còn trống, điểm mạnh, điểm cần cải thiện, hướng phát triển
+- [ ] Sharing and Feedback: toàn bộ
+- [ ] Trường có yêu cầu khai báo việc dùng AI không? Nhiều commit trong repo GamePulse ghi đồng tác giả là Claude.

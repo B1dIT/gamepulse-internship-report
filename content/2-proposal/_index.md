@@ -74,12 +74,14 @@ graph TB
 
 - **EC2 `t3.small`** runs the application containers with Docker Compose.
 - **RDS PostgreSQL 18, `db.t4g.micro`, Single-AZ** holds the data. The design keeps it private and accepts connections only from the application's security group.
+- **Caddy** serves the website over HTTPS under a DuckDNS domain name.
+- **No NAT gateway** is used, because only the EC2 instance needs to call the internet.
 - **Session Manager** gives administrators a shell without an SSH key.
 - **AWS STS** supplies the temporary credentials of the instance role, so the pipeline has no AWS access key.
 
 Production is configured to store raw responses in Amazon S3 (`RAW_STORAGE=s3`). **TODO:** confirm with a screenshot that the files are there.
 
-{{< screenshot src="2-proposal/s3-raw-data.png" caption="Raw data in Amazon S3" >}}
+{{< screenshot src="2-proposal/s3-raw-data.png" caption="Raw data in Amazon S3" need="Needed: the raw data folder in the S3 bucket, showing files and upload times. Hide the bucket name and account ID." >}}
 
 **Key trade-off.** The services share one database in read-only mode. A single pipeline produces all the data, so separate databases would add work without a clear benefit at this size.
 
@@ -108,7 +110,7 @@ The [workshop]({{< relref "/5-workshop" >}}) explains these topics step by step.
 | Member | AWS services |
 |---|---|
 | Hưng (me) | VPC, STS, Systems Manager |
-| Kiên | EC2, RDS, IAM |
+| Kiên (team lead) | EC2, RDS, IAM |
 | Linh | CloudWatch, SNS, S3 Lifecycle |
 | Gia | Glue, Athena, Budgets |
 

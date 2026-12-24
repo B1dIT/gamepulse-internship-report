@@ -4,6 +4,4 @@ weight: 4
 pre: "<b>4.</b> "
 ---
 
-Báo cáo hiện chưa có sự kiện nào. **TODO:** bổ sung các sự kiện em đã tham gia.
-
-{{% children %}}
+Em chưa tham dự sự kiện nào. **TODO:** bổ sung nếu em tham dự sự kiện trước khi kết thúc kỳ thực tập.

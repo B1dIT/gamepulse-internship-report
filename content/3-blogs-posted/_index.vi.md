@@ -1,9 +1,9 @@
 ---
-title: "Các bài blog đã đăng"
+title: "Các bài blog"
 weight: 3
 pre: "<b>3.</b> "
 ---
 
-Báo cáo hiện chưa có bài blog nào. **TODO:** bổ sung khi có bài đã đăng.
+Ba bài viết về các dịch vụ AWS em dùng trong GamePulse. Cả ba đều là **bản nháp**, chưa đăng ở đâu. **TODO:** bổ sung ngày đăng và link của từng bài sau khi đăng.
 
 {{% children %}}

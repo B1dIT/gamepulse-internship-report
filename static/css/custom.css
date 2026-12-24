@@ -20,3 +20,6 @@ figure.shot figcaption{font-size:.9rem;color:#555}
 html:lang(vi) #shortcuts h3{font-family:Arial,sans-serif!important;font-size:1.4rem}
 /* One background for code blocks */
 pre code,pre .hljs{background:transparent!important}
+/* Phones: long file names wrap and hidden heading links take no room */
+.shot-todo code{overflow-wrap:anywhere;white-space:normal}
+@media (max-width:600px){#body-inner .anchor{display:none}#body-inner p code,#body-inner li code{overflow-wrap:anywhere;white-space:normal}}

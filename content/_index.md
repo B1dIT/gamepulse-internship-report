@@ -12,10 +12,6 @@ title: "Internship Report"
 
 **Full name:** Khổng Quang Hưng
 
-**Phone number:** 0359318661
-
-**Email:** B1dgenz@gmail.com
-
 **University:** FPT Greenwich
 
 **Major:** Information Technology
@@ -38,7 +34,7 @@ GamePulse collects PC game data from several public sources and turns it into pr
 
 My part covers:
 
-- **Data:** the collection pipeline, the dbt transformations, the analytics-service API and the dashboard.
+- **Data:** the collection pipeline, the dbt transformations, the analytics-service API, and the Home, Analytics and Data Sources pages.
 - **AWS:** VPC networking, AWS STS and AWS Systems Manager.
 
 ## Report contents
@@ -50,3 +46,4 @@ My part covers:
 5. [Workshop]({{< relref "/5-workshop" >}})
 6. [Self-Assessment]({{< relref "/6-self-assessment" >}})
 7. [Sharing and Feedback]({{< relref "/7-sharing-and-feedback" >}})
+8. [References]({{< relref "/8-references" >}})

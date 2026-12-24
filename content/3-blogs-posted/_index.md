@@ -1,9 +1,9 @@
 ---
-title: "Blogs Posted"
+title: "Blogs"
 weight: 3
 pre: "<b>3.</b> "
 ---
 
-There are no blog posts in this report yet. **TODO:** add posts once they are published.
+Three posts about the AWS services I worked with in GamePulse. All three are **drafts** and have not been published anywhere yet. **TODO:** add the date and link of each post after it is published.
 
 {{% children %}}

@@ -15,9 +15,9 @@ pre: "<b>1.10.</b> "
 
 | No. | Task | Start date | End date | Reference |
 |---|---|---|---|---|
-| 1 | Opened a shell on the EC2 instance with Session Manager, built the pipeline image and started the pipeline (00:03, Vietnam time) | 24/12/2026 | 24/12/2026 | [Workshop 5.4]({{< relref "/5-workshop/4-systems-manager" >}}) |
-| 2 | Fixed the dbt error `must be owner of view` by moving 11 restored views from `postgres` to `pipeline` | 24/12/2026 | 24/12/2026 | [Workshop 5.6]({{< relref "/5-workshop/6-verification" >}}) |
-| 3 | Checked the first daily run on AWS (08:00) | 24/12/2026 | 24/12/2026 | [Workshop 5.4]({{< relref "/5-workshop/4-systems-manager" >}}) |
+| 1 | Opened a shell on the EC2 instance with Session Manager, built the pipeline image and started the pipeline (00:03, Vietnam time) | 24/12/2026 | 24/12/2026 | [Workshop 5.6.1]({{< relref "/5-workshop/6-data-pipeline/1-build-and-enable" >}}) |
+| 2 | Fixed the dbt error `must be owner of view` by moving 11 restored views from `postgres` to `pipeline` | 24/12/2026 | 24/12/2026 | [Workshop 5.6.2]({{< relref "/5-workshop/6-data-pipeline/2-fix-view-ownership" >}}) |
+| 3 | Checked the first daily run on AWS (08:00) | 24/12/2026 | 24/12/2026 | [Workshop 5.6.1]({{< relref "/5-workshop/6-data-pipeline/1-build-and-enable" >}}) |
 | 4 | TODO: other work this week | TODO | TODO | TODO |
 
 ### Week 10 results:

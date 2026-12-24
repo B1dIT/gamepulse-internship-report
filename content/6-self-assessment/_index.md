@@ -6,15 +6,22 @@ pre: "<b>6.</b> "
 
 The evidence comes from the worklog. I will complete the ratings and the sections below myself.
 
-| Area | What it covers | Rating | Evidence |
-|---|---|---|---|
-| Data engineering | Pipeline, dbt models, data tests | TODO | Hourly and daily pipeline, dbt models, 110 data tests (week 9) |
-| Backend development | analytics-service API | TODO | 7 read-only endpoints (week 9) |
-| AWS | VPC, STS, Systems Manager | TODO | Session Manager and instance role on EC2 (week 10); VPC: TODO |
-| Problem solving | Finding and fixing faults | TODO | Fixed the 11-view ownership error (week 10) |
-| Teamwork | Handoffs, communication, shared conventions | TODO | Data handoff on 18 December (week 9) |
-| Time management | Planning and meeting deadlines | TODO | TODO |
-| Documentation | Clear, usable technical writing | TODO | Data plan, setup guide and data handoff document (week 9) |
+Rating scale: Good, Fair, Average.
+
+| No. | Criterion | Meaning | Rating | Evidence |
+|---|---|---|---|---|
+| 1 | Professional knowledge and skills | Applying what I know to real work | TODO | Pipeline, dbt and analytics-service (week 9) |
+| 2 | Ability to learn | Picking up new tools and ideas | TODO | TODO |
+| 3 | Proactiveness | Starting work without being told | TODO | TODO |
+| 4 | Sense of responsibility | Finishing work and checking the result | TODO | Checked the first daily run on AWS and recorded its failed step (week 10) |
+| 5 | Discipline | Keeping to schedules and rules | TODO | TODO |
+| 6 | Willingness to improve | Accepting feedback and acting on it | TODO | TODO |
+| 7 | Communication | Explaining work clearly | TODO | Data handoff document (week 9) |
+| 8 | Teamwork | Working with and supporting others | TODO | Data handoff to the team on 18 December (week 9) |
+| 9 | Professional conduct | Respect for people and the workplace | TODO | TODO |
+| 10 | Problem solving | Finding causes and fixing them | TODO | Fixed the ownership of 11 views (week 10) |
+| 11 | Contribution to the project | Value added to the team result | TODO | Started the pipeline on AWS so the website had new data again (week 10) |
+| 12 | Overall | The internship as a whole | TODO | TODO |
 
 ## Strengths
 
