@@ -1545,7 +1545,7 @@ graph TB
 	</tbody>
 </table>
 <h2 id="5-tiến-độ">5. Tiến độ</h2>
-<p>Thời gian thực tập từ 17/10/2026 đến 01/01/2027. Các ngày đến 21/12 lấy từ lịch sử Git; ngày 24/12 là việc em làm trên AWS.</p>
+<p>Thời gian thực tập từ 17/10/2026 đến 01/01/2027. Các ngày đến 21/12 lấy từ lịch sử Git; ngày 24/12 là việc em làm trên AWS. Kết quả thử đăng nhập, HTTPS, Athena và kiểm tra production lấy từ <a href="https://kaymeo.github.io/GamePulse-FCAJ-Report/vi/5-workshop/5.7-verification/">báo cáo của trưởng nhóm</a>.</p>
 <table>
 	<thead>
 			<tr>
@@ -1583,7 +1583,17 @@ graph TB
 			<tr>
 					<td>19/12/2026</td>
 					<td>Thêm workflow thử đăng nhập từ GitHub vào AWS</td>
-					<td>Đã thêm; kết quả TODO</td>
+					<td>Đạt: GitHub nhận được quyền tạm thời của AWS. Luồng triển khai chính vẫn dùng SSH</td>
+			</tr>
+			<tr>
+					<td>21/12/2026</td>
+					<td>Bật HTTPS bằng Caddy và Let&rsquo;s Encrypt; dùng Athena truy vấn bản chụp dữ liệu 1.000 game trong S3</td>
+					<td>Xong; bản chụp được xuất bằng tay</td>
+			</tr>
+			<tr>
+					<td>21/12/2026</td>
+					<td>Kiểm tra production: trang web, Catalog API, Analytics API, kết nối database</td>
+					<td>Đạt</td>
 			</tr>
 			<tr>
 					<td>21/12/2026</td>
@@ -1596,20 +1606,15 @@ graph TB
 					<td>Xong, trừ bước dump</td>
 			</tr>
 			<tr>
-					<td>TODO</td>
-					<td>Nghiệm thu production</td>
-					<td>TODO</td>
-			</tr>
-			<tr>
-					<td>TODO</td>
+					<td>Chưa lên lịch</td>
 					<td>Mở rộng: IGDB, SteamSpy, Prefect</td>
 					<td>Chưa bắt đầu</td>
 			</tr>
 	</tbody>
 </table>
 <h2 id="6-ngân-sách">6. Ngân sách</h2>
-<p>Nguyên tắc của nhóm là chỉ dùng trong phạm vi AWS credit. Dự kiến đặt cảnh báo AWS Budgets ở mức 50% và 80%.</p>
-<p><strong>Đây là ước tính, không phải hoá đơn.</strong> Hiện chưa có hoá đơn thật. Đơn giá là giá on-demand tại Sydney trong bảng giá công khai của AWS, tra ngày 24/12/2026. Một tháng tính 730 giờ, chưa trừ credit và chưa gồm thuế.</p>
+<p>Nhóm làm việc trong khoảng 200 USD AWS credit. AWS Budgets gửi thông báo, nhưng không tự dừng chi phí.</p>
+<p><strong>Đây là ước tính, không phải hoá đơn.</strong> Số lượng lấy từ bản ước tính nhóm lập bằng AWS Pricing Calculator ngày 19/12/2026, đăng trong <a href="https://kaymeo.github.io/GamePulse-FCAJ-Report/vi/2-proposal/">báo cáo của trưởng nhóm</a>. Em đã đối chiếu các đơn giá dưới đây với bảng giá công khai của AWS tại Sydney ngày 24/12/2026. Một tháng tính 730 giờ, chưa trừ credit và chưa gồm thuế.</p>
 <table>
 	<thead>
 			<tr>
@@ -1627,14 +1632,20 @@ graph TB
 					<td>19,27</td>
 			</tr>
 			<tr>
+					<td>Ổ đĩa EC2 (gp3)</td>
+					<td>30 GB</td>
+					<td>0,096 / GB</td>
+					<td>2,88</td>
+			</tr>
+			<tr>
 					<td>RDS PostgreSQL <code>db.t4g.micro</code>, Single-AZ</td>
 					<td>730 giờ</td>
 					<td>0,025 / giờ</td>
 					<td>18,25</td>
 			</tr>
 			<tr>
-					<td>Ổ lưu trữ RDS</td>
-					<td>20 GB (theo kế hoạch)</td>
+					<td>Ổ lưu trữ RDS (gp3)</td>
+					<td>20 GB</td>
 					<td>0,138 / GB</td>
 					<td>2,76</td>
 			</tr>
@@ -1645,32 +1656,32 @@ graph TB
 					<td>3,65</td>
 			</tr>
 			<tr>
-					<td><strong>Tạm tính</strong></td>
+					<td>Truyền dữ liệu</td>
+					<td>Ước tính của nhóm</td>
+					<td></td>
+					<td>1,14</td>
+			</tr>
+			<tr>
+					<td>Amazon S3</td>
+					<td>5 GB và 11.000 request</td>
+					<td>0,025 / GB, cộng request</td>
+					<td>0,13</td>
+			</tr>
+			<tr>
+					<td><strong>Tổng</strong></td>
 					<td></td>
 					<td></td>
-					<td><strong>43,93</strong></td>
-			</tr>
-			<tr>
-					<td>Ổ đĩa EC2 (gp3)</td>
-					<td>TODO: dung lượng</td>
-					<td>0,096 / GB</td>
-					<td>TODO</td>
-			</tr>
-			<tr>
-					<td>Amazon S3 Standard</td>
-					<td>TODO: dung lượng</td>
-					<td>0,025 / GB</td>
-					<td>TODO</td>
-			</tr>
-			<tr>
-					<td>CloudWatch, truyền dữ liệu</td>
-					<td>TODO</td>
-					<td>TODO</td>
-					<td>TODO</td>
+					<td><strong>48,09</strong></td>
 			</tr>
 	</tbody>
 </table>
-<p><strong>TODO:</strong> đối chiếu với hoá đơn thật đầu tiên.</p>
+<p>Cộng các dòng ra 48,08 vì từng dòng đã làm tròn; 48,09 là tổng do công cụ tính.</p>
+<ul>
+<li><strong>Máy chủ tốn nhiều nhất.</strong> EC2 và RDS, gồm cả ổ đĩa, chiếm khoảng 90% tổng chi phí.</li>
+<li><strong>Credit đủ cho khoảng bốn tháng</strong> với mức này (200 ÷ 48,09).</li>
+<li><strong>Chưa tính:</strong> CloudWatch, truy vấn Athena, Glue Data Catalog, sao lưu và thuế.</li>
+</ul>
+<p>Hiện chưa có hoá đơn thật, nên em chưa so được các số này với chi phí thực tế.</p>
 <h2 id="7-đánh-giá-rủi-ro">7. Đánh giá rủi ro</h2>
 <table>
 	<thead>
@@ -1717,6 +1728,11 @@ graph TB
 					<td>Cảnh báo ngân sách và xoá tài nguyên không dùng</td>
 			</tr>
 			<tr>
+					<td>Máy chủ hoặc database duy nhất gặp sự cố</td>
+					<td>Web ngừng hoạt động</td>
+					<td>Sao lưu và có sẵn quy trình khôi phục; thêm máy hoặc dùng Multi-AZ nếu ngân sách cho phép</td>
+			</tr>
+			<tr>
 					<td>Phiên bản client và server PostgreSQL khác nhau</td>
 					<td>Bước dump hằng ngày bị lỗi</td>
 					<td>Dùng client khớp phiên bản với RDS</td>
@@ -1735,6 +1751,8 @@ graph TB
 <li><strong>Chỉ số tăng trưởng 7 ngày cần 14 ngày dữ liệu.</strong> Tính từ lúc chạy lại ngày 24/12, đủ 14 ngày liên tục là 07/01/2027, sau khi kỳ thực tập kết thúc. Công thức chỉ xét thời gian từ lần ghi đầu tiên, nên con số có thể hiện ra từ 31/12. Khi đó nó so với một tuần thiếu phần lớn dữ liệu, nên chưa đáng tin.</li>
 <li><strong>API key nằm trong file.</strong> Pipeline đọc key từ <code>.env.prod</code> trên máy chủ. Key chưa có trong Parameter Store.</li>
 <li><strong>Nhãn môi trường sai.</strong> Đầu trang web hiện Development, dù web chạy trên máy chủ production.</li>
+<li><strong>Triển khai vẫn dùng SSH.</strong> Việc đăng nhập từ GitHub vào AWS mới thử ở một workflow riêng, chưa đưa vào luồng triển khai chính.</li>
+<li><strong>Athena đọc một bản chụp dữ liệu.</strong> Dữ liệu được xuất bằng tay, nên không tự cập nhật.</li>
 <li><strong>Bước dump hằng ngày bị lỗi.</strong> Ngày 24/12, bước cuối <code>dump_core_marts</code> không chạy được. Nguyên nhân chưa được xác nhận. Một khả năng là image pipeline cài <code>pg_dump</code> 16, còn server chạy PostgreSQL 18. Lỗi này không ảnh hưởng web.</li>
 <li><strong>Ngân sách là ước tính.</strong> Em chưa đối chiếu với hoá đơn thật.</li>
 </ul>
@@ -1761,7 +1779,7 @@ graph TB
 			</tr>
 			<tr>
 					<td>API phân tích</td>
-					<td>Đã xây và kiểm tra 7 endpoint trên máy cá nhân</td>
+					<td>Đã xây và kiểm tra 7 endpoint trên máy cá nhân; kiểm tra health trên AWS đạt</td>
 			</tr>
 			<tr>
 					<td>Triển khai AWS an toàn</td>

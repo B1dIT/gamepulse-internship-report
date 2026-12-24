@@ -55,4 +55,4 @@ STS can also give temporary credentials to GitHub Actions, so that no AWS key ha
 }
 ```
 
-The team added a sign-in test on 19 December 2026. **TODO:** record its result.
+The team added a sign-in test on 19 December 2026. The test passed, according to [the team lead's report](https://kaymeo.github.io/GamePulse-FCAJ-Report/3-blogs/3.2-blog-2/): the workflow received temporary credentials and ran a command on EC2 through Systems Manager. The main deployment still uses SSH.

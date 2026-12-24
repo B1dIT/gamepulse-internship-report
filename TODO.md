@@ -28,10 +28,11 @@ Những thông tin còn thiếu, không tự điền vào báo cáo. Mỗi mục
 - [ ] Worklog tuần 1–4, 6–8, 11: mục tiêu, công việc, kết quả
 - [ ] Worklog tuần 10: việc khác ngoài ngày 24/12
 - [x] Mốc thời gian: lượt lấy số người chơi đầu tiên bắt đầu 00:05, hoàn tất 00:08 ngày 24/12 giờ Việt Nam (5.6.1, 5.7, worklog tuần 10, Proposal, Blog 2); chú thích ảnh log chỉ dùng mốc 00:08
-- [ ] Kết quả thử đăng nhập GitHub vào AWS ngày 19/12 (Proposal, 5.5.2)
+- [x] Kết quả thử đăng nhập GitHub vào AWS: đạt, theo báo cáo của trưởng nhóm (Proposal, 5.5.2)
 - [ ] Nguyên nhân bước `dump_core_marts` lỗi: đọc log (khả năng: `pg_dump` 16 với server PostgreSQL 18)
-- [ ] Nghiệm thu production và ngày thực hiện
-- [ ] Budget: dung lượng ổ EC2, S3, CloudWatch; xác nhận RDS 20 GB; đối chiếu hoá đơn thật
+- [x] Kiểm tra production ngày 21/12: đạt, theo báo cáo của trưởng nhóm (Proposal mục 5)
+- [x] Budget: 48,09 USD/tháng, theo ước tính Pricing Calculator của nhóm ngày 19/12
+- [ ] Budget: đối chiếu với hoá đơn thật khi có
 - [ ] Blogs: đọc lại 3 bài nháp; sau khi đăng thì thêm ngày, link và bỏ chữ DRAFT
 - [ ] Events: chưa tham dự sự kiện nào
 - [ ] Self-Assessment: mức đánh giá 12 tiêu chí, minh chứng còn trống, điểm mạnh, điểm cần cải thiện, hướng phát triển
