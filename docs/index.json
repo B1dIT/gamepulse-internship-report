@@ -22,17 +22,17 @@
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-01/",
-	"title": "Week 1",
+	"title": "Week 1 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 1 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 1 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/",
 	"title": "Worklog",
 	"tags": [],
 	"description": "",
-	"content": "This worklog only describes work that can be traced to my own commits in the GamePulse repository. Everything else is marked TODO.\nRecorded work My commits fall in two calendar weeks. TODO: match them to week numbers once the internship start date is confirmed, then move each block to its week page.\n16–22 November 2026 Date Work Commit 19 Nov Created the initial project skeleton: architecture document, database schema scripts, role grants, metric catalogue, and the folder layout for the pipeline, dbt and the services 25465ff 14–20 December 2026 Date Work Commits 17 Dec Wrote the data plan and the local setup guide 656042b, f5aa2da 17 Dec Built the pipeline base: configuration, HTTP client with rate limiting and retries, raw storage, loader and run tracker b1e954d 17 Dec Tested every source API with 5 games and saved the responses as test fixtures 52a2b85 17 Dec Fixed the list of 1,000 tracked games; added the hourly player collector and the scheduler 3ea64bc, 05f6a23 17 Dec Added the daily store, review and price collectors 06eb450 17 Dec Built the dbt staging, intermediate and core models, then 11 marts tables with data tests 44b9020, 53b5de4 17 Dec Built analytics-service with 7 read-only endpoints 7a17213 17 Dec Ran an end-to-end check, then fixed two price rules it exposed 1bea249, dde82d3, 517dacb 17 Dec Added a progress dashboard and the script that feeds it fafa08b 18 Dec Recorded the first scheduled daily run and fixed the missing dump setting 2795314, f71d9d1 18 Dec Prepared the data handoff: a verified database dump, restore steps and API quota figures 2591054 Weeks Week 1 Week 2 Week 3 Week 4 Week 5 Week 6 Week 7 Week 8 Week 9 Week 10 Week 11 Week 12 "
+	"content": "This worklog only describes work that can be traced to my own commits in the GamePulse repository. Everything else is marked TODO.\nRecorded work My commits fall in two calendar weeks. TODO: match them to week numbers once the internship start date is confirmed, then move each block to its week page.\n16–22 November 2026 Date Work Commit 19 Nov Created the initial project skeleton: architecture document, database schema scripts, role grants, metric catalogue, and the folder layout for the pipeline, dbt and the services 25465ff 14–20 December 2026 Date Work Commits 17 Dec Wrote the data plan and the local setup guide 656042b, f5aa2da 17 Dec Built the pipeline base: configuration, HTTP client with rate limiting and retries, raw storage, loader and run tracker b1e954d 17 Dec Tested every source API with 5 games and saved the responses as test fixtures 52a2b85 17 Dec Fixed the list of 1,000 tracked games; added the hourly player collector and the scheduler 3ea64bc, 05f6a23 17 Dec Added the daily store, review and price collectors 06eb450 17 Dec Built the dbt staging, intermediate and core models, then 11 marts tables with data tests 44b9020, 53b5de4 17 Dec Built analytics-service with 7 read-only endpoints 7a17213 17 Dec Ran an end-to-end check, then fixed two price rules it exposed 1bea249, dde82d3, 517dacb 17 Dec Added a progress dashboard and the script that feeds it fafa08b 18 Dec Recorded the first scheduled daily run and fixed the missing dump setting 2795314, f71d9d1 18 Dec Prepared the data handoff: a verified database dump, restore steps and API quota figures 2591054 Weeks Week 1 Worklog Week 2 Worklog Week 3 Worklog Week 4 Worklog Week 5 Worklog Week 6 Worklog Week 7 Worklog Week 8 Worklog Week 9 Worklog Week 10 Worklog Week 11 Worklog Week 12 Worklog "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/blog-2/",
@@ -64,10 +64,10 @@
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-02/",
-	"title": "Week 2",
+	"title": "Week 2 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 2 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 2 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/3-blogs-posted/blog-3/",
@@ -92,10 +92,10 @@
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-03/",
-	"title": "Week 3",
+	"title": "Week 3 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 3 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 3 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/4-events-participated/",
@@ -113,10 +113,10 @@
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-04/",
-	"title": "Week 4",
+	"title": "Week 4 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 4 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 4 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/5-workshop/5-sts/",
@@ -127,10 +127,10 @@
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-05/",
-	"title": "Week 5",
+	"title": "Week 5 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 5 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 5 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/5-workshop/",
@@ -155,10 +155,10 @@
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-06/",
-	"title": "Week 6",
+	"title": "Week 6 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 6 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 6 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/5-workshop/7-clean-up/",
@@ -176,50 +176,50 @@
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-07/",
-	"title": "Week 7",
+	"title": "Week 7 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 7 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 7 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-08/",
-	"title": "Week 8",
+	"title": "Week 8 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 8 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 8 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-09/",
-	"title": "Week 9",
+	"title": "Week 9 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 9 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 9 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-10/",
-	"title": "Week 10",
+	"title": "Week 10 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 10 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 10 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-11/",
-	"title": "Week 11",
+	"title": "Week 11 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 11 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 11 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/1-worklog/week-12/",
-	"title": "Week 12",
+	"title": "Week 12 Worklog",
 	"tags": [],
 	"description": "",
-	"content": "Period: TODO\nObjectives TODO\nTasks Day Task Start date End date Reference TODO TODO TODO TODO TODO Results TODO\n"
+	"content": "Week 12 objectives: TODO Tasks for the week: No. Task Start date End date Reference 1 TODO TODO TODO TODO Week 12 results: TODO "
 },
 {
 	"uri": "https://b1dit.github.io/gamepulse-internship-report/",
 	"title": "Internship Report",
 	"tags": [],
 	"description": "",
-	"content": "Internship Report Project: GamePulse, a data platform for the PC game market\nStudent information Field Details Full name TODO University TODO Major / class TODO Internship company TODO Internship position TODO Internship period TODO About the project GamePulse collects PC game data from several public sources and turns it into prices, player counts and review metrics that can be explored by game, by genre and over time. It is a four-person project hosted in the AWS Sydney region (ap-southeast-2).\nMy part covers:\nData: the collection pipeline, the dbt transformations, the analytics-service API and the dashboard. AWS: VPC networking, AWS STS and AWS Systems Manager. Report contents Worklog Proposal Blogs Posted Events Participated Workshop Self-Assessment Sharing and Feedback "
+	"content": "Internship Report Project: GamePulse, a data platform for the PC game market\nStudent information Full name: TODO\nUniversity: TODO\nMajor / class: TODO\nInternship company: TODO\nInternship position: TODO\nInternship period: TODO\nTODO · Profile photo (optional)\nstatic/images/profile.jpg About the project GamePulse collects PC game data from several public sources and turns it into prices, player counts and review metrics that can be explored by game, by genre and over time. It is a four-person project hosted in the AWS Sydney region (ap-southeast-2).\nMy part covers:\nData: the collection pipeline, the dbt transformations, the analytics-service API and the dashboard. AWS: VPC networking, AWS STS and AWS Systems Manager. Report contents Worklog Proposal Blogs Posted Events Participated Workshop Self-Assessment Sharing and Feedback "
 }]

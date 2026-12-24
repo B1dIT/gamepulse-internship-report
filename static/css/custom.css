@@ -1,17 +1,22 @@
-a.site-logo{display:block;width:auto;color:#fff;text-align:center;line-height:1.3}
-a.site-logo:hover{color:#fff}
-.site-logo-name{display:block;font-size:1.7rem;font-weight:700}
-.site-logo-sub{display:block;font-size:.95rem;opacity:.85}
+/* Sidebar */
+#sidebar #footer .report-meta{padding:0 24px;text-align:left}
+#sidebar #footer .report-meta span,#sidebar #footer .report-meta i{color:orange}
+/* Copy button */
+.copy-to-clipboard{background-color:#949bab}
+.copy-to-clipboard:hover{background-color:#656c72}
+/* Student details on the home page */
+.student-info p{margin-left:1.4rem}
+/* Screenshots and their TODO boxes */
 .shot-todo{border:2px dashed #8aa4b8;border-radius:4px;padding:1.4rem 1rem;margin:1.2rem 0;text-align:center;color:#3f5566;background:#f4f8fb}
 figure.shot{margin:1.2rem 0;text-align:center}
 figure.shot figcaption{font-size:.9rem;color:#555}
-#body-inner td,#body-inner th{text-align:left;vertical-align:top}
+/* Tables and diagrams */
 #body-inner table{width:100%}
-a.site-logo,a.site-logo:hover{color:#fff!important}
+#body-inner td,#body-inner th{text-align:left;vertical-align:top}
 .mermaid{overflow-x:auto}
 .mermaid svg{max-width:100%;height:auto}
-/* The theme's Work Sans files lack Vietnamese glyphs; use one complete font on Vietnamese pages. */
-html:lang(vi) body,html:lang(vi) h1,html:lang(vi) h2,html:lang(vi) h3,html:lang(vi) h4,html:lang(vi) input,html:lang(vi) select{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif!important}
-html:lang(vi) body{font-weight:400}
-html:lang(vi) h1{font-weight:300}
 @media (max-width:600px){#body-inner table{display:block;overflow-x:auto}}
+/* The theme's decorative font has no Vietnamese glyphs */
+html:lang(vi) #shortcuts h3{font-family:Arial,sans-serif!important;font-size:1.4rem}
+/* One background for code blocks */
+pre code,pre .hljs{background:transparent!important}

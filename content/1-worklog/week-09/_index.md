@@ -1,21 +1,19 @@
 ---
-title: "Week 9"
+title: "Week 9 Worklog"
 weight: 9
 pre: "<b>1.9.</b> "
 ---
 
-**Period:** TODO
+### Week 9 objectives:
 
-## Objectives
+- TODO
 
-TODO
+### Tasks for the week:
 
-## Tasks
-
-| Day | Task | Start date | End date | Reference |
+| No. | Task | Start date | End date | Reference |
 |---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| 1 | TODO | TODO | TODO | TODO |
 
-## Results
+### Week 9 results:
 
-TODO
+- TODO

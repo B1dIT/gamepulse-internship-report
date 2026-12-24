@@ -1,21 +1,19 @@
 ---
-title: "Tuần 5"
+title: "Nhật ký công việc tuần 5"
 weight: 5
 pre: "<b>1.5.</b> "
 ---
 
-**Thời gian:** TODO
+### Mục tiêu tuần 5:
 
-## Mục tiêu
+- TODO
 
-TODO
+### Các công việc trong tuần:
 
-## Công việc
-
-| Ngày | Công việc | Bắt đầu | Hoàn thành | Tài liệu tham khảo |
+| STT | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 |---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| 1 | TODO | TODO | TODO | TODO |
 
-## Kết quả
+### Kết quả đạt được trong tuần 5:
 
-TODO
+- TODO

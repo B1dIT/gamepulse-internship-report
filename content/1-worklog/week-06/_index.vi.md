@@ -1,21 +1,19 @@
 ---
-title: "Tuần 6"
+title: "Nhật ký công việc tuần 6"
 weight: 6
 pre: "<b>1.6.</b> "
 ---
 
-**Thời gian:** TODO
+### Mục tiêu tuần 6:
 
-## Mục tiêu
+- TODO
 
-TODO
+### Các công việc trong tuần:
 
-## Công việc
-
-| Ngày | Công việc | Bắt đầu | Hoàn thành | Tài liệu tham khảo |
+| STT | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 |---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| 1 | TODO | TODO | TODO | TODO |
 
-## Kết quả
+### Kết quả đạt được trong tuần 6:
 
-TODO
+- TODO

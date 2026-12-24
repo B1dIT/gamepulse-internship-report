@@ -8,14 +8,23 @@ title: "Internship Report"
 
 ## Student information
 
-| Field | Details |
-|---|---|
-| Full name | TODO |
-| University | TODO |
-| Major / class | TODO |
-| Internship company | TODO |
-| Internship position | TODO |
-| Internship period | TODO |
+<div class="student-info">
+
+**Full name:** TODO
+
+**University:** TODO
+
+**Major / class:** TODO
+
+**Internship company:** TODO
+
+**Internship position:** TODO
+
+**Internship period:** TODO
+
+</div>
+
+{{< screenshot src="profile.jpg" caption="Profile photo (optional)" >}}
 
 ## About the project
 

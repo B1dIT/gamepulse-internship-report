@@ -11,6 +11,8 @@ Những thông tin còn thiếu, không tự điền vào báo cáo. Mỗi mục
 
 ## Trang đầu
 
+- [ ] Tên tác giả và chương trình ở chân menu (`reportAuthor`, `program` trong `hugo.toml`)
+- [ ] Ảnh cá nhân `static/images/profile.jpg` (không bắt buộc; không dùng thì xoá dòng `screenshot` ở trang đầu)
 - [ ] Họ tên, trường, ngành/lớp, đơn vị và vị trí thực tập, thời gian
 
 ## 1 Worklog

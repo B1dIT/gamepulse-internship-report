@@ -1,21 +1,19 @@
 ---
-title: "Week 8"
+title: "Week 8 Worklog"
 weight: 8
 pre: "<b>1.8.</b> "
 ---
 
-**Period:** TODO
+### Week 8 objectives:
 
-## Objectives
+- TODO
 
-TODO
+### Tasks for the week:
 
-## Tasks
-
-| Day | Task | Start date | End date | Reference |
+| No. | Task | Start date | End date | Reference |
 |---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| 1 | TODO | TODO | TODO | TODO |
 
-## Results
+### Week 8 results:
 
-TODO
+- TODO

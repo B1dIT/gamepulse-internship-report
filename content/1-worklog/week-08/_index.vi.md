@@ -1,21 +1,19 @@
 ---
-title: "Tuần 8"
+title: "Nhật ký công việc tuần 8"
 weight: 8
 pre: "<b>1.8.</b> "
 ---
 
-**Thời gian:** TODO
+### Mục tiêu tuần 8:
 
-## Mục tiêu
+- TODO
 
-TODO
+### Các công việc trong tuần:
 
-## Công việc
-
-| Ngày | Công việc | Bắt đầu | Hoàn thành | Tài liệu tham khảo |
+| STT | Công việc | Ngày bắt đầu | Ngày hoàn thành | Tài liệu tham khảo |
 |---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| 1 | TODO | TODO | TODO | TODO |
 
-## Kết quả
+### Kết quả đạt được trong tuần 8:
 
-TODO
+- TODO

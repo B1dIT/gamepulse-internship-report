@@ -1,21 +1,19 @@
 ---
-title: "Week 6"
+title: "Week 6 Worklog"
 weight: 6
 pre: "<b>1.6.</b> "
 ---
 
-**Period:** TODO
+### Week 6 objectives:
 
-## Objectives
+- TODO
 
-TODO
+### Tasks for the week:
 
-## Tasks
-
-| Day | Task | Start date | End date | Reference |
+| No. | Task | Start date | End date | Reference |
 |---|---|---|---|---|
-| TODO | TODO | TODO | TODO | TODO |
+| 1 | TODO | TODO | TODO | TODO |
 
-## Results
+### Week 6 results:
 
-TODO
+- TODO

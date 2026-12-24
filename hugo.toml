@@ -10,7 +10,11 @@ disableKinds = ["taxonomy", "term"]
   section = ["HTML"]
 
 [params]
-  themeVariant = "blue"
+  themeVariant = "workshop"
+  disableLandingPageButton = true
+  showVisitedLinks = true
+  program = "First Cloud AI Journey"
+  reportAuthor = "TODO"
   custom_css = ["css/custom.css"]
   disableAssetsBusting = true
   disableInlineCopyToClipBoard = true
@@ -25,7 +29,6 @@ disableKinds = ["taxonomy", "term"]
   label = "English"
   weight = 1
   [languages.en.params]
-    landingPageName = "<i class='fas fa-home'></i> Home"
     description = "Internship report: GamePulse, a PC game data platform"
 
 [languages.vi]
@@ -33,5 +36,26 @@ disableKinds = ["taxonomy", "term"]
   label = "Tiếng Việt"
   weight = 2
   [languages.vi.params]
-    landingPageName = "<i class='fas fa-home'></i> Trang chủ"
     description = "Báo cáo thực tập: GamePulse, nền tảng dữ liệu game PC"
+
+[[languages.en.menus.shortcuts]]
+  name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+  identifier = "asg-blog"
+  url = "https://awsstudygroup.com"
+  weight = 10
+[[languages.en.menus.shortcuts]]
+  name = "<i class='fab fa-facebook'></i> AWS Study Group - FB Group"
+  identifier = "asg-fb"
+  url = "https://www.facebook.com/groups/awsstudygroupfcj"
+  weight = 20
+
+[[languages.vi.menus.shortcuts]]
+  name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+  identifier = "asg-blog"
+  url = "https://awsstudygroup.com"
+  weight = 10
+[[languages.vi.menus.shortcuts]]
+  name = "<i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB"
+  identifier = "asg-fb"
+  url = "https://www.facebook.com/groups/awsstudygroupfcj"
+  weight = 20

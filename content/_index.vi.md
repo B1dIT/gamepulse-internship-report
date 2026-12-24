@@ -8,14 +8,23 @@ title: "Báo cáo thực tập"
 
 ## Thông tin sinh viên
 
-| Mục | Nội dung |
-|---|---|
-| Họ và tên | TODO |
-| Trường | TODO |
-| Ngành / lớp | TODO |
-| Đơn vị thực tập | TODO |
-| Vị trí thực tập | TODO |
-| Thời gian thực tập | TODO |
+<div class="student-info">
+
+**Họ và tên:** TODO
+
+**Trường:** TODO
+
+**Ngành / lớp:** TODO
+
+**Đơn vị thực tập:** TODO
+
+**Vị trí thực tập:** TODO
+
+**Thời gian thực tập:** TODO
+
+</div>
+
+{{< screenshot src="profile.jpg" caption="Ảnh cá nhân (không bắt buộc)" >}}
 
 ## Giới thiệu dự án
 

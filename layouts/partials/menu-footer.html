@@ -1,1 +1,7 @@
-<p>Hugo · <a href="https://github.com/matcornic/hugo-theme-learn">Learn theme</a></p>
+{{- $vi := eq .Site.Language.Lang "vi" -}}
+<div class="report-meta">
+  <p><b>Workshop</b><br><span>GamePulse</span></p>
+  <p><b>{{ if $vi }}Chương trình{{ else }}Program{{ end }}</b><br>{{ .Site.Params.program }}</p>
+  <p><b>{{ if $vi }}Cập nhật lần cuối{{ else }}Last Updated{{ end }}</b><br><i>{{ now.Format "02-01-2006" }}</i></p>
+  <p><b>{{ if $vi }}Tác giả{{ else }}Author{{ end }}</b><br><i>{{ .Site.Params.reportAuthor }}</i></p>
+</div>
