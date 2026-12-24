@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12 Worklog" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/1-worklog/week-12/">
-          <b>1.12.</b> Week 12 Worklog
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Program</b><br>First Cloud AI Journey</p>
   <p><b>Last Updated</b><br><i>24-12-2026</i></p>
-  <p><b>Author</b><br><i>TODO</i></p>
+  <p><b>Author</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1129,9 +1101,13 @@
 
 
 
-	<h3 id="week-9-objectives">Week 9 objectives:</h3>
+	<p><strong>Period:</strong> 12 December 2026 – 18 December 2026</p>
+<h3 id="week-9-objectives">Week 9 objectives:</h3>
 <ul>
-<li>TODO</li>
+<li>Test the source APIs and start hourly player collection</li>
+<li>Complete daily collection and the core dbt models</li>
+<li>Build the marts tables and analytics-service</li>
+<li>Hand the data over for deployment</li>
 </ul>
 <h3 id="tasks-for-the-week">Tasks for the week:</h3>
 <table>
@@ -1147,16 +1123,90 @@
 	<tbody>
 			<tr>
 					<td>1</td>
-					<td>TODO</td>
-					<td>TODO</td>
-					<td>TODO</td>
-					<td>TODO</td>
+					<td>Wrote the data plan and the local setup guide</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>656042b</code>, <code>f5aa2da</code></td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>Built the pipeline base: configuration, HTTP client with rate limiting and retries, raw storage, loader and run tracker</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>b1e954d</code></td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>Tested every source API with 5 games and saved the responses as test fixtures</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>52a2b85</code></td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>Fixed the list of 1,000 tracked games; added the hourly player collector and the scheduler</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>3ea64bc</code>, <code>05f6a23</code></td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>Added the daily store, review and price collectors</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>06eb450</code></td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>Built the dbt staging, intermediate and core models, then 11 marts tables with data tests</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>44b9020</code>, <code>53b5de4</code></td>
+			</tr>
+			<tr>
+					<td>7</td>
+					<td>Built analytics-service with 7 read-only endpoints</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>7a17213</code></td>
+			</tr>
+			<tr>
+					<td>8</td>
+					<td>Ran an end-to-end check, then fixed two price rules it exposed</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>1bea249</code>, <code>dde82d3</code>, <code>517dacb</code></td>
+			</tr>
+			<tr>
+					<td>9</td>
+					<td>Added a progress dashboard and the script that feeds it</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>fafa08b</code></td>
+			</tr>
+			<tr>
+					<td>10</td>
+					<td>Recorded the first scheduled daily run and fixed the missing dump setting</td>
+					<td>18/12/2026</td>
+					<td>18/12/2026</td>
+					<td><code>2795314</code>, <code>f71d9d1</code></td>
+			</tr>
+			<tr>
+					<td>11</td>
+					<td>Prepared the data handoff: a verified database dump, restore steps and API quota figures</td>
+					<td>18/12/2026</td>
+					<td>18/12/2026</td>
+					<td><code>2591054</code></td>
 			</tr>
 	</tbody>
 </table>
+<p><em>Dates and references come from my Git commits.</em></p>
 <h3 id="week-9-results">Week 9 results:</h3>
 <ul>
-<li>TODO</li>
+<li>1,000 games tracked, with 24 consecutive hours of player data collected locally.</li>
+<li>11 marts tables built. The check on 17 December ran 110 data tests: 109 passed and 1 gave a known warning.</li>
+<li>analytics-service answers on 7 read-only endpoints.</li>
+<li>The database dump was restored successfully in a test before handoff.</li>
 </ul>
 
 
@@ -1364,22 +1414,6 @@
                     
                         
                         
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
                     
                 
                 

@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12 Worklog" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/1-worklog/week-12/">
-          <b>1.12.</b> Week 12 Worklog
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Program</b><br>First Cloud AI Journey</p>
   <p><b>Last Updated</b><br><i>24-12-2026</i></p>
-  <p><b>Author</b><br><i>TODO</i></p>
+  <p><b>Author</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1126,15 +1098,20 @@
 
 
 
-	<h2 id="1-create-the-vpc">1. Create the VPC</h2>
+	<p>A VPC is a private network inside AWS. Here it separates the application, which the public can reach, from the database, which it cannot.</p>
+<h2 id="1-create-the-vpc">1. Create the VPC</h2>
+<p><strong>Purpose.</strong> Gives the workshop its own network, apart from other resources.</p>
+<p><strong>Steps.</strong> Create the VPC and turn on DNS hostnames.</p>
 <pre><code class="language-bash">save VPC_ID &quot;$(aws ec2 create-vpc --cidr-block &quot;$VPC_CIDR&quot; \
   --tag-specifications &quot;ResourceType=vpc,Tags=[{Key=Name,Value=$PROJECT-vpc}]&quot; \
   --query Vpc.VpcId --output text)&quot;
 
 aws ec2 modify-vpc-attribute --vpc-id &quot;$VPC_ID&quot; --enable-dns-hostnames Value=true
 </code></pre>
+<p><strong>Expected result.</strong> <code>echo &quot;$VPC_ID&quot;</code> prints an ID that starts with <code>vpc-</code>.</p>
 <h2 id="2-create-the-subnets">2. Create the subnets</h2>
-<p>The two private subnets are in different Availability Zones because an RDS subnet group needs at least two.</p>
+<p><strong>Purpose.</strong> The application goes in the public subnet. The two private subnets are in different Availability Zones because an RDS subnet group needs at least two.</p>
+<p><strong>Steps.</strong> Create one public and two private subnets.</p>
 <pre><code class="language-bash">read -r AZ_A AZ_B &lt;&lt;&lt; &quot;$(aws ec2 describe-availability-zones \
   --filters Name=zone-type,Values=availability-zone \
   --query 'AvailabilityZones[0:2].ZoneName' --output text)&quot;
@@ -1149,8 +1126,10 @@ save PUBLIC_SUBNET &quot;$(make_subnet &quot;$PUBLIC_CIDR&quot; &quot;$AZ_A&quot
 save PRIVATE_SUBNET_A &quot;$(make_subnet &quot;$PRIVATE_A_CIDR&quot; &quot;$AZ_A&quot; private-a)&quot;
 save PRIVATE_SUBNET_B &quot;$(make_subnet &quot;$PRIVATE_B_CIDR&quot; &quot;$AZ_B&quot; private-b)&quot;
 </code></pre>
+<p><strong>Expected result.</strong> Three subnets exist: <code>public-a</code>, <code>private-a</code> and <code>private-b</code>.</p>
 <h2 id="3-add-routing">3. Add routing</h2>
-<p>Only the public route table gets a route to the internet gateway. The private route table keeps just the local VPC route.</p>
+<p><strong>Purpose.</strong> Only the public subnet should have a path to the internet.</p>
+<p><strong>Steps.</strong> Create an internet gateway and two route tables. Only the public one gets a default route.</p>
 <pre><code class="language-bash">save IGW_ID &quot;$(aws ec2 create-internet-gateway \
   --tag-specifications &quot;ResourceType=internet-gateway,Tags=[{Key=Name,Value=$PROJECT-igw}]&quot; \
   --query InternetGateway.InternetGatewayId --output text)&quot;
@@ -1171,8 +1150,10 @@ aws ec2 associate-route-table --route-table-id &quot;$PRIVATE_RT&quot; --subnet-
 aws ec2 associate-route-table --route-table-id &quot;$PRIVATE_RT&quot; --subnet-id &quot;$PRIVATE_SUBNET_B&quot;
 </code></pre>
 <div class="shot-todo"><strong>TODO</strong> · VPC resource map with subnets and route tables<br><code>static/images/5-workshop/02-vpc-resource-map.png</code></div>
+<p><strong>Expected result.</strong> The public route table has a default route. The private one keeps only the local VPC route.</p>
 <h2 id="4-create-the-security-groups">4. Create the security groups</h2>
-<p>The application accepts web traffic. The database accepts PostgreSQL traffic only from the application&rsquo;s security group. Neither group opens port 22.</p>
+<p><strong>Purpose.</strong> The application accepts web traffic. The database accepts PostgreSQL traffic only from the application.</p>
+<p><strong>Steps.</strong> Create both groups and their inbound rules.</p>
 <pre><code class="language-bash">save APP_SG &quot;$(aws ec2 create-security-group --vpc-id &quot;$VPC_ID&quot; \
   --group-name &quot;$PROJECT-app&quot; --description &quot;GamePulse application&quot; \
   --query GroupId --output text)&quot;
@@ -1189,6 +1170,7 @@ aws ec2 authorize-security-group-ingress --group-id &quot;$DB_SG&quot; \
   --protocol tcp --port 5432 --source-group &quot;$APP_SG&quot;
 </code></pre>
 <div class="shot-todo"><strong>TODO</strong> · Inbound rules of the application and database security groups<br><code>static/images/5-workshop/03-security-groups.png</code></div>
+<p><strong>Expected result.</strong> The application group opens ports 80 and 443. The database group opens port 5432 to the application group only. Port 22 is closed in both.</p>
 
 
 
@@ -1241,22 +1223,6 @@ aws ec2 authorize-security-group-ingress --group-id &quot;$DB_SG&quot; \
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

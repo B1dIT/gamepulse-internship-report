@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12 Worklog" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/1-worklog/week-12/">
-          <b>1.12.</b> Week 12 Worklog
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Program</b><br>First Cloud AI Journey</p>
   <p><b>Last Updated</b><br><i>24-12-2026</i></p>
-  <p><b>Author</b><br><i>TODO</i></p>
+  <p><b>Author</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1129,9 +1101,11 @@
 
 
 
-	<h3 id="week-10-objectives">Week 10 objectives:</h3>
+	<p><strong>Period:</strong> 19 December 2026 – 25 December 2026</p>
+<h3 id="week-10-objectives">Week 10 objectives:</h3>
 <ul>
-<li>TODO</li>
+<li>Start the pipeline on AWS so the website receives new data again</li>
+<li>Get the scheduled dbt runs to succeed on Amazon RDS</li>
 </ul>
 <h3 id="tasks-for-the-week">Tasks for the week:</h3>
 <table>
@@ -1147,7 +1121,21 @@
 	<tbody>
 			<tr>
 					<td>1</td>
-					<td>TODO</td>
+					<td>Opened a shell on the EC2 instance with Session Manager, built the pipeline image and started the pipeline (00:03, Vietnam time)</td>
+					<td>24/12/2026</td>
+					<td>24/12/2026</td>
+					<td><a href="/gamepulse-internship-report/5-workshop/4-systems-manager/">Workshop 5.4</a></td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>Fixed the dbt error <code>must be owner of view</code> by moving 11 restored views from <code>postgres</code> to <code>pipeline</code></td>
+					<td>24/12/2026</td>
+					<td>24/12/2026</td>
+					<td><a href="/gamepulse-internship-report/5-workshop/6-verification/">Workshop 5.6</a></td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>TODO: other work this week</td>
 					<td>TODO</td>
 					<td>TODO</td>
 					<td>TODO</td>
@@ -1156,7 +1144,10 @@
 </table>
 <h3 id="week-10-results">Week 10 results:</h3>
 <ul>
-<li>TODO</li>
+<li>Player collection resumed at 00:05 on 24 December. The data had been frozen since 18 December because the pipeline image and the API keys were missing.</li>
+<li>dbt has run successfully since 02:20 on 24 December.</li>
+<li>The pipeline calls AWS with temporary credentials from the instance role. No access key is stored for it.</li>
+<li>Player data between 17:08 on 18 December and 00:05 on 24 December is missing and cannot be recovered.</li>
 </ul>
 
 
@@ -1380,22 +1371,6 @@
                     
                         
                         
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
                     
                 
                 

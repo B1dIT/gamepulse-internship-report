@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-12/" title="Nhật ký công việc tuần 12" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/1-worklog/week-12/">
-          <b>1.12.</b> Nhật ký công việc tuần 12
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Chương trình</b><br>First Cloud AI Journey</p>
   <p><b>Cập nhật lần cuối</b><br><i>24-12-2026</i></p>
-  <p><b>Tác giả</b><br><i>TODO</i></p>
+  <p><b>Tác giả</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1097,10 +1069,12 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#1-máy-chủ-và-parameter">1. Máy chủ và parameter</a></li>
-    <li><a href="#2-mạng">2. Mạng</a></li>
-    <li><a href="#3-iam-role">3. IAM role</a></li>
-    <li><a href="#4-xác-nhận">4. Xác nhận</a></li>
+    <li><a href="#1-kiểm-tra-đúng-đối-tượng">1. Kiểm tra đúng đối tượng</a></li>
+    <li><a href="#2-xoá-máy-chủ-và-parameter">2. Xoá máy chủ và parameter</a></li>
+    <li><a href="#3-xoá-mạng">3. Xoá mạng</a></li>
+    <li><a href="#4-xoá-iam-role">4. Xoá IAM role</a></li>
+    <li><a href="#5-xác-nhận">5. Xác nhận</a></li>
+    <li><a href="#nếu-sau-này-ngừng-hệ-thống-thật">Nếu sau này ngừng hệ thống thật</a></li>
   </ul>
 </nav>
     </div>
@@ -1126,13 +1100,32 @@
 
 
 
-	<p>Xoá tài nguyên theo đúng thứ tự này, vì các bước sau phụ thuộc bước trước.</p>
-<h2 id="1-máy-chủ-và-parameter">1. Máy chủ và parameter</h2>
+	<p>Xoá tài nguyên theo đúng thứ tự này. Mỗi bước gỡ đi thứ mà bước sau phụ thuộc vào.</p>
+
+<div class="notices warning" ><p>Chỉ xoá những gì workshop này đã tạo. Không chạy các bước này trên hệ thống GamePulse thật, vì lịch sử người chơi mất đi thì không thu thập lại được.</p>
+</div>
+
+<h2 id="1-kiểm-tra-đúng-đối-tượng">1. Kiểm tra đúng đối tượng</h2>
+<p><strong>Mục đích.</strong> Tránh xoá nhầm tài nguyên.</p>
+<p><strong>Thao tác.</strong> Đóng các phiên đang mở, rồi in ra tên ứng với các ID đã lưu.</p>
+<pre><code class="language-bash">echo &quot;Project: $PROJECT&quot;
+aws ec2 describe-vpcs --vpc-ids &quot;$VPC_ID&quot; \
+  --query &quot;Vpcs[].Tags[?Key=='Name'].Value&quot; --output text
+aws ec2 describe-instances --instance-ids &quot;$INSTANCE_ID&quot; \
+  --query &quot;Reservations[].Instances[].Tags[?Key=='Name'].Value&quot; --output text
+</code></pre>
+<p><strong>Kết quả mong đợi.</strong> <code>gamepulse-workshop</code>, <code>gamepulse-workshop-vpc</code> và <code>gamepulse-workshop-app</code>. Nếu có tên nào khác, dừng lại ở đây.</p>
+<h2 id="2-xoá-máy-chủ-và-parameter">2. Xoá máy chủ và parameter</h2>
+<p><strong>Mục đích.</strong> Máy chủ đang dùng mạng và role, nên phải xoá trước. Việc này cũng dừng chi phí của máy.</p>
+<p><strong>Thao tác.</strong> Xoá máy chủ và chờ xoá xong.</p>
 <pre><code class="language-bash">aws ec2 terminate-instances --instance-ids &quot;$INSTANCE_ID&quot;
 aws ec2 wait instance-terminated --instance-ids &quot;$INSTANCE_ID&quot;
 aws ssm delete-parameter --name /gamepulse/workshop/demo
 </code></pre>
-<h2 id="2-mạng">2. Mạng</h2>
+<p><strong>Kết quả mong đợi.</strong> Lệnh chờ kết thúc mà không báo lỗi.</p>
+<h2 id="3-xoá-mạng">3. Xoá mạng</h2>
+<p><strong>Mục đích.</strong> Không còn gì dùng đến mạng này.</p>
+<p><strong>Thao tác.</strong> Xoá group database trước group ứng dụng mà nó tham chiếu. Sau đó xoá subnet, bảng định tuyến, internet gateway và VPC.</p>
 <pre><code class="language-bash">aws ec2 delete-security-group --group-id &quot;$DB_SG&quot;
 aws ec2 delete-security-group --group-id &quot;$APP_SG&quot;
 
@@ -1146,7 +1139,10 @@ aws ec2 detach-internet-gateway --internet-gateway-id &quot;$IGW_ID&quot; --vpc-
 aws ec2 delete-internet-gateway --internet-gateway-id &quot;$IGW_ID&quot;
 aws ec2 delete-vpc --vpc-id &quot;$VPC_ID&quot;
 </code></pre>
-<h2 id="3-iam-role">3. IAM role</h2>
+<p><strong>Kết quả mong đợi.</strong> Không có lỗi. Nếu gặp <code>DependencyViolation</code>, chờ một phút rồi chạy lại lệnh bị lỗi.</p>
+<h2 id="4-xoá-iam-role">4. Xoá IAM role</h2>
+<p><strong>Mục đích.</strong> Bỏ những quyền không còn cần.</p>
+<p><strong>Thao tác.</strong> Gỡ policy, rồi xoá profile và cả hai role.</p>
 <pre><code class="language-bash">aws iam remove-role-from-instance-profile \
   --instance-profile-name &quot;$PROJECT-ec2-profile&quot; --role-name &quot;$PROJECT-ec2-role&quot;
 aws iam delete-instance-profile --instance-profile-name &quot;$PROJECT-ec2-profile&quot;
@@ -1157,7 +1153,10 @@ aws iam delete-role --role-name &quot;$PROJECT-ec2-role&quot;
 aws iam delete-role-policy --role-name &quot;$PROJECT-viewer&quot; --policy-name network-read-only
 aws iam delete-role --role-name &quot;$PROJECT-viewer&quot;
 </code></pre>
-<h2 id="4-xác-nhận">4. Xác nhận</h2>
+<p><strong>Kết quả mong đợi.</strong> Không có lỗi.</p>
+<h2 id="5-xác-nhận">5. Xác nhận</h2>
+<p><strong>Mục đích.</strong> Bảo đảm không còn gì có thể bị tính phí.</p>
+<p><strong>Thao tác.</strong> Đếm tài nguyên còn lại. Chỉ chạy dòng cuối khi mọi số đếm là <code>0</code>, vì dòng này xoá luôn các ID đã lưu.</p>
 <pre><code class="language-bash">aws ec2 describe-vpcs --filters &quot;Name=tag:Name,Values=$PROJECT-vpc&quot; --query 'length(Vpcs)'
 aws ec2 describe-instances \
   --filters &quot;Name=tag:Name,Values=$PROJECT-app&quot; \
@@ -1167,8 +1166,18 @@ aws iam list-roles --query &quot;length(Roles[?starts_with(RoleName, '$PROJECT')
 
 rm -f ec2-trust.json viewer-policy.json ~/gamepulse-workshop.vars
 </code></pre>
-<p>Cả ba số đếm phải là <code>0</code>. Nếu bước xoá báo <code>DependencyViolation</code>, chờ một phút rồi chạy lại. Chỉ chạy dòng cuối khi đã xoá hết, vì dòng này xoá luôn các ID tài nguyên đã lưu.</p>
 <div class="shot-todo"><strong>TODO</strong> · Không còn tài nguyên nào của workshop<br><code>static/images/5-workshop/08-clean-up.png</code></div>
+<p><strong>Kết quả mong đợi.</strong> Cả ba số đếm là <code>0</code>.</p>
+<h2 id="nếu-sau-này-ngừng-hệ-thống-thật">Nếu sau này ngừng hệ thống thật</h2>
+<p>Đây là kế hoạch, em chưa thực hiện:</p>
+<ol>
+<li>Dừng pipeline để không còn gì ghi vào database.</li>
+<li>Tạo snapshot RDS cuối cùng và một bản dump, rồi thử khôi phục bản dump.</li>
+<li>Xoá máy EC2 và ổ đĩa, trả lại địa chỉ IP cố định nếu có.</li>
+<li>Xoá database RDS, sau đó là subnet group và các security group.</li>
+<li>Xoá parameter và IAM role, thu hồi API key.</li>
+<li>Kiểm tra lại chi phí vào hôm sau.</li>
+</ol>
 
 
 
@@ -1221,22 +1230,6 @@ rm -f ec2-trust.json viewer-policy.json ~/gamepulse-workshop.vars
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

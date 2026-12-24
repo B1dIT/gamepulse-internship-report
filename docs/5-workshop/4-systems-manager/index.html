@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12 Worklog" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/1-worklog/week-12/">
-          <b>1.12.</b> Week 12 Worklog
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Program</b><br>First Cloud AI Journey</p>
   <p><b>Last Updated</b><br><i>24-12-2026</i></p>
-  <p><b>Author</b><br><i>TODO</i></p>
+  <p><b>Author</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1103,6 +1075,7 @@
     <li><a href="#4-open-a-session">4. Open a session</a></li>
     <li><a href="#5-run-a-command-remotely">5. Run a command remotely</a></li>
     <li><a href="#6-store-a-configuration-value">6. Store a configuration value</a></li>
+    <li><a href="#in-gamepulse-starting-the-pipeline-on-24-december-2026">In GamePulse: starting the pipeline on 24 December 2026</a></li>
     <li><a href="#optional-reach-a-private-database">Optional: reach a private database</a></li>
   </ul>
 </nav>
@@ -1131,6 +1104,8 @@
 
 	<p>The Systems Manager agent on the instance makes an outbound HTTPS connection to AWS. No inbound port is needed.</p>
 <h2 id="1-create-the-instance-role">1. Create the instance role</h2>
+<p><strong>Purpose.</strong> The agent needs permission to talk to Systems Manager. A role provides it without any stored key.</p>
+<p><strong>Steps.</strong> Create the role and its instance profile.</p>
 <pre><code class="language-bash">cat &gt; ec2-trust.json &lt;&lt;'EOF'
 {
   &quot;Version&quot;: &quot;2012-10-17&quot;,
@@ -1153,8 +1128,10 @@ aws iam wait instance-profile-exists --instance-profile-name &quot;$PROJECT-ec2-
 sleep 15
 </code></pre>
 <p>The short pause gives IAM time to make the new profile available to EC2.</p>
+<p><strong>Expected result.</strong> The role <code>gamepulse-workshop-ec2-role</code> exists and is attached to the instance profile.</p>
 <h2 id="2-launch-the-instance">2. Launch the instance</h2>
-<p>Amazon Linux 2023 includes the agent. The instance has no SSH key pair and requires IMDSv2.</p>
+<p><strong>Purpose.</strong> Provides a server to manage. Amazon Linux 2023 already includes the agent.</p>
+<p><strong>Steps.</strong> Launch the instance without an SSH key pair and with IMDSv2 required.</p>
 <pre><code class="language-bash">save INSTANCE_ID &quot;$(aws ec2 run-instances \
   --image-id resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 \
   --instance-type t3.micro \
@@ -1167,19 +1144,26 @@ sleep 15
 
 aws ec2 wait instance-status-ok --instance-ids &quot;$INSTANCE_ID&quot;
 </code></pre>
+<p><strong>Expected result.</strong> The wait command returns without an error.</p>
 <h2 id="3-check-that-it-is-managed">3. Check that it is managed</h2>
+<p><strong>Purpose.</strong> Confirms that the agent, the role and the network work together.</p>
+<p><strong>Steps.</strong> Ask Systems Manager for the instance status.</p>
 <pre><code class="language-bash">aws ssm describe-instance-information \
   --filters &quot;Key=InstanceIds,Values=$INSTANCE_ID&quot; \
   --query 'InstanceInformationList[].[PingStatus,PlatformName]' --output table
 </code></pre>
-<p>Wait until the status is <code>Online</code>. It can take a few minutes.</p>
 <div class="shot-todo"><strong>TODO</strong> · The instance shown as Online in Systems Manager<br><code>static/images/5-workshop/04-managed-node.png</code></div>
+<p><strong>Expected result.</strong> The status is <code>Online</code>. It can take a few minutes.</p>
 <h2 id="4-open-a-session">4. Open a session</h2>
+<p><strong>Purpose.</strong> Gives a shell without SSH.</p>
+<p><strong>Steps.</strong> Start a session, run <code>whoami</code>, then <code>exit</code>.</p>
 <pre><code class="language-bash">aws ssm start-session --target &quot;$INSTANCE_ID&quot;
 </code></pre>
-<p>Run <code>whoami</code>, then <code>exit</code>.</p>
 <div class="shot-todo"><strong>TODO</strong> · A Session Manager shell on the instance<br><code>static/images/5-workshop/05-session-manager.png</code></div>
+<p><strong>Expected result.</strong> <code>whoami</code> prints <code>ssm-user</code>.</p>
 <h2 id="5-run-a-command-remotely">5. Run a command remotely</h2>
+<p><strong>Purpose.</strong> Useful for short tasks and automation, without opening a shell.</p>
+<p><strong>Steps.</strong> Send two commands and read the output.</p>
 <pre><code class="language-bash">COMMAND_ID=&quot;$(aws ssm send-command --instance-ids &quot;$INSTANCE_ID&quot; \
   --document-name AWS-RunShellScript \
   --parameters 'commands=[&quot;uptime&quot;,&quot;df -h /&quot;]' \
@@ -1189,18 +1173,30 @@ aws ssm wait command-executed --command-id &quot;$COMMAND_ID&quot; --instance-id
 aws ssm get-command-invocation --command-id &quot;$COMMAND_ID&quot; --instance-id &quot;$INSTANCE_ID&quot; \
   --query '[Status,StandardOutputContent]' --output text
 </code></pre>
+<p><strong>Expected result.</strong> The output starts with <code>Success</code>, followed by the uptime and the disk usage.</p>
 <h2 id="6-store-a-configuration-value">6. Store a configuration value</h2>
+<p><strong>Purpose.</strong> Parameter Store keeps a <code>SecureString</code> value encrypted.</p>
+<p><strong>Steps.</strong> Store a random value, then read only its details.</p>
 <pre><code class="language-bash">aws ssm put-parameter --name /gamepulse/workshop/demo --type SecureString \
   --value &quot;$(openssl rand -hex 16)&quot;
 
 aws ssm get-parameter --name /gamepulse/workshop/demo \
   --query 'Parameter.[Name,Type,Version]' --output table
 </code></pre>
-<p>The second command does not decrypt the value, so nothing sensitive is printed.</p>
+<p><strong>Expected result.</strong> A table shows the name, the type <code>SecureString</code> and the version. The value itself is not printed.</p>
 
 <div class="notices note" ><p><code>AmazonSSMManagedInstanceCore</code> lets the instance read parameters across the account. For production, use a custom policy limited to the application&rsquo;s own path, such as <code>/gamepulse/prod/*</code>.</p>
 </div>
 
+<h2 id="in-gamepulse-starting-the-pipeline-on-24-december-2026">In GamePulse: starting the pipeline on 24 December 2026</h2>
+<p>The website had shown data from 18 December, because the pipeline image and the API keys were missing on the server. At 00:03 Vietnam time on 24 December I:</p>
+<ol>
+<li>Connected to the EC2 instance with Session Manager.</li>
+<li>Built the pipeline image on the server.</li>
+<li>Started the pipeline with Docker Compose.</li>
+</ol>
+<p>The first player counts arrived at 00:05. Collection then ran every hour, and prices and reviews are scheduled daily at 08:00.</p>
+<p>The pipeline reads its API keys from the <code>.env.prod</code> file on the server. Parameter Store is the encrypted place where they are kept; the pipeline does not read from it directly.</p>
 <h2 id="optional-reach-a-private-database">Optional: reach a private database</h2>
 <p>If your VPC already has an RDS database that accepts the application&rsquo;s security group, this forwards a local port to it through the instance:</p>
 <pre><code class="language-bash">aws ssm start-session --target &quot;$INSTANCE_ID&quot; \
@@ -1259,22 +1255,6 @@ aws ssm get-parameter --name /gamepulse/workshop/demo \
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

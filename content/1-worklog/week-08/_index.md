@@ -4,6 +4,8 @@ weight: 8
 pre: "<b>1.8.</b> "
 ---
 
+**Period:** 5 December 2026 – 11 December 2026
+
 ### Week 8 objectives:
 
 - TODO

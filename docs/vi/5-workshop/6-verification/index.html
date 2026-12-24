@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-12/" title="Nhật ký công việc tuần 12" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/1-worklog/week-12/">
-          <b>1.12.</b> Nhật ký công việc tuần 12
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Chương trình</b><br>First Cloud AI Journey</p>
   <p><b>Cập nhật lần cuối</b><br><i>24-12-2026</i></p>
-  <p><b>Tác giả</b><br><i>TODO</i></p>
+  <p><b>Tác giả</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1097,8 +1069,12 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#các-lệnh">Các lệnh</a></li>
+    <li><a href="#1-kiểm-tra-đường-ra-internet">1. Kiểm tra đường ra internet</a></li>
+    <li><a href="#2-kiểm-tra-cổng-đang-mở">2. Kiểm tra cổng đang mở</a></li>
+    <li><a href="#3-kiểm-tra-cấu-hình-máy-chủ">3. Kiểm tra cấu hình máy chủ</a></li>
     <li><a href="#danh-sách-kiểm-tra">Danh sách kiểm tra</a></li>
+    <li><a href="#xử-lý-sự-cố-dbt-báo-must-be-owner-of-view">Xử lý sự cố: dbt báo <code>must be owner of view</code></a></li>
+    <li><a href="#các-lỗi-khác">Các lỗi khác</a></li>
   </ul>
 </nav>
     </div>
@@ -1124,21 +1100,30 @@
 
 
 
-	<h2 id="các-lệnh">Các lệnh</h2>
-<p><strong>Đường ra internet.</strong> Đếm số tuyến mặc định trong từng bảng định tuyến.</p>
+	<h2 id="1-kiểm-tra-đường-ra-internet">1. Kiểm tra đường ra internet</h2>
+<p><strong>Mục đích.</strong> Chứng minh subnet riêng tư không có đường ra internet.</p>
+<p><strong>Thao tác.</strong> Đếm số tuyến mặc định trong từng bảng định tuyến.</p>
 <pre><code class="language-bash">aws ec2 describe-route-tables --route-table-ids &quot;$PUBLIC_RT&quot; &quot;$PRIVATE_RT&quot; \
   --query &quot;RouteTables[].[Tags[?Key=='Name']|[0].Value, length(Routes[?DestinationCidrBlock=='0.0.0.0/0'])]&quot; \
   --output table
 </code></pre>
-<p><strong>Cổng đang mở.</strong> Liệt kê cổng inbound và security group nguồn.</p>
+<p><strong>Kết quả mong đợi.</strong> Bảng công khai là <code>1</code>, bảng riêng tư là <code>0</code>.</p>
+<h2 id="2-kiểm-tra-cổng-đang-mở">2. Kiểm tra cổng đang mở</h2>
+<p><strong>Mục đích.</strong> Chứng minh SSH và database không mở cho tất cả mọi người.</p>
+<p><strong>Thao tác.</strong> Liệt kê cổng inbound và security group nguồn.</p>
 <pre><code class="language-bash">aws ec2 describe-security-groups --group-ids &quot;$APP_SG&quot; &quot;$DB_SG&quot; \
   --query 'SecurityGroups[].[GroupName, IpPermissions[].FromPort, IpPermissions[].UserIdGroupPairs[].GroupId]' \
   --output json
 </code></pre>
-<p><strong>Cấu hình máy chủ.</strong> Hiển thị tên SSH key và thiết lập metadata.</p>
+<p><strong>Kết quả mong đợi.</strong> Ứng dụng mở cổng 80 và 443. Database mở cổng 5432, nguồn là group của ứng dụng.</p>
+<h2 id="3-kiểm-tra-cấu-hình-máy-chủ">3. Kiểm tra cấu hình máy chủ</h2>
+<p><strong>Mục đích.</strong> Xác nhận máy không có SSH key và bắt buộc IMDSv2.</p>
+<p><strong>Thao tác.</strong> Hiển thị tên key và thiết lập metadata.</p>
 <pre><code class="language-bash">aws ec2 describe-instances --instance-ids &quot;$INSTANCE_ID&quot; \
   --query 'Reservations[].Instances[].[KeyName, MetadataOptions.HttpTokens]' --output text
 </code></pre>
+<div class="shot-todo"><strong>TODO</strong> · Kết quả các lệnh kiểm tra<br><code>static/images/5-workshop/07-verification.png</code></div>
+<p><strong>Kết quả mong đợi.</strong> <code>None</code> và <code>required</code>.</p>
 <h2 id="danh-sách-kiểm-tra">Danh sách kiểm tra</h2>
 <table>
 	<thead>
@@ -1201,7 +1186,72 @@
 			</tr>
 	</tbody>
 </table>
-<div class="shot-todo"><strong>TODO</strong> · Kết quả các lệnh kiểm tra<br><code>static/images/5-workshop/07-verification.png</code></div>
+<h2 id="xử-lý-sự-cố-dbt-báo-must-be-owner-of-view">Xử lý sự cố: dbt báo <code>must be owner of view</code></h2>
+<p>Lỗi này xảy ra trên database thật của GamePulse ngày 24/12/2026, sau khi em bật pipeline.</p>
+<p><strong>Hiện tượng.</strong> Việc thu thập vẫn chạy, nhưng dbt báo lỗi:</p>
+<pre><code class="language-text">must be owner of view &lt;view_name&gt;
+</code></pre>
+<p><strong>Nguyên nhân.</strong> Database được khôi phục từ dump, và 11 view thuộc về user <code>postgres</code>. Trong khi đó dbt chạy bằng user <code>pipeline</code>. Với PostgreSQL, chỉ chủ sở hữu mới được thay hoặc đổi tên view, có quyền đọc ghi vẫn chưa đủ. Script phân quyền của dự án chỉ đổi chủ sở hữu của bảng, không đổi view, nên không sửa được lỗi này.</p>
+<p>Con số 11 khớp với dự án: 7 view staging, 3 view intermediate và <code>source_status</code>.</p>
+<p><strong>Tìm các view bị lỗi.</strong> Kết nối bằng user quản trị database rồi chạy:</p>
+<pre><code class="language-sql">SELECT schemaname, viewname, viewowner
+FROM pg_views
+WHERE schemaname IN ('staging', 'marts')
+  AND viewowner &lt;&gt; 'pipeline'
+ORDER BY 1, 2;
+</code></pre>
+<p><strong>Cách sửa.</strong> Chuyển các view sang <code>pipeline</code> trong một transaction:</p>
+<pre><code class="language-sql">BEGIN;
+DO $$
+DECLARE v record;
+BEGIN
+  FOR v IN
+    SELECT schemaname, viewname
+    FROM pg_views
+    WHERE schemaname IN ('staging', 'marts')
+      AND viewowner &lt;&gt; 'pipeline'
+  LOOP
+    EXECUTE format('ALTER VIEW %I.%I OWNER TO pipeline', v.schemaname, v.viewname);
+  END LOOP;
+END $$;
+COMMIT;
+</code></pre>
+<p>Trên Amazon RDS, user quản trị không phải superuser đầy đủ. Nếu lệnh báo thiếu quyền, chạy <code>GRANT pipeline TO CURRENT_USER;</code> trước.</p>
+<p><strong>Kết quả mong đợi.</strong> Câu truy vấn đầu không còn trả về dòng nào, và lần chạy dbt tiếp theo thành công. Trên GamePulse, dbt chạy thành công từ 02:20 ngày 24/12.</p>
+<p><strong>Phòng tránh.</strong> Sau mỗi lần khôi phục, kiểm tra chủ sở hữu của cả view, không chỉ của bảng. Nếu khôi phục bằng <code>pg_restore --no-owner --role=pipeline</code>, mọi đối tượng thuộc về <code>pipeline</code> ngay từ đầu.</p>
+<p><em>Hai đoạn SQL trên đã được thử trên một database PostgreSQL 16 riêng, nơi dựng lại đúng lỗi này. Chúng minh hoạ cách làm, không phải bản chép lại lệnh đã gõ trên production.</em></p>
+<h2 id="các-lỗi-khác">Các lỗi khác</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Hiện tượng</th>
+					<th>Nguyên nhân thường gặp</th>
+					<th>Cách xử lý</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Máy chủ mãi không chuyển sang <code>Online</code></td>
+					<td>Thiếu role, hoặc máy không ra được internet</td>
+					<td>Kiểm tra instance profile, tuyến mặc định và địa chỉ IP công khai</td>
+			</tr>
+			<tr>
+					<td><code>start-session</code> báo <code>TargetNotConnected</code></td>
+					<td>Agent chưa kết nối</td>
+					<td>Chờ vài phút rồi làm lại bước 5.4.3</td>
+			</tr>
+			<tr>
+					<td><code>assume-role</code> báo <code>AccessDenied</code></td>
+					<td>Danh tính thiếu quyền <code>sts:AssumeRole</code>, hoặc IAM chưa cập nhật xong</td>
+					<td>Kiểm tra quyền, chờ một phút rồi thử lại</td>
+			</tr>
+			<tr>
+					<td>Dữ liệu trên web không đổi</td>
+					<td>Pipeline không chạy hoặc thiếu API key</td>
+					<td>Kiểm tra container pipeline có đang chạy không và đọc log</td>
+			</tr>
+	</tbody>
+</table>
 
 
 
@@ -1254,22 +1304,6 @@
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

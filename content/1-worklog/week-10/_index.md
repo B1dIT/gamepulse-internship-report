@@ -4,16 +4,24 @@ weight: 10
 pre: "<b>1.10.</b> "
 ---
 
+**Period:** 19 December 2026 – 25 December 2026
+
 ### Week 10 objectives:
 
-- TODO
+- Start the pipeline on AWS so the website receives new data again
+- Get the scheduled dbt runs to succeed on Amazon RDS
 
 ### Tasks for the week:
 
 | No. | Task | Start date | End date | Reference |
 |---|---|---|---|---|
-| 1 | TODO | TODO | TODO | TODO |
+| 1 | Opened a shell on the EC2 instance with Session Manager, built the pipeline image and started the pipeline (00:03, Vietnam time) | 24/12/2026 | 24/12/2026 | [Workshop 5.4]({{< relref "/5-workshop/4-systems-manager" >}}) |
+| 2 | Fixed the dbt error `must be owner of view` by moving 11 restored views from `postgres` to `pipeline` | 24/12/2026 | 24/12/2026 | [Workshop 5.6]({{< relref "/5-workshop/6-verification" >}}) |
+| 3 | TODO: other work this week | TODO | TODO | TODO |
 
 ### Week 10 results:
 
-- TODO
+- Player collection resumed at 00:05 on 24 December. The data had been frozen since 18 December because the pipeline image and the API keys were missing.
+- dbt has run successfully since 02:20 on 24 December.
+- The pipeline calls AWS with temporary credentials from the instance role. No access key is stored for it.
+- Player data between 17:08 on 18 December and 00:05 on 24 December is missing and cannot be recovered.

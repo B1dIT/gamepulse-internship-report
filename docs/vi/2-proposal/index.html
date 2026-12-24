@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-12/" title="Nhật ký công việc tuần 12" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/1-worklog/week-12/">
-          <b>1.12.</b> Nhật ký công việc tuần 12
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Chương trình</b><br>First Cloud AI Journey</p>
   <p><b>Cập nhật lần cuối</b><br><i>24-12-2026</i></p>
-  <p><b>Tác giả</b><br><i>TODO</i></p>
+  <p><b>Tác giả</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1096,14 +1068,18 @@
     <li><a href="#3-kiến-trúc-giải-pháp">3. Kiến trúc giải pháp</a></li>
     <li><a href="#4-triển-khai-kỹ-thuật">4. Triển khai kỹ thuật</a>
       <ul>
-        <li><a href="#phần-của-tôi-dữ-liệu">Phần của tôi: dữ liệu</a></li>
-        <li><a href="#phần-của-tôi-aws">Phần của tôi: AWS</a></li>
+        <li><a href="#phần-của-em-dữ-liệu">Phần của em: dữ liệu</a></li>
+        <li><a href="#phần-của-em-aws">Phần của em: AWS</a></li>
         <li><a href="#phần-của-các-thành-viên-khác">Phần của các thành viên khác</a></li>
       </ul>
     </li>
     <li><a href="#5-tiến-độ">5. Tiến độ</a></li>
     <li><a href="#6-ngân-sách">6. Ngân sách</a></li>
-    <li><a href="#7-đánh-giá-rủi-ro">7. Đánh giá rủi ro</a></li>
+    <li><a href="#7-đánh-giá-rủi-ro">7. Đánh giá rủi ro</a>
+      <ul>
+        <li><a href="#hạn-chế-hiện-tại">Hạn chế hiện tại</a></li>
+      </ul>
+    </li>
     <li><a href="#8-kết-quả-kỳ-vọng">8. Kết quả kỳ vọng</a></li>
   </ul>
 </nav>
@@ -1131,11 +1107,11 @@
 
 
 	<p><strong>GamePulse: nền tảng dữ liệu cho thị trường game PC</strong></p>
-<p><em>Bản nháp dựa trên tài liệu và lịch sử Git của dự án tính đến ngày 22/12/2026.</em></p>
+<p><em>Dựa trên tài liệu, lịch sử Git của dự án và phần đã triển khai trên AWS tính đến ngày 24/12/2026.</em></p>
 <h2 id="1-tóm-tắt">1. Tóm tắt</h2>
 <p>GamePulse gom giá, số người chơi và đánh giá của game PC về một nơi. Hệ thống theo dõi danh sách cố định gồm 1.000 game trên Steam, phục vụ trước hết là nhà phát triển độc lập và người phân tích thị trường, sau đó là người chơi PC.</p>
-<p>Pipeline Python thu thập dữ liệu, dbt biến đổi thành các bảng đã kiểm thử trong PostgreSQL, và các API nhỏ chỉ đọc cung cấp dữ liệu cho giao diện web. Nhóm có 4 thành viên. Môi trường đích là AWS tại region Sydney (<code>ap-southeast-2</code>).</p>
-<p>Phần dữ liệu đã chạy được trên máy cá nhân, từ khâu thu thập đến API. Tài liệu dự án ngày 18/12/2026 ghi rằng việc triển khai production trên AWS chưa được kiểm chứng. <strong>TODO:</strong> cập nhật trạng thái triển khai.</p>
+<p>Pipeline Python thu thập dữ liệu, dbt biến đổi thành các bảng đã kiểm thử trong PostgreSQL, và các API nhỏ chỉ đọc cung cấp dữ liệu cho giao diện web. Nhóm có 4 thành viên. Hệ thống chạy trên AWS tại region Sydney (<code>ap-southeast-2</code>).</p>
+<p>Pipeline dữ liệu đã chạy trên AWS từ ngày 24/12/2026. Số người chơi được lấy mỗi giờ, giá và đánh giá theo lịch mỗi ngày lúc 08:00 giờ Việt Nam. Hệ thống vẫn còn hạn chế, trong đó có một khoảng thiếu dữ liệu người chơi; em ghi rõ ở mục 7.</p>
 <h2 id="2-vấn-đề-cần-giải-quyết">2. Vấn đề cần giải quyết</h2>
 <p><strong>Vấn đề.</strong> Dữ liệu cần để hiểu vị thế của một game PC nằm rải rác ở nhiều dịch vụ, mỗi nơi có định dạng, giới hạn và mã định danh riêng. Steam chỉ cho biết số người chơi hiện tại, nên lịch sử nào không được ghi lại thì mất hẳn. Lịch sử giá lại nằm ở dịch vụ khác với đánh giá và số người chơi.</p>
 <p><strong>Cách GamePulse giải quyết.</strong></p>
@@ -1179,7 +1155,7 @@ graph TB
 			</tr>
 			<tr>
 					<td>Lưu trữ</td>
-					<td>PostgreSQL, Amazon S3</td>
+					<td>Amazon RDS for PostgreSQL 18; Amazon S3 theo thiết kế</td>
 					<td>Dữ liệu quan hệ; phản hồi gốc và bản dump</td>
 			</tr>
 			<tr>
@@ -1204,27 +1180,52 @@ graph TB
 			</tr>
 	</tbody>
 </table>
-<p><strong>Thiết kế AWS dự kiến.</strong> Ứng dụng chạy bằng container trên một máy EC2. PostgreSQL chạy trên Amazon RDS, không mở ra internet và chỉ nhận kết nối từ security group của ứng dụng. Quản trị viên dùng Systems Manager thay vì mở SSH ra internet. GitHub Actions lấy thông tin xác thực ngắn hạn từ AWS STS thay vì lưu access key.</p>
+<p><strong>Trên AWS.</strong> Toàn bộ hệ thống nằm ở region Sydney:</p>
+
+<div class="mermaid" align="center">
+graph TB
+  subgraph SERVER["EC2 t3.small, Docker Compose"]
+    CADDY[Caddy gateway] --> SVC["catalog, analytics, admin"]
+    PIPE["pipeline, dbt"]
+  end
+  U[Người dùng web] --> CADDY
+  ADMIN[Quản trị viên] --> SSM[Session Manager]
+  SSM --> PIPE
+  STS[AWS STS] -->|quyền tạm thời| PIPE
+  API["Steam, IsThereAnyDeal"] --> PIPE
+  SVC --> RDS[(RDS PostgreSQL 18)]
+  PIPE --> RDS
+</div>
+
+<ul>
+<li><strong>EC2 <code>t3.small</code></strong> chạy các container của ứng dụng bằng Docker Compose.</li>
+<li><strong>RDS PostgreSQL 18, <code>db.t4g.micro</code>, Single-AZ</strong> lưu dữ liệu. Theo thiết kế, database không mở ra internet và chỉ nhận kết nối từ security group của ứng dụng.</li>
+<li><strong>Session Manager</strong> cho quản trị viên mở shell mà không cần SSH key.</li>
+<li><strong>AWS STS</strong> cấp quyền tạm thời cho instance role, nên pipeline không cần AWS access key.</li>
+</ul>
+<p><strong>TODO:</strong> xác nhận phản hồi gốc có được ghi vào Amazon S3 trên production như thiết kế hay không.</p>
 <p><strong>Đánh đổi chính.</strong> Các service dùng chung một database ở chế độ chỉ đọc. Toàn bộ dữ liệu do một pipeline tạo ra, nên ở quy mô này việc tách database làm tăng công sức mà không có lợi ích rõ ràng.</p>
 <h2 id="4-triển-khai-kỹ-thuật">4. Triển khai kỹ thuật</h2>
-<h3 id="phần-của-tôi-dữ-liệu">Phần của tôi: dữ liệu</h3>
+<h3 id="phần-của-em-dữ-liệu">Phần của em: dữ liệu</h3>
 <ul>
 <li><strong>Pipeline.</strong> Thu thập số người chơi mỗi giờ; thu thập dữ liệu cửa hàng, đánh giá và giá mỗi ngày. Mỗi nguồn có giới hạn tốc độ riêng. Yêu cầu được thử lại khi gặp lỗi mạng, HTTP 429 hoặc lỗi máy chủ. Phản hồi gốc chỉ được thêm, không sửa, nên có thể dựng lại các bảng phía sau.</li>
 <li><strong>dbt.</strong> Gồm các lớp staging, intermediate, core và marts. Lịch sử giá được dựng lại hằng ngày thành các khoảng không chồng lấn. Các bảng marts là hợp đồng dữ liệu với API.</li>
 <li><strong>analytics-service.</strong> Bảy endpoint chỉ đọc: health, tổng quan, xu hướng thể loại, phân bố giá, giảm giá nhiều nhất, nền tảng và trạng thái nguồn.</li>
 <li><strong>Dashboard.</strong> Dashboard tiến độ lấy dữ liệu từ file tiến độ của dự án. <strong>TODO:</strong> xác nhận phần này có bao gồm các trang dashboard trên web hay không.</li>
 </ul>
-<h3 id="phần-của-tôi-aws">Phần của tôi: AWS</h3>
+<h3 id="phần-của-em-aws">Phần của em: AWS</h3>
 <ul>
-<li><strong>VPC:</strong> subnet công khai và riêng tư, bảng định tuyến và security group.</li>
-<li><strong>Systems Manager:</strong> quản trị máy chủ mà không mở SSH từ bên ngoài, đồng thời lưu các giá trị cấu hình.</li>
-<li><strong>STS:</strong> thông tin xác thực tạm thời cho người dùng và cho việc triển khai tự động.</li>
+<li><strong>VPC:</strong> subnet công khai và riêng tư, bảng định tuyến và security group. <strong>TODO:</strong> bổ sung minh chứng từ tài khoản AWS của dự án.</li>
+<li><strong>Systems Manager:</strong> ngày 24/12/2026, em mở shell trên máy EC2 bằng Session Manager, build image pipeline và bật pipeline.</li>
+<li><strong>STS:</strong> pipeline dùng quyền tạm thời của instance role. Không lưu AWS access key nào cho pipeline.</li>
+<li><strong>Quyền trong database:</strong> ban đầu dbt báo lỗi <code>must be owner of view</code>, vì 11 view khôi phục từ dump thuộc user <code>postgres</code>. Em chuyển chúng sang <code>pipeline</code>, và dbt chạy thành công từ 02:20 cùng ngày.</li>
 </ul>
-<p>Phần <a href="/gamepulse-internship-report/vi/5-workshop/">workshop</a> hướng dẫn từng bước ba chủ đề này. <strong>TODO:</strong> bổ sung minh chứng công việc đã làm trong tài khoản AWS của dự án.</p>
+<p>Pipeline đọc API key từ file <code>.env.prod</code> trên máy chủ. Parameter Store là nơi lưu các giá trị này ở dạng mã hoá.</p>
+<p>Phần <a href="/gamepulse-internship-report/vi/5-workshop/">workshop</a> hướng dẫn từng bước các chủ đề này.</p>
 <h3 id="phần-của-các-thành-viên-khác">Phần của các thành viên khác</h3>
 <p>API danh mục, giao diện web công khai, công cụ quản trị, container và CI/CD. <strong>TODO:</strong> xác nhận vai trò của từng thành viên.</p>
 <h2 id="5-tiến-độ">5. Tiến độ</h2>
-<p>Các ngày dưới đây lấy từ lịch sử Git. <strong>TODO:</strong> bổ sung ngày bắt đầu và kết thúc thực tập chính thức.</p>
+<p>Thời gian thực tập từ 17/10/2026 đến 01/01/2027. Các ngày đến 21/12 lấy từ lịch sử Git; ngày 24/12 là việc em làm trên AWS.</p>
 <table>
 	<thead>
 			<tr>
@@ -1266,12 +1267,17 @@ graph TB
 			</tr>
 			<tr>
 					<td>21/12/2026</td>
-					<td>Cấu hình triển khai, log và lập lịch trên một nhánh tính năng</td>
-					<td>Đang làm</td>
+					<td>Cấu hình triển khai, log và lập lịch</td>
+					<td>Nằm trên một nhánh tính năng, chưa gộp tính đến 24/12</td>
+			</tr>
+			<tr>
+					<td>24/12/2026</td>
+					<td>Bật pipeline trên EC2; dbt chạy thành công trên RDS</td>
+					<td>Xong</td>
 			</tr>
 			<tr>
 					<td>TODO</td>
-					<td>Triển khai production trên AWS và nghiệm thu</td>
+					<td>Nghiệm thu production</td>
 					<td>TODO</td>
 			</tr>
 			<tr>
@@ -1283,48 +1289,68 @@ graph TB
 </table>
 <h2 id="6-ngân-sách">6. Ngân sách</h2>
 <p>Nguyên tắc của nhóm là chỉ dùng trong phạm vi AWS credit. Dự kiến đặt cảnh báo AWS Budgets ở mức 50% và 80%.</p>
+<p><strong>Đây là ước tính, không phải hoá đơn.</strong> Hiện chưa có hoá đơn thật. Đơn giá là giá on-demand tại Sydney trong bảng giá công khai của AWS, tra ngày 24/12/2026. Một tháng tính 730 giờ, chưa trừ credit và chưa gồm thuế.</p>
 <table>
 	<thead>
 			<tr>
 					<th>Hạng mục</th>
-					<th>Cấu hình dự kiến</th>
-					<th>Chi phí mỗi tháng tại Sydney</th>
+					<th>Số lượng</th>
+					<th>Đơn giá (USD)</th>
+					<th>Mỗi tháng (USD)</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>Amazon EC2</td>
-					<td>1 máy, 2 GB RAM</td>
-					<td>TODO</td>
+					<td>EC2 <code>t3.small</code>, Linux</td>
+					<td>730 giờ</td>
+					<td>0,0264 / giờ</td>
+					<td>19,27</td>
 			</tr>
 			<tr>
-					<td>Amazon RDS for PostgreSQL</td>
-					<td><code>db.t4g.micro</code>, một AZ, 20 GB</td>
-					<td>TODO</td>
+					<td>RDS PostgreSQL <code>db.t4g.micro</code>, Single-AZ</td>
+					<td>730 giờ</td>
+					<td>0,025 / giờ</td>
+					<td>18,25</td>
 			</tr>
 			<tr>
-					<td>Amazon S3</td>
-					<td>1 bucket cho dữ liệu gốc và bản dump</td>
-					<td>TODO</td>
+					<td>Ổ lưu trữ RDS</td>
+					<td>20 GB (theo kế hoạch)</td>
+					<td>0,138 / GB</td>
+					<td>2,76</td>
 			</tr>
 			<tr>
 					<td>Địa chỉ IPv4 công khai</td>
-					<td>1 địa chỉ</td>
-					<td>TODO</td>
+					<td>1 địa chỉ, 730 giờ</td>
+					<td>0,005 / giờ</td>
+					<td>3,65</td>
 			</tr>
 			<tr>
-					<td>CloudWatch</td>
-					<td>Log và cảnh báo</td>
-					<td>TODO</td>
-			</tr>
-			<tr>
-					<td><strong>Tổng</strong></td>
+					<td><strong>Tạm tính</strong></td>
 					<td></td>
-					<td><strong>TODO</strong></td>
+					<td></td>
+					<td><strong>43,93</strong></td>
+			</tr>
+			<tr>
+					<td>Ổ đĩa EC2 (gp3)</td>
+					<td>TODO: dung lượng</td>
+					<td>0,096 / GB</td>
+					<td>TODO</td>
+			</tr>
+			<tr>
+					<td>Amazon S3 Standard</td>
+					<td>TODO: dung lượng</td>
+					<td>0,025 / GB</td>
+					<td>TODO</td>
+			</tr>
+			<tr>
+					<td>CloudWatch, truyền dữ liệu</td>
+					<td>TODO</td>
+					<td>TODO</td>
+					<td>TODO</td>
 			</tr>
 	</tbody>
 </table>
-<p>Tài liệu ban đầu của dự án ước tính khoảng 32–36 USD mỗi tháng cho <code>us-east-1</code>. Con số này chưa được kiểm tra bằng AWS Pricing Calculator và không áp dụng cho Sydney. <strong>TODO:</strong> tính chi phí tại Sydney.</p>
+<p><strong>TODO:</strong> đối chiếu với hoá đơn thật đầu tiên.</p>
 <h2 id="7-đánh-giá-rủi-ro">7. Đánh giá rủi ro</h2>
 <table>
 	<thead>
@@ -1338,7 +1364,7 @@ graph TB
 			<tr>
 					<td>Việc thu thập số người chơi bị dừng</td>
 					<td>Không lấy lại được các giờ bị thiếu</td>
-					<td>Theo dõi các lần chạy; giữ bộ lập lịch trên máy cá nhân đến khi bản trên AWS chạy ổn</td>
+					<td>Đã xảy ra một lần, xem bên dưới. Theo dõi các lần chạy và cảnh báo khi dữ liệu ngừng cập nhật</td>
 			</tr>
 			<tr>
 					<td>API nguồn giới hạn hoặc chặn yêu cầu</td>
@@ -1375,8 +1401,21 @@ graph TB
 					<td>Bước dump hằng ngày bị lỗi</td>
 					<td>Dùng client khớp phiên bản với RDS</td>
 			</tr>
+			<tr>
+					<td>Đối tượng khôi phục từ dump thuộc sai user database</td>
+					<td>dbt không thay được view</td>
+					<td>Sau mỗi lần khôi phục, kiểm tra chủ sở hữu của cả bảng và view</td>
+			</tr>
 	</tbody>
 </table>
+<h3 id="hạn-chế-hiện-tại">Hạn chế hiện tại</h3>
+<ul>
+<li><strong>Thiếu dữ liệu người chơi.</strong> Không có dữ liệu từ 17:08 ngày 18/12 đến 00:05 ngày 24/12/2026 (giờ Việt Nam). Steam chỉ trả về số người chơi hiện tại, nên không lấy bù được.</li>
+<li><strong>Nguồn chưa thu thập.</strong> IGDB và SteamSpy chưa có dữ liệu.</li>
+<li><strong>Chỉ số tăng trưởng 7 ngày cần 14 ngày dữ liệu.</strong> Tính từ lúc chạy lại ngày 24/12, đủ 14 ngày liên tục là 07/01/2027, sau khi kỳ thực tập kết thúc. Công thức chỉ xét thời gian từ lần ghi đầu tiên, nên con số có thể hiện ra từ 31/12. Khi đó nó so với một tuần thiếu phần lớn dữ liệu, nên chưa đáng tin.</li>
+<li><strong>API key nằm trong file.</strong> Pipeline đọc key từ <code>.env.prod</code> trên máy chủ, chưa đọc thẳng từ Parameter Store.</li>
+<li><strong>Ngân sách là ước tính.</strong> Em chưa đối chiếu với hoá đơn thật.</li>
+</ul>
 <h2 id="8-kết-quả-kỳ-vọng">8. Kết quả kỳ vọng</h2>
 <table>
 	<thead>
@@ -1388,7 +1427,7 @@ graph TB
 	<tbody>
 			<tr>
 					<td>Theo dõi 1.000 game</td>
-					<td>Đã chốt danh sách; thu thập được 24 giờ liên tục trên máy cá nhân trong 17–18/12</td>
+					<td>Lấy số người chơi mỗi giờ trên AWS từ 00:05 ngày 24/12</td>
 			</tr>
 			<tr>
 					<td>Dữ liệu tin cậy, có kiểm thử</td>
@@ -1404,11 +1443,11 @@ graph TB
 			</tr>
 			<tr>
 					<td>Triển khai AWS an toàn</td>
-					<td>TODO</td>
+					<td>Đã dùng Session Manager và quyền tạm thời; minh chứng phần mạng TODO</td>
 			</tr>
 			<tr>
 					<td>Chỉ số xu hướng</td>
-					<td>Cần 7–14 ngày dữ liệu liên tục; TODO</td>
+					<td>Chưa có: cần 14 ngày dữ liệu</td>
 			</tr>
 	</tbody>
 </table>
@@ -1465,22 +1504,6 @@ graph TB
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             
@@ -1968,7 +1991,7 @@ graph TB
 	 
 	 
 		
-			<a class="nav nav-prev" href="/gamepulse-internship-report/vi/1-worklog/week-12/" title="Nhật ký công việc tuần 12"> <i class="fa fa-chevron-left"></i></a>
+			<a class="nav nav-prev" href="/gamepulse-internship-report/vi/1-worklog/week-11/" title="Nhật ký công việc tuần 11"> <i class="fa fa-chevron-left"></i></a>
 		
 		
 			<a class="nav nav-next" href="/gamepulse-internship-report/vi/3-blogs-posted/" title="Các bài blog đã đăng" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>

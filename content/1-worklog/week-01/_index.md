@@ -4,6 +4,8 @@ weight: 1
 pre: "<b>1.1.</b> "
 ---
 
+**Period:** 17 October 2026 – 23 October 2026
+
 ### Week 1 objectives:
 
 - TODO

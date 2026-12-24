@@ -4,6 +4,8 @@ weight: 6
 pre: "<b>1.6.</b> "
 ---
 
+**Period:** 21 November 2026 – 27 November 2026
+
 ### Week 6 objectives:
 
 - TODO

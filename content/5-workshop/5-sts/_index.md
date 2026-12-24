@@ -8,13 +8,21 @@ AWS STS issues credentials that expire. A leaked temporary credential stops work
 
 ## 1. See who you are
 
-The `sed` part hides the account ID.
+**Purpose.** Confirms which identity runs the commands.
+
+**Steps.** Ask STS for your identity. The `sed` part hides the account ID.
 
 ```bash
 aws sts get-caller-identity --query Arn --output text | sed -E 's/[0-9]{12}/************/'
 ```
 
+**Expected result.** An ARN with the account ID replaced by asterisks.
+
 ## 2. See who the instance is
+
+**Purpose.** Shows that the server has its own identity.
+
+**Steps.** Run the same command on the instance.
 
 ```bash
 COMMAND_ID="$(aws ssm send-command --instance-ids "$INSTANCE_ID" \
@@ -27,9 +35,17 @@ aws ssm get-command-invocation --command-id "$COMMAND_ID" --instance-id "$INSTAN
   --query StandardOutputContent --output text | sed -E 's/[0-9]{12}/************/'
 ```
 
-The result contains `assumed-role/gamepulse-workshop-ec2-role`. The instance received temporary credentials from its role, and no key was copied to it.
+**Expected result.** The result contains `assumed-role/gamepulse-workshop-ec2-role`. The instance received temporary credentials from its role, and no key was copied to it.
+
+{{% notice note %}}
+**In GamePulse:** the pipeline calls AWS in this way, with temporary credentials from the instance role. It has no AWS access key. The API keys of the game data sources are separate and still have to be stored.
+{{% /notice %}}
 
 ## 3. Create a read-only role
+
+**Purpose.** Prepares a role that can view the network but not change it.
+
+**Steps.** Create the role and its policy.
 
 ```bash
 ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
@@ -66,9 +82,13 @@ sleep 15
 
 Here `root` in the trust policy means the whole account, not the root user. Callers still need their own permission to use `sts:AssumeRole`.
 
+**Expected result.** The role `gamepulse-workshop-viewer` exists.
+
 ## 4. Use the role for 15 minutes
 
-The parentheses run everything in a subshell, so the temporary credentials disappear when it ends.
+**Purpose.** Tests both what the role allows and what it denies.
+
+**Steps.** The parentheses run everything in a subshell, so the temporary credentials disappear when it ends.
 
 ```bash
 (
@@ -87,11 +107,11 @@ The parentheses run everything in a subshell, so the temporary credentials disap
 )
 ```
 
-The first call prints `available`. The second prints `UnauthorizedOperation`, because the role can read the network but not change it.
-
 {{< screenshot src="5-workshop/06-sts-assume-role.png" caption="Allowed and denied calls with the temporary role" >}}
 
-## How GamePulse uses this for deployment
+**Expected result.** The first call prints `available`. The second prints `UnauthorizedOperation`, because the role cannot change the network.
+
+## How the GamePulse deployment design uses STS
 
 GitHub Actions can exchange its own identity token for AWS credentials through STS. This trust policy allows only the `main` branch of one repository. It is shown for explanation and is not created in this workshop.
 

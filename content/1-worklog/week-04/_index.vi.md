@@ -4,6 +4,8 @@ weight: 4
 pre: "<b>1.4.</b> "
 ---
 
+**Thời gian:** 07/11/2026 – 13/11/2026
+
 ### Mục tiêu tuần 4:
 
 - TODO

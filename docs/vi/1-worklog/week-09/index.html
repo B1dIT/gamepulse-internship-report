@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-12/" title="Nhật ký công việc tuần 12" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/1-worklog/week-12/">
-          <b>1.12.</b> Nhật ký công việc tuần 12
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Chương trình</b><br>First Cloud AI Journey</p>
   <p><b>Cập nhật lần cuối</b><br><i>24-12-2026</i></p>
-  <p><b>Tác giả</b><br><i>TODO</i></p>
+  <p><b>Tác giả</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1129,9 +1101,13 @@
 
 
 
-	<h3 id="mục-tiêu-tuần-9">Mục tiêu tuần 9:</h3>
+	<p><strong>Thời gian:</strong> 12/12/2026 – 18/12/2026</p>
+<h3 id="mục-tiêu-tuần-9">Mục tiêu tuần 9:</h3>
 <ul>
-<li>TODO</li>
+<li>Thử các API nguồn và bắt đầu thu thập số người chơi mỗi giờ</li>
+<li>Hoàn thiện việc thu thập hằng ngày và các model dbt lớp core</li>
+<li>Xây các bảng marts và analytics-service</li>
+<li>Bàn giao dữ liệu cho việc triển khai</li>
 </ul>
 <h3 id="các-công-việc-trong-tuần">Các công việc trong tuần:</h3>
 <table>
@@ -1147,16 +1123,90 @@
 	<tbody>
 			<tr>
 					<td>1</td>
-					<td>TODO</td>
-					<td>TODO</td>
-					<td>TODO</td>
-					<td>TODO</td>
+					<td>Viết kế hoạch phần dữ liệu và hướng dẫn cài đặt trên máy cá nhân</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>656042b</code>, <code>f5aa2da</code></td>
+			</tr>
+			<tr>
+					<td>2</td>
+					<td>Dựng phần nền của pipeline: cấu hình, HTTP client có giới hạn tốc độ và thử lại, lưu dữ liệu gốc, nạp dữ liệu và ghi lịch sử chạy</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>b1e954d</code></td>
+			</tr>
+			<tr>
+					<td>3</td>
+					<td>Gọi thử toàn bộ API nguồn với 5 game và lưu phản hồi làm dữ liệu kiểm thử</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>52a2b85</code></td>
+			</tr>
+			<tr>
+					<td>4</td>
+					<td>Chốt danh sách 1.000 game theo dõi; thêm collector người chơi mỗi giờ và bộ lập lịch</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>3ea64bc</code>, <code>05f6a23</code></td>
+			</tr>
+			<tr>
+					<td>5</td>
+					<td>Thêm các collector hằng ngày cho cửa hàng, đánh giá và giá</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>06eb450</code></td>
+			</tr>
+			<tr>
+					<td>6</td>
+					<td>Xây các model dbt staging, intermediate và core, sau đó là 11 bảng marts kèm kiểm thử dữ liệu</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>44b9020</code>, <code>53b5de4</code></td>
+			</tr>
+			<tr>
+					<td>7</td>
+					<td>Xây analytics-service với 7 endpoint chỉ đọc</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>7a17213</code></td>
+			</tr>
+			<tr>
+					<td>8</td>
+					<td>Kiểm tra end-to-end, rồi sửa hai quy tắc tính giá mà lần kiểm tra phát hiện</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>1bea249</code>, <code>dde82d3</code>, <code>517dacb</code></td>
+			</tr>
+			<tr>
+					<td>9</td>
+					<td>Thêm dashboard tiến độ và script cấp dữ liệu cho dashboard</td>
+					<td>17/12/2026</td>
+					<td>17/12/2026</td>
+					<td><code>fafa08b</code></td>
+			</tr>
+			<tr>
+					<td>10</td>
+					<td>Ghi nhận lần chạy hằng ngày đầu tiên theo lịch và sửa cấu hình dump bị thiếu</td>
+					<td>18/12/2026</td>
+					<td>18/12/2026</td>
+					<td><code>2795314</code>, <code>f71d9d1</code></td>
+			</tr>
+			<tr>
+					<td>11</td>
+					<td>Chuẩn bị bàn giao dữ liệu: bản dump đã kiểm tra, các bước khôi phục và số liệu quota API</td>
+					<td>18/12/2026</td>
+					<td>18/12/2026</td>
+					<td><code>2591054</code></td>
 			</tr>
 	</tbody>
 </table>
+<p><em>Ngày và tham chiếu lấy theo commit Git của em.</em></p>
 <h3 id="kết-quả-đạt-được-trong-tuần-9">Kết quả đạt được trong tuần 9:</h3>
 <ul>
-<li>TODO</li>
+<li>Theo dõi 1.000 game, thu thập được 24 giờ dữ liệu người chơi liên tục trên máy cá nhân.</li>
+<li>Đã xây 11 bảng marts. Lần kiểm tra ngày 17/12 chạy 110 kiểm thử dữ liệu: 109 đạt, 1 cảnh báo đã biết.</li>
+<li>analytics-service chạy với 7 endpoint chỉ đọc.</li>
+<li>Bản dump database đã được khôi phục thử thành công trước khi bàn giao.</li>
 </ul>
 
 
@@ -1364,22 +1414,6 @@
                     
                         
                         
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
                     
                 
                 

@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12 Worklog" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/1-worklog/week-12/">
-          <b>1.12.</b> Week 12 Worklog
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Program</b><br>First Cloud AI Journey</p>
   <p><b>Last Updated</b><br><i>24-12-2026</i></p>
-  <p><b>Author</b><br><i>TODO</i></p>
+  <p><b>Author</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1101,7 +1073,7 @@
     <li><a href="#2-see-who-the-instance-is">2. See who the instance is</a></li>
     <li><a href="#3-create-a-read-only-role">3. Create a read-only role</a></li>
     <li><a href="#4-use-the-role-for-15-minutes">4. Use the role for 15 minutes</a></li>
-    <li><a href="#how-gamepulse-uses-this-for-deployment">How GamePulse uses this for deployment</a></li>
+    <li><a href="#how-the-gamepulse-deployment-design-uses-sts">How the GamePulse deployment design uses STS</a></li>
   </ul>
 </nav>
     </div>
@@ -1129,10 +1101,14 @@
 
 	<p>AWS STS issues credentials that expire. A leaked temporary credential stops working by itself, unlike a permanent access key.</p>
 <h2 id="1-see-who-you-are">1. See who you are</h2>
-<p>The <code>sed</code> part hides the account ID.</p>
+<p><strong>Purpose.</strong> Confirms which identity runs the commands.</p>
+<p><strong>Steps.</strong> Ask STS for your identity. The <code>sed</code> part hides the account ID.</p>
 <pre><code class="language-bash">aws sts get-caller-identity --query Arn --output text | sed -E 's/[0-9]{12}/************/'
 </code></pre>
+<p><strong>Expected result.</strong> An ARN with the account ID replaced by asterisks.</p>
 <h2 id="2-see-who-the-instance-is">2. See who the instance is</h2>
+<p><strong>Purpose.</strong> Shows that the server has its own identity.</p>
+<p><strong>Steps.</strong> Run the same command on the instance.</p>
 <pre><code class="language-bash">COMMAND_ID=&quot;$(aws ssm send-command --instance-ids &quot;$INSTANCE_ID&quot; \
   --document-name AWS-RunShellScript \
   --parameters 'commands=[&quot;aws sts get-caller-identity --query Arn --output text&quot;]' \
@@ -1142,8 +1118,14 @@ aws ssm wait command-executed --command-id &quot;$COMMAND_ID&quot; --instance-id
 aws ssm get-command-invocation --command-id &quot;$COMMAND_ID&quot; --instance-id &quot;$INSTANCE_ID&quot; \
   --query StandardOutputContent --output text | sed -E 's/[0-9]{12}/************/'
 </code></pre>
-<p>The result contains <code>assumed-role/gamepulse-workshop-ec2-role</code>. The instance received temporary credentials from its role, and no key was copied to it.</p>
+<p><strong>Expected result.</strong> The result contains <code>assumed-role/gamepulse-workshop-ec2-role</code>. The instance received temporary credentials from its role, and no key was copied to it.</p>
+
+<div class="notices note" ><p><strong>In GamePulse:</strong> the pipeline calls AWS in this way, with temporary credentials from the instance role. It has no AWS access key. The API keys of the game data sources are separate and still have to be stored.</p>
+</div>
+
 <h2 id="3-create-a-read-only-role">3. Create a read-only role</h2>
+<p><strong>Purpose.</strong> Prepares a role that can view the network but not change it.</p>
+<p><strong>Steps.</strong> Create the role and its policy.</p>
 <pre><code class="language-bash">ACCOUNT_ID=&quot;$(aws sts get-caller-identity --query Account --output text)&quot;
 
 cat &gt; viewer-trust.json &lt;&lt;EOF
@@ -1176,8 +1158,10 @@ rm viewer-trust.json
 sleep 15
 </code></pre>
 <p>Here <code>root</code> in the trust policy means the whole account, not the root user. Callers still need their own permission to use <code>sts:AssumeRole</code>.</p>
+<p><strong>Expected result.</strong> The role <code>gamepulse-workshop-viewer</code> exists.</p>
 <h2 id="4-use-the-role-for-15-minutes">4. Use the role for 15 minutes</h2>
-<p>The parentheses run everything in a subshell, so the temporary credentials disappear when it ends.</p>
+<p><strong>Purpose.</strong> Tests both what the role allows and what it denies.</p>
+<p><strong>Steps.</strong> The parentheses run everything in a subshell, so the temporary credentials disappear when it ends.</p>
 <pre><code class="language-bash">(
   CREDS=&quot;$(aws sts assume-role \
     --role-arn &quot;arn:aws:iam::${ACCOUNT_ID}:role/$PROJECT-viewer&quot; \
@@ -1193,9 +1177,9 @@ sleep 15
   aws ec2 create-vpc --cidr-block &quot;$VPC_CIDR&quot; --dry-run 2&gt;&amp;1 | grep -o UnauthorizedOperation
 )
 </code></pre>
-<p>The first call prints <code>available</code>. The second prints <code>UnauthorizedOperation</code>, because the role can read the network but not change it.</p>
 <div class="shot-todo"><strong>TODO</strong> · Allowed and denied calls with the temporary role<br><code>static/images/5-workshop/06-sts-assume-role.png</code></div>
-<h2 id="how-gamepulse-uses-this-for-deployment">How GamePulse uses this for deployment</h2>
+<p><strong>Expected result.</strong> The first call prints <code>available</code>. The second prints <code>UnauthorizedOperation</code>, because the role cannot change the network.</p>
+<h2 id="how-the-gamepulse-deployment-design-uses-sts">How the GamePulse deployment design uses STS</h2>
 <p>GitHub Actions can exchange its own identity token for AWS credentials through STS. This trust policy allows only the <code>main</code> branch of one repository. It is shown for explanation and is not created in this workshop.</p>
 <pre><code class="language-json">{
   &quot;Version&quot;: &quot;2012-10-17&quot;,
@@ -1266,22 +1250,6 @@ sleep 15
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

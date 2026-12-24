@@ -6,17 +6,32 @@ pre: "<b>5.2.</b> "
 
 ## Cần có
 
-- Một tài khoản AWS bạn được phép dùng để thử nghiệm
+- Một tài khoản AWS được phép dùng để thử nghiệm
 - IAM user hoặc role có quyền quản lý EC2, VPC, IAM role và Systems Manager, đồng thời gọi được `sts:AssumeRole`. Không dùng user root, vì root không thể assume role.
-- AWS CloudShell mở tại **Asia Pacific (Sydney)**, `ap-southeast-2`. CloudShell có sẵn AWS CLI và plugin Session Manager.
+
+{{% notice warning %}}
+Làm trong môi trường thử nghiệm, không làm trên tài nguyên production của GamePulse. Che Account ID, địa chỉ IP và access key trong mọi ảnh chụp trước khi đăng.
+{{% /notice %}}
 
 ## Chi phí
 
-Máy EC2, ổ đĩa và địa chỉ IPv4 công khai có thể bị tính phí trong lúc tồn tại. Hãy làm xong bước dọn dẹp ngay trong ngày. **TODO:** ghi lại chi phí thực tế.
+Máy EC2, ổ đĩa và địa chỉ IPv4 công khai có thể bị tính phí khi còn tồn tại. Nên làm xong bước dọn dẹp ngay trong ngày. **TODO:** ghi lại chi phí thực tế.
 
-## Đặt các biến
+## 1. Mở CloudShell
 
-Chọn một dải địa chỉ riêng cho VPC và ba dải nhỏ hơn nằm trong đó, không chồng lấn nhau. VPC `/16` với các subnet `/24` là đủ. Thay bốn placeholder trước khi chạy.
+**Mục đích.** CloudShell có sẵn AWS CLI và plugin Session Manager, nên không phải cài gì thêm.
+
+**Thao tác.** Đăng nhập AWS console, chọn **Asia Pacific (Sydney)** rồi mở CloudShell.
+
+{{< screenshot src="5-workshop/01-cloudshell.png" caption="CloudShell mở tại region Sydney" >}}
+
+**Kết quả mong đợi.** Dấu nhắc lệnh hiện ra và console đang ở region Sydney.
+
+## 2. Đặt các biến
+
+**Mục đích.** Các lệnh sau dùng lại những giá trị này, nên tên và dải địa chỉ luôn thống nhất.
+
+**Thao tác.** Chọn một dải địa chỉ riêng cho VPC và ba dải nhỏ hơn nằm trong đó, không chồng lấn nhau. VPC `/16` với các subnet `/24` là đủ. Thay bốn placeholder trước khi chạy.
 
 ```bash
 export AWS_PAGER=""
@@ -40,8 +55,4 @@ save() { export "$1=$2"; echo "export $1=\"$2\"" >> "$VARS"; }
 source "$VARS"
 ```
 
-{{% notice warning %}}
-Che Account ID, địa chỉ IP công khai và access key trong mọi ảnh chụp trước khi đăng.
-{{% /notice %}}
-
-{{< screenshot src="5-workshop/01-cloudshell.png" caption="CloudShell mở tại region Sydney" >}}
+**Kết quả mong đợi.** `echo "$PROJECT"` in ra `gamepulse-workshop`.

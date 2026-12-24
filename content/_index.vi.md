@@ -10,17 +10,23 @@ title: "Báo cáo thực tập"
 
 <div class="student-info">
 
-**Họ và tên:** TODO
+**Họ và tên:** Khổng Quang Hưng
 
-**Trường:** TODO
+**Số điện thoại:** 0359318661
 
-**Ngành / lớp:** TODO
+**Email:** B1dgenz@gmail.com
 
-**Đơn vị thực tập:** TODO
+**Trường:** FPT Greenwich
 
-**Vị trí thực tập:** TODO
+**Ngành:** Công nghệ thông tin
 
-**Thời gian thực tập:** TODO
+**Lớp:** CO1205
+
+**Đơn vị thực tập:** Công ty TNHH Amazon Web Services Việt Nam
+
+**Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
+
+**Thời gian thực tập:** 17/10/2026 – 01/01/2027
 
 </div>
 
@@ -30,7 +36,7 @@ title: "Báo cáo thực tập"
 
 GamePulse thu thập dữ liệu game PC từ nhiều nguồn công khai, rồi biến chúng thành các chỉ số về giá, số người chơi và đánh giá, xem được theo từng game, theo thể loại và theo thời gian. Dự án do nhóm 4 người thực hiện, đặt tại region AWS Sydney (`ap-southeast-2`).
 
-Phần tôi phụ trách:
+Phần em phụ trách:
 
 - **Dữ liệu:** pipeline thu thập, các bước biến đổi bằng dbt, API analytics-service và dashboard.
 - **AWS:** mạng VPC, AWS STS và AWS Systems Manager.

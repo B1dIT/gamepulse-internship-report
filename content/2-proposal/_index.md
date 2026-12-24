@@ -6,15 +6,15 @@ pre: "<b>2.</b> "
 
 **GamePulse: a data platform for the PC game market**
 
-*Draft based on the project's documents and Git history as of 22 December 2026.*
+*Based on the project's documents, its Git history and the AWS deployment as of 24 December 2026.*
 
 ## 1. Executive Summary
 
 GamePulse brings PC game prices, player counts and reviews together in one place. It tracks a fixed list of 1,000 Steam games and serves indie developers and market analysts first, and PC players second.
 
-A Python pipeline collects the data, dbt turns it into tested tables in PostgreSQL, and small read-only APIs serve it to a web interface. The team has four members. The target environment is AWS in the Sydney region (`ap-southeast-2`).
+A Python pipeline collects the data, dbt turns it into tested tables in PostgreSQL, and small read-only APIs serve it to a web interface. The team has four members. It runs on AWS in the Sydney region (`ap-southeast-2`).
 
-The data side works locally from collection to API. The project documents dated 18 December 2026 state that the AWS production deployment had not yet been validated. **TODO:** update the deployment status.
+The data pipeline has run on AWS since 24 December 2026. Player counts arrive every hour, and prices and reviews are scheduled daily at 08:00 Vietnam time. Some limits remain, including a gap in the player data; they are listed in section 7.
 
 ## 2. Problem Statement
 
@@ -49,13 +49,35 @@ graph TB
 | Layer | Technology | Role |
 |---|---|---|
 | Collection | Python, httpx, APScheduler | Calls the source APIs on a schedule |
-| Storage | PostgreSQL, Amazon S3 | Relational data; raw responses and dumps |
+| Storage | Amazon RDS for PostgreSQL 18; Amazon S3 in the design | Relational data; raw responses and dumps |
 | Transformation | dbt | Staging, core and marts tables with tests |
 | APIs | Node.js, TypeScript, Express, Kysely | Read-only catalogue and analytics endpoints, plus administration |
 | Interface | Vue 3, ECharts | Public pages and charts |
 | Entry point | Caddy | HTTPS and routing |
 
-**Planned AWS design.** The application runs in containers on one EC2 instance. PostgreSQL runs on Amazon RDS without public access and accepts connections only from the application's security group. Administrators use Systems Manager instead of opening SSH to the internet. GitHub Actions obtains short-lived credentials from AWS STS instead of storing access keys.
+**On AWS.** Everything runs in the Sydney region:
+
+{{< mermaid >}}
+graph TB
+  subgraph SERVER["EC2 t3.small, Docker Compose"]
+    CADDY[Caddy gateway] --> SVC["catalog, analytics, admin"]
+    PIPE["pipeline, dbt"]
+  end
+  U[Web users] --> CADDY
+  ADMIN[Administrator] --> SSM[Session Manager]
+  SSM --> PIPE
+  STS[AWS STS] -->|temporary credentials| PIPE
+  API["Steam, IsThereAnyDeal"] --> PIPE
+  SVC --> RDS[(RDS PostgreSQL 18)]
+  PIPE --> RDS
+{{< /mermaid >}}
+
+- **EC2 `t3.small`** runs the application containers with Docker Compose.
+- **RDS PostgreSQL 18, `db.t4g.micro`, Single-AZ** holds the data. The design keeps it private and accepts connections only from the application's security group.
+- **Session Manager** gives administrators a shell without an SSH key.
+- **AWS STS** supplies the temporary credentials of the instance role, so the pipeline has no AWS access key.
+
+**TODO:** confirm whether raw responses are written to Amazon S3 in production, as the design intends.
 
 **Key trade-off.** The services share one database in read-only mode. A single pipeline produces all the data, so separate databases would add work without a clear benefit at this size.
 
@@ -70,11 +92,14 @@ graph TB
 
 ### My part: AWS
 
-- **VPC:** public and private subnets, route tables and security groups.
-- **Systems Manager:** administration without inbound SSH, and storage for configuration values.
-- **STS:** temporary credentials for people and for automated deployment.
+- **VPC:** public and private subnets, route tables and security groups. **TODO:** add evidence from the project's AWS account.
+- **Systems Manager:** on 24 December 2026 I opened a Session Manager shell on the EC2 instance, built the pipeline image and started the pipeline.
+- **STS:** the pipeline uses temporary credentials from the instance role. No AWS access key is stored for it.
+- **Database permissions:** dbt first failed with `must be owner of view`, because 11 restored views belonged to `postgres`. I moved them to `pipeline`, and dbt has succeeded since 02:20 the same day.
 
-The [workshop]({{< relref "/5-workshop" >}}) explains these three topics step by step. **TODO:** add evidence of the work done in the project's AWS account.
+The pipeline reads its API keys from the `.env.prod` file on the server. Parameter Store is where the values are kept encrypted.
+
+The [workshop]({{< relref "/5-workshop" >}}) explains these topics step by step.
 
 ### Other members' parts
 
@@ -82,7 +107,7 @@ The catalogue API, the public web interface, the administration tool, containers
 
 ## 5. Timeline
 
-These dates come from the Git history. **TODO:** add the official internship start and end dates.
+The internship runs from 17 October 2026 to 1 January 2027. The dates up to 21 December come from the Git history; 24 December comes from my work on AWS.
 
 | Date | Milestone | Status |
 |---|---|---|
@@ -92,30 +117,35 @@ These dates come from the Git history. **TODO:** add the official internship sta
 | 17 Dec 2026 | Pipeline, dbt models, analytics-service | Done |
 | 18 Dec 2026 | Data handoff; data work merged into the integration branch | Done |
 | 19 Dec 2026 | Workflow added to test GitHub sign-in to AWS | Added; result TODO |
-| 21 Dec 2026 | Deployment, logging and scheduling configuration on a feature branch | In progress |
-| TODO | AWS production deployment and acceptance checks | TODO |
+| 21 Dec 2026 | Deployment, logging and scheduling configuration | On a feature branch, not merged as of 24 Dec |
+| 24 Dec 2026 | Pipeline started on EC2; dbt succeeds on RDS | Done |
+| TODO | Production acceptance checks | TODO |
 | TODO | Extensions: IGDB, SteamSpy, Prefect | Not started |
 
 ## 6. Budget
 
 The team's rule is to stay within AWS credits. AWS Budgets alerts are planned at 50% and 80%.
 
-| Item | Planned configuration | Monthly cost in Sydney |
-|---|---|---|
-| Amazon EC2 | 1 instance with 2 GB RAM | TODO |
-| Amazon RDS for PostgreSQL | `db.t4g.micro`, single AZ, 20 GB | TODO |
-| Amazon S3 | 1 bucket for raw data and dumps | TODO |
-| Public IPv4 address | 1 address | TODO |
-| CloudWatch | Logs and alarms | TODO |
-| **Total** | | **TODO** |
+**This is an estimate, not a bill.** No real invoice is available yet. Unit prices are the on-demand prices for Sydney in the public AWS price list, read on 24 December 2026. A month is counted as 730 hours, before credits and tax.
 
-An early project document estimated about USD 32–36 per month for `us-east-1`. That figure was never checked with the AWS Pricing Calculator and does not apply to Sydney. **TODO:** calculate the Sydney cost.
+| Item | Quantity | Unit price (USD) | Per month (USD) |
+|---|---|---|---|
+| EC2 `t3.small`, Linux | 730 hours | 0.0264 / hour | 19.27 |
+| RDS PostgreSQL `db.t4g.micro`, Single-AZ | 730 hours | 0.025 / hour | 18.25 |
+| RDS storage | 20 GB (planned size) | 0.138 / GB | 2.76 |
+| Public IPv4 address | 1 address, 730 hours | 0.005 / hour | 3.65 |
+| **Subtotal** | | | **43.93** |
+| EC2 disk (gp3) | TODO: size | 0.096 / GB | TODO |
+| Amazon S3 Standard | TODO: size | 0.025 / GB | TODO |
+| CloudWatch, data transfer | TODO | TODO | TODO |
+
+**TODO:** compare with the first real bill.
 
 ## 7. Risk Assessment
 
 | Risk | Effect | Response |
 |---|---|---|
-| Player collection stops | The missing hours cannot be recovered | Monitor runs; keep the local scheduler until the AWS one is proven |
+| Player collection stops | The missing hours cannot be recovered | This already happened once, see below. Monitor runs and alert when data stops |
 | A source API limits or blocks requests | Late or incomplete data | Per-source rate limits, retries, and only one active scheduler |
 | A source changes its response format | Failed loads or wrong values | Raw responses are kept; dbt tests check the results |
 | Too little history for trend metrics | Growth figures are unavailable at first | Return "insufficient data" until enough days exist |
@@ -123,16 +153,25 @@ An early project document estimated about USD 32–36 per month for `us-east-1`.
 | The database is reachable from the internet | Data loss or theft | Private subnets and a security group limited to the application |
 | Costs exceed the credits | Services must stop | Budget alerts and removal of unused resources |
 | PostgreSQL client and server versions differ | The daily dump fails | Match the client version to RDS |
+| Restored objects belong to the wrong database user | dbt cannot replace its views | Check the owner of both tables and views after every restore |
+
+### Known limitations
+
+- **Missing player data.** There is no player data from 17:08 on 18 December to 00:05 on 24 December 2026 (Vietnam time). Steam reports only the current count, so this gap cannot be filled.
+- **Sources not collected yet.** IGDB and SteamSpy have no data.
+- **Seven-day growth needs 14 days of data.** Counting from the restart on 24 December, 14 unbroken days end on 7 January 2027, after the internship. The formula checks only the time since the first snapshot, so a figure may appear from 31 December. It would then compare against a week that is mostly missing and should not be relied on.
+- **API keys sit in a file.** The pipeline reads them from `.env.prod` on the server, not directly from Parameter Store.
+- **The budget is an estimate.** It has not been checked against a real bill.
 
 ## 8. Expected Outcomes
 
 | Expected outcome | Evidence so far |
 |---|---|
-| 1,000 games tracked | List fixed; 24 consecutive hours of player data collected locally on 17–18 Dec |
+| 1,000 games tracked | Hourly player counts on AWS since 00:05 on 24 Dec |
 | Reliable, tested data | Local check on 17 Dec: 110 data tests, 109 passed, 1 known warning |
 | Price history | 995 of 1,000 games had a current price in the 18 Dec dump |
 | Analytics API | 7 endpoints built and checked locally |
-| Secure AWS deployment | TODO |
-| Trend metrics | Need 7–14 days of continuous data; TODO |
+| Secure AWS deployment | Session Manager access and temporary credentials are in use; network evidence TODO |
+| Trend metrics | Not available yet: 14 days of data are needed |
 
 **Longer-term value.** The recorded player history grows more useful over time, and the same structure can take new sources and regions.

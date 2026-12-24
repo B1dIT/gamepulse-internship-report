@@ -8,6 +8,10 @@ The Systems Manager agent on the instance makes an outbound HTTPS connection to 
 
 ## 1. Create the instance role
 
+**Purpose.** The agent needs permission to talk to Systems Manager. A role provides it without any stored key.
+
+**Steps.** Create the role and its instance profile.
+
 ```bash
 cat > ec2-trust.json <<'EOF'
 {
@@ -33,9 +37,13 @@ sleep 15
 
 The short pause gives IAM time to make the new profile available to EC2.
 
+**Expected result.** The role `gamepulse-workshop-ec2-role` exists and is attached to the instance profile.
+
 ## 2. Launch the instance
 
-Amazon Linux 2023 includes the agent. The instance has no SSH key pair and requires IMDSv2.
+**Purpose.** Provides a server to manage. Amazon Linux 2023 already includes the agent.
+
+**Steps.** Launch the instance without an SSH key pair and with IMDSv2 required.
 
 ```bash
 save INSTANCE_ID "$(aws ec2 run-instances \
@@ -51,7 +59,13 @@ save INSTANCE_ID "$(aws ec2 run-instances \
 aws ec2 wait instance-status-ok --instance-ids "$INSTANCE_ID"
 ```
 
+**Expected result.** The wait command returns without an error.
+
 ## 3. Check that it is managed
+
+**Purpose.** Confirms that the agent, the role and the network work together.
+
+**Steps.** Ask Systems Manager for the instance status.
 
 ```bash
 aws ssm describe-instance-information \
@@ -59,21 +73,29 @@ aws ssm describe-instance-information \
   --query 'InstanceInformationList[].[PingStatus,PlatformName]' --output table
 ```
 
-Wait until the status is `Online`. It can take a few minutes.
-
 {{< screenshot src="5-workshop/04-managed-node.png" caption="The instance shown as Online in Systems Manager" >}}
 
+**Expected result.** The status is `Online`. It can take a few minutes.
+
 ## 4. Open a session
+
+**Purpose.** Gives a shell without SSH.
+
+**Steps.** Start a session, run `whoami`, then `exit`.
 
 ```bash
 aws ssm start-session --target "$INSTANCE_ID"
 ```
 
-Run `whoami`, then `exit`.
-
 {{< screenshot src="5-workshop/05-session-manager.png" caption="A Session Manager shell on the instance" >}}
 
+**Expected result.** `whoami` prints `ssm-user`.
+
 ## 5. Run a command remotely
+
+**Purpose.** Useful for short tasks and automation, without opening a shell.
+
+**Steps.** Send two commands and read the output.
 
 ```bash
 COMMAND_ID="$(aws ssm send-command --instance-ids "$INSTANCE_ID" \
@@ -86,7 +108,13 @@ aws ssm get-command-invocation --command-id "$COMMAND_ID" --instance-id "$INSTAN
   --query '[Status,StandardOutputContent]' --output text
 ```
 
+**Expected result.** The output starts with `Success`, followed by the uptime and the disk usage.
+
 ## 6. Store a configuration value
+
+**Purpose.** Parameter Store keeps a `SecureString` value encrypted.
+
+**Steps.** Store a random value, then read only its details.
 
 ```bash
 aws ssm put-parameter --name /gamepulse/workshop/demo --type SecureString \
@@ -96,11 +124,23 @@ aws ssm get-parameter --name /gamepulse/workshop/demo \
   --query 'Parameter.[Name,Type,Version]' --output table
 ```
 
-The second command does not decrypt the value, so nothing sensitive is printed.
+**Expected result.** A table shows the name, the type `SecureString` and the version. The value itself is not printed.
 
 {{% notice note %}}
 `AmazonSSMManagedInstanceCore` lets the instance read parameters across the account. For production, use a custom policy limited to the application's own path, such as `/gamepulse/prod/*`.
 {{% /notice %}}
+
+## In GamePulse: starting the pipeline on 24 December 2026
+
+The website had shown data from 18 December, because the pipeline image and the API keys were missing on the server. At 00:03 Vietnam time on 24 December I:
+
+1. Connected to the EC2 instance with Session Manager.
+2. Built the pipeline image on the server.
+3. Started the pipeline with Docker Compose.
+
+The first player counts arrived at 00:05. Collection then ran every hour, and prices and reviews are scheduled daily at 08:00.
+
+The pipeline reads its API keys from the `.env.prod` file on the server. Parameter Store is the encrypted place where they are kept; the pipeline does not read from it directly.
 
 ## Optional: reach a private database
 

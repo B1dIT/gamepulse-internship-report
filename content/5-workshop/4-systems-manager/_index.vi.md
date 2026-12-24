@@ -8,6 +8,10 @@ Agent của Systems Manager trên máy chủ tự tạo kết nối HTTPS đi ra
 
 ## 1. Tạo role cho máy chủ
 
+**Mục đích.** Agent cần quyền để làm việc với Systems Manager. Role cấp quyền này mà không phải lưu khoá nào.
+
+**Thao tác.** Tạo role và instance profile.
+
 ```bash
 cat > ec2-trust.json <<'EOF'
 {
@@ -33,9 +37,13 @@ sleep 15
 
 Khoảng chờ ngắn để IAM kịp đưa profile mới tới EC2.
 
+**Kết quả mong đợi.** Có role `gamepulse-workshop-ec2-role`, đã gắn vào instance profile.
+
 ## 2. Khởi chạy máy chủ
 
-Amazon Linux 2023 đã có sẵn agent. Máy không dùng SSH key pair và bắt buộc IMDSv2.
+**Mục đích.** Có một máy để quản trị. Amazon Linux 2023 đã có sẵn agent.
+
+**Thao tác.** Khởi chạy máy không dùng SSH key pair và bắt buộc IMDSv2.
 
 ```bash
 save INSTANCE_ID "$(aws ec2 run-instances \
@@ -51,7 +59,13 @@ save INSTANCE_ID "$(aws ec2 run-instances \
 aws ec2 wait instance-status-ok --instance-ids "$INSTANCE_ID"
 ```
 
+**Kết quả mong đợi.** Lệnh chờ kết thúc mà không báo lỗi.
+
 ## 3. Kiểm tra máy đã được quản lý
+
+**Mục đích.** Xác nhận agent, role và mạng đều hoạt động.
+
+**Thao tác.** Hỏi Systems Manager về trạng thái của máy.
 
 ```bash
 aws ssm describe-instance-information \
@@ -59,21 +73,29 @@ aws ssm describe-instance-information \
   --query 'InstanceInformationList[].[PingStatus,PlatformName]' --output table
 ```
 
-Chờ đến khi trạng thái là `Online`, có thể mất vài phút.
-
 {{< screenshot src="5-workshop/04-managed-node.png" caption="Máy chủ ở trạng thái Online trong Systems Manager" >}}
 
+**Kết quả mong đợi.** Trạng thái là `Online`. Có thể mất vài phút.
+
 ## 4. Mở phiên làm việc
+
+**Mục đích.** Có shell trên máy chủ mà không cần SSH.
+
+**Thao tác.** Mở phiên, chạy `whoami`, rồi `exit`.
 
 ```bash
 aws ssm start-session --target "$INSTANCE_ID"
 ```
 
-Chạy `whoami`, rồi `exit`.
-
 {{< screenshot src="5-workshop/05-session-manager.png" caption="Shell Session Manager trên máy chủ" >}}
 
+**Kết quả mong đợi.** `whoami` in ra `ssm-user`.
+
 ## 5. Chạy lệnh từ xa
+
+**Mục đích.** Tiện cho việc ngắn và tự động hoá, không cần mở shell.
+
+**Thao tác.** Gửi hai lệnh rồi đọc kết quả.
 
 ```bash
 COMMAND_ID="$(aws ssm send-command --instance-ids "$INSTANCE_ID" \
@@ -86,7 +108,13 @@ aws ssm get-command-invocation --command-id "$COMMAND_ID" --instance-id "$INSTAN
   --query '[Status,StandardOutputContent]' --output text
 ```
 
+**Kết quả mong đợi.** Kết quả bắt đầu bằng `Success`, sau đó là thời gian chạy của máy và dung lượng ổ đĩa.
+
 ## 6. Lưu một giá trị cấu hình
+
+**Mục đích.** Parameter Store lưu giá trị kiểu `SecureString` ở dạng mã hoá.
+
+**Thao tác.** Lưu một giá trị ngẫu nhiên, rồi chỉ đọc thông tin của nó.
 
 ```bash
 aws ssm put-parameter --name /gamepulse/workshop/demo --type SecureString \
@@ -96,15 +124,27 @@ aws ssm get-parameter --name /gamepulse/workshop/demo \
   --query 'Parameter.[Name,Type,Version]' --output table
 ```
 
-Lệnh thứ hai không giải mã giá trị, nên không in ra thông tin nhạy cảm.
+**Kết quả mong đợi.** Bảng hiện tên, kiểu `SecureString` và phiên bản. Bản thân giá trị không bị in ra.
 
 {{% notice note %}}
 `AmazonSSMManagedInstanceCore` cho phép máy chủ đọc parameter trong toàn tài khoản. Khi chạy production, nên dùng policy riêng chỉ giới hạn ở đường dẫn của ứng dụng, ví dụ `/gamepulse/prod/*`.
 {{% /notice %}}
 
+## Trong GamePulse: bật pipeline ngày 24/12/2026
+
+Trước đó web đứng ở dữ liệu ngày 18/12, vì máy chủ thiếu image pipeline và API key. Lúc 00:03 ngày 24/12 (giờ Việt Nam), em làm các việc sau:
+
+1. Vào máy EC2 bằng Session Manager.
+2. Build image pipeline ngay trên máy chủ.
+3. Bật pipeline bằng Docker Compose.
+
+Lượt số người chơi đầu tiên về lúc 00:05. Sau đó pipeline lấy số người chơi mỗi giờ, còn giá và đánh giá theo lịch mỗi ngày lúc 08:00.
+
+Pipeline đọc API key từ file `.env.prod` trên máy chủ. Parameter Store là nơi lưu các key này ở dạng mã hoá; pipeline chưa đọc trực tiếp từ đó.
+
 ## Tuỳ chọn: kết nối tới database riêng tư
 
-Nếu VPC của bạn đã có database RDS chấp nhận security group của ứng dụng, lệnh sau chuyển tiếp một cổng trên máy bạn tới database thông qua máy chủ:
+Nếu VPC đã có database RDS chấp nhận security group của ứng dụng, lệnh sau chuyển tiếp một cổng trên máy cá nhân tới database thông qua máy chủ:
 
 ```bash
 aws ssm start-session --target "$INSTANCE_ID" \

@@ -5,3 +5,7 @@
 .env.*
 *.pem
 *.key
+
+# Original screenshots, never commit
+/_anh-goc/
+_anh-goc/

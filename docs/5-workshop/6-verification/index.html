@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12 Worklog" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/1-worklog/week-12/">
-          <b>1.12.</b> Week 12 Worklog
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Program</b><br>First Cloud AI Journey</p>
   <p><b>Last Updated</b><br><i>24-12-2026</i></p>
-  <p><b>Author</b><br><i>TODO</i></p>
+  <p><b>Author</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1097,8 +1069,12 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#commands">Commands</a></li>
+    <li><a href="#1-check-internet-routes">1. Check internet routes</a></li>
+    <li><a href="#2-check-open-ports">2. Check open ports</a></li>
+    <li><a href="#3-check-the-instance-settings">3. Check the instance settings</a></li>
     <li><a href="#checklist">Checklist</a></li>
+    <li><a href="#troubleshooting-dbt-reports-must-be-owner-of-view">Troubleshooting: dbt reports <code>must be owner of view</code></a></li>
+    <li><a href="#other-problems">Other problems</a></li>
   </ul>
 </nav>
     </div>
@@ -1124,21 +1100,30 @@
 
 
 
-	<h2 id="commands">Commands</h2>
-<p><strong>Internet routes.</strong> Counts the default routes in each route table.</p>
+	<h2 id="1-check-internet-routes">1. Check internet routes</h2>
+<p><strong>Purpose.</strong> Proves that the private subnets have no path to the internet.</p>
+<p><strong>Steps.</strong> Count the default routes in each route table.</p>
 <pre><code class="language-bash">aws ec2 describe-route-tables --route-table-ids &quot;$PUBLIC_RT&quot; &quot;$PRIVATE_RT&quot; \
   --query &quot;RouteTables[].[Tags[?Key=='Name']|[0].Value, length(Routes[?DestinationCidrBlock=='0.0.0.0/0'])]&quot; \
   --output table
 </code></pre>
-<p><strong>Open ports.</strong> Lists the inbound ports and source groups.</p>
+<p><strong>Expected result.</strong> <code>1</code> for the public table and <code>0</code> for the private one.</p>
+<h2 id="2-check-open-ports">2. Check open ports</h2>
+<p><strong>Purpose.</strong> Proves that SSH and the database are not open to everyone.</p>
+<p><strong>Steps.</strong> List the inbound ports and source groups.</p>
 <pre><code class="language-bash">aws ec2 describe-security-groups --group-ids &quot;$APP_SG&quot; &quot;$DB_SG&quot; \
   --query 'SecurityGroups[].[GroupName, IpPermissions[].FromPort, IpPermissions[].UserIdGroupPairs[].GroupId]' \
   --output json
 </code></pre>
-<p><strong>Instance settings.</strong> Shows the SSH key name and the metadata setting.</p>
+<p><strong>Expected result.</strong> Ports 80 and 443 for the application. Port 5432 for the database, with the application group as its source.</p>
+<h2 id="3-check-the-instance-settings">3. Check the instance settings</h2>
+<p><strong>Purpose.</strong> Confirms that there is no SSH key and that IMDSv2 is required.</p>
+<p><strong>Steps.</strong> Show the key name and the metadata setting.</p>
 <pre><code class="language-bash">aws ec2 describe-instances --instance-ids &quot;$INSTANCE_ID&quot; \
   --query 'Reservations[].Instances[].[KeyName, MetadataOptions.HttpTokens]' --output text
 </code></pre>
+<div class="shot-todo"><strong>TODO</strong> · Output of the verification commands<br><code>static/images/5-workshop/07-verification.png</code></div>
+<p><strong>Expected result.</strong> <code>None</code> and <code>required</code>.</p>
 <h2 id="checklist">Checklist</h2>
 <table>
 	<thead>
@@ -1201,7 +1186,72 @@
 			</tr>
 	</tbody>
 </table>
-<div class="shot-todo"><strong>TODO</strong> · Output of the verification commands<br><code>static/images/5-workshop/07-verification.png</code></div>
+<h2 id="troubleshooting-dbt-reports-must-be-owner-of-view">Troubleshooting: dbt reports <code>must be owner of view</code></h2>
+<p>This happened on the real GamePulse database on 24 December 2026, after the pipeline was started.</p>
+<p><strong>Symptom.</strong> Collection worked, but dbt failed with:</p>
+<pre><code class="language-text">must be owner of view &lt;view_name&gt;
+</code></pre>
+<p><strong>Cause.</strong> The database had been restored from a dump, and 11 views belonged to the user <code>postgres</code>. dbt runs as <code>pipeline</code>. In PostgreSQL, only the owner can replace or rename a view, and read or write permission is not enough. The project&rsquo;s permission script changes the owner of tables but not of views, so it does not correct this.</p>
+<p>The number matches the project: 7 staging views, 3 intermediate views and <code>source_status</code>.</p>
+<p><strong>Find the affected views.</strong> Connect as the database administrator and run:</p>
+<pre><code class="language-sql">SELECT schemaname, viewname, viewowner
+FROM pg_views
+WHERE schemaname IN ('staging', 'marts')
+  AND viewowner &lt;&gt; 'pipeline'
+ORDER BY 1, 2;
+</code></pre>
+<p><strong>Fix.</strong> Move them to <code>pipeline</code> in one transaction:</p>
+<pre><code class="language-sql">BEGIN;
+DO $$
+DECLARE v record;
+BEGIN
+  FOR v IN
+    SELECT schemaname, viewname
+    FROM pg_views
+    WHERE schemaname IN ('staging', 'marts')
+      AND viewowner &lt;&gt; 'pipeline'
+  LOOP
+    EXECUTE format('ALTER VIEW %I.%I OWNER TO pipeline', v.schemaname, v.viewname);
+  END LOOP;
+END $$;
+COMMIT;
+</code></pre>
+<p>On Amazon RDS the administrator is not a full superuser. If this reports a permission error, run <code>GRANT pipeline TO CURRENT_USER;</code> first.</p>
+<p><strong>Expected result.</strong> The first query returns no rows, and the next dbt run succeeds. On GamePulse, dbt has succeeded since 02:20 on 24 December.</p>
+<p><strong>Prevention.</strong> After each restore, check the owner of views as well as tables. Restoring with <code>pg_restore --no-owner --role=pipeline</code> gives every object to <code>pipeline</code> from the start.</p>
+<p><em>The two SQL blocks were tested on a separate PostgreSQL 16 database that reproduced the same error. They show the method and are not a copy of the commands typed in production.</em></p>
+<h2 id="other-problems">Other problems</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Symptom</th>
+					<th>Likely cause</th>
+					<th>What to do</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>The instance never becomes <code>Online</code></td>
+					<td>Missing role, or no outbound internet access</td>
+					<td>Check the instance profile, the default route and the public IP address</td>
+			</tr>
+			<tr>
+					<td><code>start-session</code> reports <code>TargetNotConnected</code></td>
+					<td>The agent is not connected yet</td>
+					<td>Wait a few minutes, then repeat step 5.4.3</td>
+			</tr>
+			<tr>
+					<td><code>AccessDenied</code> on <code>assume-role</code></td>
+					<td>Your identity lacks <code>sts:AssumeRole</code>, or IAM is still updating</td>
+					<td>Check the permission, wait a minute and retry</td>
+			</tr>
+			<tr>
+					<td>Website data stops changing</td>
+					<td>The pipeline is not running or has no API keys</td>
+					<td>Check that the pipeline container is running and read its log</td>
+			</tr>
+	</tbody>
+</table>
 
 
 
@@ -1254,22 +1304,6 @@
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12 Worklog" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/1-worklog/week-12/">
-          <b>1.12.</b> Week 12 Worklog
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Program</b><br>First Cloud AI Journey</p>
   <p><b>Last Updated</b><br><i>24-12-2026</i></p>
-  <p><b>Author</b><br><i>TODO</i></p>
+  <p><b>Author</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1103,7 +1075,11 @@
     </li>
     <li><a href="#5-timeline">5. Timeline</a></li>
     <li><a href="#6-budget">6. Budget</a></li>
-    <li><a href="#7-risk-assessment">7. Risk Assessment</a></li>
+    <li><a href="#7-risk-assessment">7. Risk Assessment</a>
+      <ul>
+        <li><a href="#known-limitations">Known limitations</a></li>
+      </ul>
+    </li>
     <li><a href="#8-expected-outcomes">8. Expected Outcomes</a></li>
   </ul>
 </nav>
@@ -1131,11 +1107,11 @@
 
 
 	<p><strong>GamePulse: a data platform for the PC game market</strong></p>
-<p><em>Draft based on the project&rsquo;s documents and Git history as of 22 December 2026.</em></p>
+<p><em>Based on the project&rsquo;s documents, its Git history and the AWS deployment as of 24 December 2026.</em></p>
 <h2 id="1-executive-summary">1. Executive Summary</h2>
 <p>GamePulse brings PC game prices, player counts and reviews together in one place. It tracks a fixed list of 1,000 Steam games and serves indie developers and market analysts first, and PC players second.</p>
-<p>A Python pipeline collects the data, dbt turns it into tested tables in PostgreSQL, and small read-only APIs serve it to a web interface. The team has four members. The target environment is AWS in the Sydney region (<code>ap-southeast-2</code>).</p>
-<p>The data side works locally from collection to API. The project documents dated 18 December 2026 state that the AWS production deployment had not yet been validated. <strong>TODO:</strong> update the deployment status.</p>
+<p>A Python pipeline collects the data, dbt turns it into tested tables in PostgreSQL, and small read-only APIs serve it to a web interface. The team has four members. It runs on AWS in the Sydney region (<code>ap-southeast-2</code>).</p>
+<p>The data pipeline has run on AWS since 24 December 2026. Player counts arrive every hour, and prices and reviews are scheduled daily at 08:00 Vietnam time. Some limits remain, including a gap in the player data; they are listed in section 7.</p>
 <h2 id="2-problem-statement">2. Problem Statement</h2>
 <p><strong>The problem.</strong> The data needed to understand a PC game&rsquo;s market position is spread across services with different formats, limits and identifiers. Steam reports only the current player count, so any history that is not recorded is lost. Price history sits in a different service from reviews and players.</p>
 <p><strong>What GamePulse does.</strong></p>
@@ -1179,7 +1155,7 @@ graph TB
 			</tr>
 			<tr>
 					<td>Storage</td>
-					<td>PostgreSQL, Amazon S3</td>
+					<td>Amazon RDS for PostgreSQL 18; Amazon S3 in the design</td>
 					<td>Relational data; raw responses and dumps</td>
 			</tr>
 			<tr>
@@ -1204,7 +1180,30 @@ graph TB
 			</tr>
 	</tbody>
 </table>
-<p><strong>Planned AWS design.</strong> The application runs in containers on one EC2 instance. PostgreSQL runs on Amazon RDS without public access and accepts connections only from the application&rsquo;s security group. Administrators use Systems Manager instead of opening SSH to the internet. GitHub Actions obtains short-lived credentials from AWS STS instead of storing access keys.</p>
+<p><strong>On AWS.</strong> Everything runs in the Sydney region:</p>
+
+<div class="mermaid" align="center">
+graph TB
+  subgraph SERVER["EC2 t3.small, Docker Compose"]
+    CADDY[Caddy gateway] --> SVC["catalog, analytics, admin"]
+    PIPE["pipeline, dbt"]
+  end
+  U[Web users] --> CADDY
+  ADMIN[Administrator] --> SSM[Session Manager]
+  SSM --> PIPE
+  STS[AWS STS] -->|temporary credentials| PIPE
+  API["Steam, IsThereAnyDeal"] --> PIPE
+  SVC --> RDS[(RDS PostgreSQL 18)]
+  PIPE --> RDS
+</div>
+
+<ul>
+<li><strong>EC2 <code>t3.small</code></strong> runs the application containers with Docker Compose.</li>
+<li><strong>RDS PostgreSQL 18, <code>db.t4g.micro</code>, Single-AZ</strong> holds the data. The design keeps it private and accepts connections only from the application&rsquo;s security group.</li>
+<li><strong>Session Manager</strong> gives administrators a shell without an SSH key.</li>
+<li><strong>AWS STS</strong> supplies the temporary credentials of the instance role, so the pipeline has no AWS access key.</li>
+</ul>
+<p><strong>TODO:</strong> confirm whether raw responses are written to Amazon S3 in production, as the design intends.</p>
 <p><strong>Key trade-off.</strong> The services share one database in read-only mode. A single pipeline produces all the data, so separate databases would add work without a clear benefit at this size.</p>
 <h2 id="4-technical-implementation">4. Technical Implementation</h2>
 <h3 id="my-part-data">My part: data</h3>
@@ -1216,15 +1215,17 @@ graph TB
 </ul>
 <h3 id="my-part-aws">My part: AWS</h3>
 <ul>
-<li><strong>VPC:</strong> public and private subnets, route tables and security groups.</li>
-<li><strong>Systems Manager:</strong> administration without inbound SSH, and storage for configuration values.</li>
-<li><strong>STS:</strong> temporary credentials for people and for automated deployment.</li>
+<li><strong>VPC:</strong> public and private subnets, route tables and security groups. <strong>TODO:</strong> add evidence from the project&rsquo;s AWS account.</li>
+<li><strong>Systems Manager:</strong> on 24 December 2026 I opened a Session Manager shell on the EC2 instance, built the pipeline image and started the pipeline.</li>
+<li><strong>STS:</strong> the pipeline uses temporary credentials from the instance role. No AWS access key is stored for it.</li>
+<li><strong>Database permissions:</strong> dbt first failed with <code>must be owner of view</code>, because 11 restored views belonged to <code>postgres</code>. I moved them to <code>pipeline</code>, and dbt has succeeded since 02:20 the same day.</li>
 </ul>
-<p>The <a href="/gamepulse-internship-report/5-workshop/">workshop</a> explains these three topics step by step. <strong>TODO:</strong> add evidence of the work done in the project&rsquo;s AWS account.</p>
+<p>The pipeline reads its API keys from the <code>.env.prod</code> file on the server. Parameter Store is where the values are kept encrypted.</p>
+<p>The <a href="/gamepulse-internship-report/5-workshop/">workshop</a> explains these topics step by step.</p>
 <h3 id="other-members-parts">Other members&rsquo; parts</h3>
 <p>The catalogue API, the public web interface, the administration tool, containers and CI/CD. <strong>TODO:</strong> confirm the role of each member.</p>
 <h2 id="5-timeline">5. Timeline</h2>
-<p>These dates come from the Git history. <strong>TODO:</strong> add the official internship start and end dates.</p>
+<p>The internship runs from 17 October 2026 to 1 January 2027. The dates up to 21 December come from the Git history; 24 December comes from my work on AWS.</p>
 <table>
 	<thead>
 			<tr>
@@ -1266,12 +1267,17 @@ graph TB
 			</tr>
 			<tr>
 					<td>21 Dec 2026</td>
-					<td>Deployment, logging and scheduling configuration on a feature branch</td>
-					<td>In progress</td>
+					<td>Deployment, logging and scheduling configuration</td>
+					<td>On a feature branch, not merged as of 24 Dec</td>
+			</tr>
+			<tr>
+					<td>24 Dec 2026</td>
+					<td>Pipeline started on EC2; dbt succeeds on RDS</td>
+					<td>Done</td>
 			</tr>
 			<tr>
 					<td>TODO</td>
-					<td>AWS production deployment and acceptance checks</td>
+					<td>Production acceptance checks</td>
 					<td>TODO</td>
 			</tr>
 			<tr>
@@ -1283,48 +1289,68 @@ graph TB
 </table>
 <h2 id="6-budget">6. Budget</h2>
 <p>The team&rsquo;s rule is to stay within AWS credits. AWS Budgets alerts are planned at 50% and 80%.</p>
+<p><strong>This is an estimate, not a bill.</strong> No real invoice is available yet. Unit prices are the on-demand prices for Sydney in the public AWS price list, read on 24 December 2026. A month is counted as 730 hours, before credits and tax.</p>
 <table>
 	<thead>
 			<tr>
 					<th>Item</th>
-					<th>Planned configuration</th>
-					<th>Monthly cost in Sydney</th>
+					<th>Quantity</th>
+					<th>Unit price (USD)</th>
+					<th>Per month (USD)</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>Amazon EC2</td>
-					<td>1 instance with 2 GB RAM</td>
-					<td>TODO</td>
+					<td>EC2 <code>t3.small</code>, Linux</td>
+					<td>730 hours</td>
+					<td>0.0264 / hour</td>
+					<td>19.27</td>
 			</tr>
 			<tr>
-					<td>Amazon RDS for PostgreSQL</td>
-					<td><code>db.t4g.micro</code>, single AZ, 20 GB</td>
-					<td>TODO</td>
+					<td>RDS PostgreSQL <code>db.t4g.micro</code>, Single-AZ</td>
+					<td>730 hours</td>
+					<td>0.025 / hour</td>
+					<td>18.25</td>
 			</tr>
 			<tr>
-					<td>Amazon S3</td>
-					<td>1 bucket for raw data and dumps</td>
-					<td>TODO</td>
+					<td>RDS storage</td>
+					<td>20 GB (planned size)</td>
+					<td>0.138 / GB</td>
+					<td>2.76</td>
 			</tr>
 			<tr>
 					<td>Public IPv4 address</td>
-					<td>1 address</td>
-					<td>TODO</td>
+					<td>1 address, 730 hours</td>
+					<td>0.005 / hour</td>
+					<td>3.65</td>
 			</tr>
 			<tr>
-					<td>CloudWatch</td>
-					<td>Logs and alarms</td>
-					<td>TODO</td>
-			</tr>
-			<tr>
-					<td><strong>Total</strong></td>
+					<td><strong>Subtotal</strong></td>
 					<td></td>
-					<td><strong>TODO</strong></td>
+					<td></td>
+					<td><strong>43.93</strong></td>
+			</tr>
+			<tr>
+					<td>EC2 disk (gp3)</td>
+					<td>TODO: size</td>
+					<td>0.096 / GB</td>
+					<td>TODO</td>
+			</tr>
+			<tr>
+					<td>Amazon S3 Standard</td>
+					<td>TODO: size</td>
+					<td>0.025 / GB</td>
+					<td>TODO</td>
+			</tr>
+			<tr>
+					<td>CloudWatch, data transfer</td>
+					<td>TODO</td>
+					<td>TODO</td>
+					<td>TODO</td>
 			</tr>
 	</tbody>
 </table>
-<p>An early project document estimated about USD 32–36 per month for <code>us-east-1</code>. That figure was never checked with the AWS Pricing Calculator and does not apply to Sydney. <strong>TODO:</strong> calculate the Sydney cost.</p>
+<p><strong>TODO:</strong> compare with the first real bill.</p>
 <h2 id="7-risk-assessment">7. Risk Assessment</h2>
 <table>
 	<thead>
@@ -1338,7 +1364,7 @@ graph TB
 			<tr>
 					<td>Player collection stops</td>
 					<td>The missing hours cannot be recovered</td>
-					<td>Monitor runs; keep the local scheduler until the AWS one is proven</td>
+					<td>This already happened once, see below. Monitor runs and alert when data stops</td>
 			</tr>
 			<tr>
 					<td>A source API limits or blocks requests</td>
@@ -1375,8 +1401,21 @@ graph TB
 					<td>The daily dump fails</td>
 					<td>Match the client version to RDS</td>
 			</tr>
+			<tr>
+					<td>Restored objects belong to the wrong database user</td>
+					<td>dbt cannot replace its views</td>
+					<td>Check the owner of both tables and views after every restore</td>
+			</tr>
 	</tbody>
 </table>
+<h3 id="known-limitations">Known limitations</h3>
+<ul>
+<li><strong>Missing player data.</strong> There is no player data from 17:08 on 18 December to 00:05 on 24 December 2026 (Vietnam time). Steam reports only the current count, so this gap cannot be filled.</li>
+<li><strong>Sources not collected yet.</strong> IGDB and SteamSpy have no data.</li>
+<li><strong>Seven-day growth needs 14 days of data.</strong> Counting from the restart on 24 December, 14 unbroken days end on 7 January 2027, after the internship. The formula checks only the time since the first snapshot, so a figure may appear from 31 December. It would then compare against a week that is mostly missing and should not be relied on.</li>
+<li><strong>API keys sit in a file.</strong> The pipeline reads them from <code>.env.prod</code> on the server, not directly from Parameter Store.</li>
+<li><strong>The budget is an estimate.</strong> It has not been checked against a real bill.</li>
+</ul>
 <h2 id="8-expected-outcomes">8. Expected Outcomes</h2>
 <table>
 	<thead>
@@ -1388,7 +1427,7 @@ graph TB
 	<tbody>
 			<tr>
 					<td>1,000 games tracked</td>
-					<td>List fixed; 24 consecutive hours of player data collected locally on 17–18 Dec</td>
+					<td>Hourly player counts on AWS since 00:05 on 24 Dec</td>
 			</tr>
 			<tr>
 					<td>Reliable, tested data</td>
@@ -1404,11 +1443,11 @@ graph TB
 			</tr>
 			<tr>
 					<td>Secure AWS deployment</td>
-					<td>TODO</td>
+					<td>Session Manager access and temporary credentials are in use; network evidence TODO</td>
 			</tr>
 			<tr>
 					<td>Trend metrics</td>
-					<td>Need 7–14 days of continuous data; TODO</td>
+					<td>Not available yet: 14 days of data are needed</td>
 			</tr>
 	</tbody>
 </table>
@@ -1465,22 +1504,6 @@ graph TB
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             
@@ -1968,7 +1991,7 @@ graph TB
 	 
 	 
 		
-			<a class="nav nav-prev" href="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12 Worklog"> <i class="fa fa-chevron-left"></i></a>
+			<a class="nav nav-prev" href="/gamepulse-internship-report/1-worklog/week-11/" title="Week 11 Worklog"> <i class="fa fa-chevron-left"></i></a>
 		
 		
 			<a class="nav nav-next" href="/gamepulse-internship-report/3-blogs-posted/" title="Blogs Posted" style="margin-right: 0px;"><i class="fa fa-chevron-right"></i></a>

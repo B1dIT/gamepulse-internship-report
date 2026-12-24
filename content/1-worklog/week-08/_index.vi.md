@@ -4,6 +4,8 @@ weight: 8
 pre: "<b>1.8.</b> "
 ---
 
+**Thời gian:** 05/12/2026 – 11/12/2026
+
 ### Mục tiêu tuần 8:
 
 - TODO

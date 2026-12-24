@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12 Worklog" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/1-worklog/week-12/">
-          <b>1.12.</b> Week 12 Worklog
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Program</b><br>First Cloud AI Journey</p>
   <p><b>Last Updated</b><br><i>24-12-2026</i></p>
-  <p><b>Author</b><br><i>TODO</i></p>
+  <p><b>Author</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1099,6 +1071,7 @@
   <ul>
     <li><a href="#architecture">Architecture</a></li>
     <li><a href="#what-each-service-does">What each service does</a></li>
+    <li><a href="#how-this-relates-to-the-real-gamepulse-system">How this relates to the real GamePulse system</a></li>
     <li><a href="#what-you-will-build">What you will build</a></li>
   </ul>
 </nav>
@@ -1170,6 +1143,34 @@ graph TB
 			</tr>
 	</tbody>
 </table>
+<h2 id="how-this-relates-to-the-real-gamepulse-system">How this relates to the real GamePulse system</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Real system</th>
+					<th>This workshop</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Sydney region, EC2 <code>t3.small</code> with Docker Compose</td>
+					<td>Sydney region, EC2 <code>t3.micro</code> without the application</td>
+			</tr>
+			<tr>
+					<td>RDS PostgreSQL 18, <code>db.t4g.micro</code>, Single-AZ</td>
+					<td>Private subnets and a security group ready for a database</td>
+			</tr>
+			<tr>
+					<td>Session Manager used to start the pipeline</td>
+					<td>Session Manager used to open a shell</td>
+			</tr>
+			<tr>
+					<td>Pipeline uses the instance role</td>
+					<td>Instance role checked with STS</td>
+			</tr>
+	</tbody>
+</table>
+<p>Notes marked <strong>In GamePulse</strong> describe what happened on the real system. All other steps belong to the practice environment.</p>
 <h2 id="what-you-will-build">What you will build</h2>
 <ul>
 <li>One VPC with a public subnet and two private subnets</li>
@@ -1230,22 +1231,6 @@ graph TB
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

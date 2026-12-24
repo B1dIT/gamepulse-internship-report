@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-12/" title="Nhật ký công việc tuần 12" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/1-worklog/week-12/">
-          <b>1.12.</b> Nhật ký công việc tuần 12
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Chương trình</b><br>First Cloud AI Journey</p>
   <p><b>Cập nhật lần cuối</b><br><i>24-12-2026</i></p>
-  <p><b>Tác giả</b><br><i>TODO</i></p>
+  <p><b>Tác giả</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1103,6 +1075,7 @@
     <li><a href="#4-mở-phiên-làm-việc">4. Mở phiên làm việc</a></li>
     <li><a href="#5-chạy-lệnh-từ-xa">5. Chạy lệnh từ xa</a></li>
     <li><a href="#6-lưu-một-giá-trị-cấu-hình">6. Lưu một giá trị cấu hình</a></li>
+    <li><a href="#trong-gamepulse-bật-pipeline-ngày-24122026">Trong GamePulse: bật pipeline ngày 24/12/2026</a></li>
     <li><a href="#tuỳ-chọn-kết-nối-tới-database-riêng-tư">Tuỳ chọn: kết nối tới database riêng tư</a></li>
   </ul>
 </nav>
@@ -1131,6 +1104,8 @@
 
 	<p>Agent của Systems Manager trên máy chủ tự tạo kết nối HTTPS đi ra tới AWS, nên không cần mở cổng inbound nào.</p>
 <h2 id="1-tạo-role-cho-máy-chủ">1. Tạo role cho máy chủ</h2>
+<p><strong>Mục đích.</strong> Agent cần quyền để làm việc với Systems Manager. Role cấp quyền này mà không phải lưu khoá nào.</p>
+<p><strong>Thao tác.</strong> Tạo role và instance profile.</p>
 <pre><code class="language-bash">cat &gt; ec2-trust.json &lt;&lt;'EOF'
 {
   &quot;Version&quot;: &quot;2012-10-17&quot;,
@@ -1153,8 +1128,10 @@ aws iam wait instance-profile-exists --instance-profile-name &quot;$PROJECT-ec2-
 sleep 15
 </code></pre>
 <p>Khoảng chờ ngắn để IAM kịp đưa profile mới tới EC2.</p>
+<p><strong>Kết quả mong đợi.</strong> Có role <code>gamepulse-workshop-ec2-role</code>, đã gắn vào instance profile.</p>
 <h2 id="2-khởi-chạy-máy-chủ">2. Khởi chạy máy chủ</h2>
-<p>Amazon Linux 2023 đã có sẵn agent. Máy không dùng SSH key pair và bắt buộc IMDSv2.</p>
+<p><strong>Mục đích.</strong> Có một máy để quản trị. Amazon Linux 2023 đã có sẵn agent.</p>
+<p><strong>Thao tác.</strong> Khởi chạy máy không dùng SSH key pair và bắt buộc IMDSv2.</p>
 <pre><code class="language-bash">save INSTANCE_ID &quot;$(aws ec2 run-instances \
   --image-id resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 \
   --instance-type t3.micro \
@@ -1167,19 +1144,26 @@ sleep 15
 
 aws ec2 wait instance-status-ok --instance-ids &quot;$INSTANCE_ID&quot;
 </code></pre>
+<p><strong>Kết quả mong đợi.</strong> Lệnh chờ kết thúc mà không báo lỗi.</p>
 <h2 id="3-kiểm-tra-máy-đã-được-quản-lý">3. Kiểm tra máy đã được quản lý</h2>
+<p><strong>Mục đích.</strong> Xác nhận agent, role và mạng đều hoạt động.</p>
+<p><strong>Thao tác.</strong> Hỏi Systems Manager về trạng thái của máy.</p>
 <pre><code class="language-bash">aws ssm describe-instance-information \
   --filters &quot;Key=InstanceIds,Values=$INSTANCE_ID&quot; \
   --query 'InstanceInformationList[].[PingStatus,PlatformName]' --output table
 </code></pre>
-<p>Chờ đến khi trạng thái là <code>Online</code>, có thể mất vài phút.</p>
 <div class="shot-todo"><strong>TODO</strong> · Máy chủ ở trạng thái Online trong Systems Manager<br><code>static/images/5-workshop/04-managed-node.png</code></div>
+<p><strong>Kết quả mong đợi.</strong> Trạng thái là <code>Online</code>. Có thể mất vài phút.</p>
 <h2 id="4-mở-phiên-làm-việc">4. Mở phiên làm việc</h2>
+<p><strong>Mục đích.</strong> Có shell trên máy chủ mà không cần SSH.</p>
+<p><strong>Thao tác.</strong> Mở phiên, chạy <code>whoami</code>, rồi <code>exit</code>.</p>
 <pre><code class="language-bash">aws ssm start-session --target &quot;$INSTANCE_ID&quot;
 </code></pre>
-<p>Chạy <code>whoami</code>, rồi <code>exit</code>.</p>
 <div class="shot-todo"><strong>TODO</strong> · Shell Session Manager trên máy chủ<br><code>static/images/5-workshop/05-session-manager.png</code></div>
+<p><strong>Kết quả mong đợi.</strong> <code>whoami</code> in ra <code>ssm-user</code>.</p>
 <h2 id="5-chạy-lệnh-từ-xa">5. Chạy lệnh từ xa</h2>
+<p><strong>Mục đích.</strong> Tiện cho việc ngắn và tự động hoá, không cần mở shell.</p>
+<p><strong>Thao tác.</strong> Gửi hai lệnh rồi đọc kết quả.</p>
 <pre><code class="language-bash">COMMAND_ID=&quot;$(aws ssm send-command --instance-ids &quot;$INSTANCE_ID&quot; \
   --document-name AWS-RunShellScript \
   --parameters 'commands=[&quot;uptime&quot;,&quot;df -h /&quot;]' \
@@ -1189,20 +1173,32 @@ aws ssm wait command-executed --command-id &quot;$COMMAND_ID&quot; --instance-id
 aws ssm get-command-invocation --command-id &quot;$COMMAND_ID&quot; --instance-id &quot;$INSTANCE_ID&quot; \
   --query '[Status,StandardOutputContent]' --output text
 </code></pre>
+<p><strong>Kết quả mong đợi.</strong> Kết quả bắt đầu bằng <code>Success</code>, sau đó là thời gian chạy của máy và dung lượng ổ đĩa.</p>
 <h2 id="6-lưu-một-giá-trị-cấu-hình">6. Lưu một giá trị cấu hình</h2>
+<p><strong>Mục đích.</strong> Parameter Store lưu giá trị kiểu <code>SecureString</code> ở dạng mã hoá.</p>
+<p><strong>Thao tác.</strong> Lưu một giá trị ngẫu nhiên, rồi chỉ đọc thông tin của nó.</p>
 <pre><code class="language-bash">aws ssm put-parameter --name /gamepulse/workshop/demo --type SecureString \
   --value &quot;$(openssl rand -hex 16)&quot;
 
 aws ssm get-parameter --name /gamepulse/workshop/demo \
   --query 'Parameter.[Name,Type,Version]' --output table
 </code></pre>
-<p>Lệnh thứ hai không giải mã giá trị, nên không in ra thông tin nhạy cảm.</p>
+<p><strong>Kết quả mong đợi.</strong> Bảng hiện tên, kiểu <code>SecureString</code> và phiên bản. Bản thân giá trị không bị in ra.</p>
 
 <div class="notices note" ><p><code>AmazonSSMManagedInstanceCore</code> cho phép máy chủ đọc parameter trong toàn tài khoản. Khi chạy production, nên dùng policy riêng chỉ giới hạn ở đường dẫn của ứng dụng, ví dụ <code>/gamepulse/prod/*</code>.</p>
 </div>
 
+<h2 id="trong-gamepulse-bật-pipeline-ngày-24122026">Trong GamePulse: bật pipeline ngày 24/12/2026</h2>
+<p>Trước đó web đứng ở dữ liệu ngày 18/12, vì máy chủ thiếu image pipeline và API key. Lúc 00:03 ngày 24/12 (giờ Việt Nam), em làm các việc sau:</p>
+<ol>
+<li>Vào máy EC2 bằng Session Manager.</li>
+<li>Build image pipeline ngay trên máy chủ.</li>
+<li>Bật pipeline bằng Docker Compose.</li>
+</ol>
+<p>Lượt số người chơi đầu tiên về lúc 00:05. Sau đó pipeline lấy số người chơi mỗi giờ, còn giá và đánh giá theo lịch mỗi ngày lúc 08:00.</p>
+<p>Pipeline đọc API key từ file <code>.env.prod</code> trên máy chủ. Parameter Store là nơi lưu các key này ở dạng mã hoá; pipeline chưa đọc trực tiếp từ đó.</p>
 <h2 id="tuỳ-chọn-kết-nối-tới-database-riêng-tư">Tuỳ chọn: kết nối tới database riêng tư</h2>
-<p>Nếu VPC của bạn đã có database RDS chấp nhận security group của ứng dụng, lệnh sau chuyển tiếp một cổng trên máy bạn tới database thông qua máy chủ:</p>
+<p>Nếu VPC đã có database RDS chấp nhận security group của ứng dụng, lệnh sau chuyển tiếp một cổng trên máy cá nhân tới database thông qua máy chủ:</p>
 <pre><code class="language-bash">aws ssm start-session --target &quot;$INSTANCE_ID&quot; \
   --document-name AWS-StartPortForwardingSessionToRemoteHost \
   --parameters '{&quot;host&quot;:[&quot;&lt;RDS_ENDPOINT&gt;&quot;],&quot;portNumber&quot;:[&quot;5432&quot;],&quot;localPortNumber&quot;:[&quot;15432&quot;]}'
@@ -1259,22 +1255,6 @@ aws ssm get-parameter --name /gamepulse/workshop/demo \
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

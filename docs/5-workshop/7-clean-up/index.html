@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12 Worklog" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/1-worklog/week-12/">
-          <b>1.12.</b> Week 12 Worklog
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Program</b><br>First Cloud AI Journey</p>
   <p><b>Last Updated</b><br><i>24-12-2026</i></p>
-  <p><b>Author</b><br><i>TODO</i></p>
+  <p><b>Author</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1097,10 +1069,12 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#1-instance-and-parameter">1. Instance and parameter</a></li>
-    <li><a href="#2-network">2. Network</a></li>
-    <li><a href="#3-iam-roles">3. IAM roles</a></li>
-    <li><a href="#4-confirm">4. Confirm</a></li>
+    <li><a href="#1-check-the-target">1. Check the target</a></li>
+    <li><a href="#2-delete-the-instance-and-the-parameter">2. Delete the instance and the parameter</a></li>
+    <li><a href="#3-delete-the-network">3. Delete the network</a></li>
+    <li><a href="#4-delete-the-iam-roles">4. Delete the IAM roles</a></li>
+    <li><a href="#5-confirm">5. Confirm</a></li>
+    <li><a href="#if-the-real-system-is-ever-retired">If the real system is ever retired</a></li>
   </ul>
 </nav>
     </div>
@@ -1126,13 +1100,32 @@
 
 
 
-	<p>Delete the resources in this order, because later items depend on earlier ones.</p>
-<h2 id="1-instance-and-parameter">1. Instance and parameter</h2>
+	<p>Delete the resources in this order. Each step removes something the next one depends on.</p>
+
+<div class="notices warning" ><p>Delete only what this workshop created. Do not run these steps against the real GamePulse system: its player history cannot be collected again.</p>
+</div>
+
+<h2 id="1-check-the-target">1. Check the target</h2>
+<p><strong>Purpose.</strong> Avoids deleting the wrong resources.</p>
+<p><strong>Steps.</strong> Close any open session, then print the names behind the saved IDs.</p>
+<pre><code class="language-bash">echo &quot;Project: $PROJECT&quot;
+aws ec2 describe-vpcs --vpc-ids &quot;$VPC_ID&quot; \
+  --query &quot;Vpcs[].Tags[?Key=='Name'].Value&quot; --output text
+aws ec2 describe-instances --instance-ids &quot;$INSTANCE_ID&quot; \
+  --query &quot;Reservations[].Instances[].Tags[?Key=='Name'].Value&quot; --output text
+</code></pre>
+<p><strong>Expected result.</strong> <code>gamepulse-workshop</code>, <code>gamepulse-workshop-vpc</code> and <code>gamepulse-workshop-app</code>. Stop here if any name is different.</p>
+<h2 id="2-delete-the-instance-and-the-parameter">2. Delete the instance and the parameter</h2>
+<p><strong>Purpose.</strong> The instance uses the network and the role, so it goes first. This also ends its charges.</p>
+<p><strong>Steps.</strong> Terminate the instance and wait for it to finish.</p>
 <pre><code class="language-bash">aws ec2 terminate-instances --instance-ids &quot;$INSTANCE_ID&quot;
 aws ec2 wait instance-terminated --instance-ids &quot;$INSTANCE_ID&quot;
 aws ssm delete-parameter --name /gamepulse/workshop/demo
 </code></pre>
-<h2 id="2-network">2. Network</h2>
+<p><strong>Expected result.</strong> The wait command returns without an error.</p>
+<h2 id="3-delete-the-network">3. Delete the network</h2>
+<p><strong>Purpose.</strong> Nothing uses it any more.</p>
+<p><strong>Steps.</strong> Delete the database group before the application group it refers to. Then delete the subnets, route tables, internet gateway and VPC.</p>
 <pre><code class="language-bash">aws ec2 delete-security-group --group-id &quot;$DB_SG&quot;
 aws ec2 delete-security-group --group-id &quot;$APP_SG&quot;
 
@@ -1146,7 +1139,10 @@ aws ec2 detach-internet-gateway --internet-gateway-id &quot;$IGW_ID&quot; --vpc-
 aws ec2 delete-internet-gateway --internet-gateway-id &quot;$IGW_ID&quot;
 aws ec2 delete-vpc --vpc-id &quot;$VPC_ID&quot;
 </code></pre>
-<h2 id="3-iam-roles">3. IAM roles</h2>
+<p><strong>Expected result.</strong> No error. If you see <code>DependencyViolation</code>, wait a minute and run the failed command again.</p>
+<h2 id="4-delete-the-iam-roles">4. Delete the IAM roles</h2>
+<p><strong>Purpose.</strong> Removes permissions that are no longer needed.</p>
+<p><strong>Steps.</strong> Detach the policies, then delete the profile and both roles.</p>
 <pre><code class="language-bash">aws iam remove-role-from-instance-profile \
   --instance-profile-name &quot;$PROJECT-ec2-profile&quot; --role-name &quot;$PROJECT-ec2-role&quot;
 aws iam delete-instance-profile --instance-profile-name &quot;$PROJECT-ec2-profile&quot;
@@ -1157,7 +1153,10 @@ aws iam delete-role --role-name &quot;$PROJECT-ec2-role&quot;
 aws iam delete-role-policy --role-name &quot;$PROJECT-viewer&quot; --policy-name network-read-only
 aws iam delete-role --role-name &quot;$PROJECT-viewer&quot;
 </code></pre>
-<h2 id="4-confirm">4. Confirm</h2>
+<p><strong>Expected result.</strong> No error.</p>
+<h2 id="5-confirm">5. Confirm</h2>
+<p><strong>Purpose.</strong> Makes sure nothing is left that could be charged.</p>
+<p><strong>Steps.</strong> Count the remaining resources. Run the last line only when all counts are <code>0</code>, because it deletes the saved IDs.</p>
 <pre><code class="language-bash">aws ec2 describe-vpcs --filters &quot;Name=tag:Name,Values=$PROJECT-vpc&quot; --query 'length(Vpcs)'
 aws ec2 describe-instances \
   --filters &quot;Name=tag:Name,Values=$PROJECT-app&quot; \
@@ -1167,8 +1166,18 @@ aws iam list-roles --query &quot;length(Roles[?starts_with(RoleName, '$PROJECT')
 
 rm -f ec2-trust.json viewer-policy.json ~/gamepulse-workshop.vars
 </code></pre>
-<p>All three counts should be <code>0</code>. If a deletion fails with <code>DependencyViolation</code>, wait a minute and run it again. Run the last line only when everything is gone, because it deletes the saved resource IDs.</p>
 <div class="shot-todo"><strong>TODO</strong> · No workshop resources left<br><code>static/images/5-workshop/08-clean-up.png</code></div>
+<p><strong>Expected result.</strong> All three counts are <code>0</code>.</p>
+<h2 id="if-the-real-system-is-ever-retired">If the real system is ever retired</h2>
+<p>This is a plan and has not been carried out:</p>
+<ol>
+<li>Stop the pipeline so nothing writes to the database.</li>
+<li>Take a final RDS snapshot and a dump, and test that the dump can be restored.</li>
+<li>Delete the EC2 instance and its disk, and release its fixed IP address if it has one.</li>
+<li>Delete the RDS database, then its subnet group and the security groups.</li>
+<li>Delete the parameters and IAM roles, and revoke the API keys.</li>
+<li>Check the bill the next day.</li>
+</ol>
 
 
 
@@ -1221,22 +1230,6 @@ rm -f ec2-trust.json viewer-policy.json ~/gamepulse-workshop.vars
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/1-worklog/week-12/" title="Week 12 Worklog" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/1-worklog/week-12/">
-          <b>1.12.</b> Week 12 Worklog
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Program</b><br>First Cloud AI Journey</p>
   <p><b>Last Updated</b><br><i>24-12-2026</i></p>
-  <p><b>Author</b><br><i>TODO</i></p>
+  <p><b>Author</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1099,7 +1071,8 @@
   <ul>
     <li><a href="#what-you-need">What you need</a></li>
     <li><a href="#cost">Cost</a></li>
-    <li><a href="#set-the-variables">Set the variables</a></li>
+    <li><a href="#1-open-cloudshell">1. Open CloudShell</a></li>
+    <li><a href="#2-set-the-variables">2. Set the variables</a></li>
   </ul>
 </nav>
     </div>
@@ -1129,12 +1102,21 @@
 <ul>
 <li>An AWS account you are allowed to test in</li>
 <li>An IAM user or role that can manage EC2, VPC, IAM roles and Systems Manager, and can call <code>sts:AssumeRole</code>. Do not use the root user: it cannot assume roles.</li>
-<li>AWS CloudShell opened in <strong>Asia Pacific (Sydney)</strong>, <code>ap-southeast-2</code>. It already includes the AWS CLI and the Session Manager plugin.</li>
 </ul>
+
+<div class="notices warning" ><p>Use a test environment, not the production GamePulse resources. Hide account IDs, IP addresses and access keys in every screenshot before publishing it.</p>
+</div>
+
 <h2 id="cost">Cost</h2>
 <p>The EC2 instance, its disk and its public IPv4 address can be charged while they exist. Finish the clean-up step on the same day. <strong>TODO:</strong> record the actual cost.</p>
-<h2 id="set-the-variables">Set the variables</h2>
-<p>Choose one private address range for the VPC and three smaller ranges inside it that do not overlap. A <code>/16</code> VPC with <code>/24</code> subnets is enough. Replace the four placeholders before running this block.</p>
+<h2 id="1-open-cloudshell">1. Open CloudShell</h2>
+<p><strong>Purpose.</strong> CloudShell already includes the AWS CLI and the Session Manager plugin, so nothing has to be installed.</p>
+<p><strong>Steps.</strong> Sign in to the AWS console, choose <strong>Asia Pacific (Sydney)</strong> and open CloudShell.</p>
+<div class="shot-todo"><strong>TODO</strong> · CloudShell open in the Sydney region<br><code>static/images/5-workshop/01-cloudshell.png</code></div>
+<p><strong>Expected result.</strong> A command prompt opens and the console shows the Sydney region.</p>
+<h2 id="2-set-the-variables">2. Set the variables</h2>
+<p><strong>Purpose.</strong> Later commands reuse these values, so names and address ranges stay consistent.</p>
+<p><strong>Steps.</strong> Choose one private address range for the VPC and three smaller ranges inside it that do not overlap. A <code>/16</code> VPC with <code>/24</code> subnets is enough. Replace the four placeholders before running this block.</p>
 <pre><code class="language-bash">export AWS_PAGER=&quot;&quot;
 VARS=~/gamepulse-workshop.vars
 save() { export &quot;$1=$2&quot;; echo &quot;export $1=\&quot;$2\&quot;&quot; &gt;&gt; &quot;$VARS&quot;; }
@@ -1152,11 +1134,7 @@ VARS=~/gamepulse-workshop.vars
 save() { export &quot;$1=$2&quot;; echo &quot;export $1=\&quot;$2\&quot;&quot; &gt;&gt; &quot;$VARS&quot;; }
 source &quot;$VARS&quot;
 </code></pre>
-
-<div class="notices warning" ><p>Hide account IDs, public IP addresses and access keys in every screenshot before publishing it.</p>
-</div>
-
-<div class="shot-todo"><strong>TODO</strong> · CloudShell open in the Sydney region<br><code>static/images/5-workshop/01-cloudshell.png</code></div>
+<p><strong>Expected result.</strong> <code>echo &quot;$PROJECT&quot;</code> prints <code>gamepulse-workshop</code>.</p>
 
 
 
@@ -1209,22 +1187,6 @@ source &quot;$VARS&quot;
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-12/" title="Nhật ký công việc tuần 12" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/1-worklog/week-12/">
-          <b>1.12.</b> Nhật ký công việc tuần 12
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Chương trình</b><br>First Cloud AI Journey</p>
   <p><b>Cập nhật lần cuối</b><br><i>24-12-2026</i></p>
-  <p><b>Tác giả</b><br><i>TODO</i></p>
+  <p><b>Tác giả</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1099,6 +1071,7 @@
   <ul>
     <li><a href="#kiến-trúc">Kiến trúc</a></li>
     <li><a href="#vai-trò-của-từng-dịch-vụ">Vai trò của từng dịch vụ</a></li>
+    <li><a href="#liên-hệ-với-hệ-thống-gamepulse-thật">Liên hệ với hệ thống GamePulse thật</a></li>
     <li><a href="#những-gì-sẽ-dựng">Những gì sẽ dựng</a></li>
   </ul>
 </nav>
@@ -1170,6 +1143,34 @@ graph TB
 			</tr>
 	</tbody>
 </table>
+<h2 id="liên-hệ-với-hệ-thống-gamepulse-thật">Liên hệ với hệ thống GamePulse thật</h2>
+<table>
+	<thead>
+			<tr>
+					<th>Hệ thống thật</th>
+					<th>Workshop này</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Region Sydney, EC2 <code>t3.small</code> chạy Docker Compose</td>
+					<td>Region Sydney, EC2 <code>t3.micro</code>, không cài ứng dụng</td>
+			</tr>
+			<tr>
+					<td>RDS PostgreSQL 18, <code>db.t4g.micro</code>, Single-AZ</td>
+					<td>Subnet riêng tư và security group sẵn sàng cho database</td>
+			</tr>
+			<tr>
+					<td>Dùng Session Manager để bật pipeline</td>
+					<td>Dùng Session Manager để mở shell</td>
+			</tr>
+			<tr>
+					<td>Pipeline dùng instance role</td>
+					<td>Kiểm tra instance role bằng STS</td>
+			</tr>
+	</tbody>
+</table>
+<p>Phần ghi <strong>Trong GamePulse</strong> kể lại việc đã làm trên hệ thống thật. Các bước còn lại thuộc môi trường thực hành.</p>
 <h2 id="những-gì-sẽ-dựng">Những gì sẽ dựng</h2>
 <ul>
 <li>Một VPC có một subnet công khai và hai subnet riêng tư</li>
@@ -1230,22 +1231,6 @@ graph TB
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

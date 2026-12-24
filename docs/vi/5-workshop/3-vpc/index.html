@@ -416,34 +416,6 @@
 
             
           
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/1-worklog/week-12/" title="Nhật ký công việc tuần 12" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/1-worklog/week-12/">
-          <b>1.12.</b> Nhật ký công việc tuần 12
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
         
         </ul>
       
@@ -1041,7 +1013,7 @@
   <p><b>Workshop</b><br><span>GamePulse</span></p>
   <p><b>Chương trình</b><br>First Cloud AI Journey</p>
   <p><b>Cập nhật lần cuối</b><br><i>24-12-2026</i></p>
-  <p><b>Tác giả</b><br><i>TODO</i></p>
+  <p><b>Tác giả</b><br><i>Khổng Quang Hưng</i></p>
 </div>
 
     </section>
@@ -1126,15 +1098,20 @@
 
 
 
-	<h2 id="1-tạo-vpc">1. Tạo VPC</h2>
+	<p>VPC là mạng riêng bên trong AWS. Ở đây VPC tách ứng dụng, nơi người dùng bên ngoài truy cập được, khỏi database, nơi họ không truy cập được.</p>
+<h2 id="1-tạo-vpc">1. Tạo VPC</h2>
+<p><strong>Mục đích.</strong> Workshop có mạng riêng, không lẫn với tài nguyên khác.</p>
+<p><strong>Thao tác.</strong> Tạo VPC và bật DNS hostname.</p>
 <pre><code class="language-bash">save VPC_ID &quot;$(aws ec2 create-vpc --cidr-block &quot;$VPC_CIDR&quot; \
   --tag-specifications &quot;ResourceType=vpc,Tags=[{Key=Name,Value=$PROJECT-vpc}]&quot; \
   --query Vpc.VpcId --output text)&quot;
 
 aws ec2 modify-vpc-attribute --vpc-id &quot;$VPC_ID&quot; --enable-dns-hostnames Value=true
 </code></pre>
+<p><strong>Kết quả mong đợi.</strong> <code>echo &quot;$VPC_ID&quot;</code> in ra một ID bắt đầu bằng <code>vpc-</code>.</p>
 <h2 id="2-tạo-các-subnet">2. Tạo các subnet</h2>
-<p>Hai subnet riêng tư nằm ở hai Availability Zone khác nhau, vì RDS subnet group cần ít nhất hai zone.</p>
+<p><strong>Mục đích.</strong> Ứng dụng nằm ở subnet công khai. Hai subnet riêng tư nằm ở hai Availability Zone khác nhau, vì RDS subnet group cần ít nhất hai zone.</p>
+<p><strong>Thao tác.</strong> Tạo một subnet công khai và hai subnet riêng tư.</p>
 <pre><code class="language-bash">read -r AZ_A AZ_B &lt;&lt;&lt; &quot;$(aws ec2 describe-availability-zones \
   --filters Name=zone-type,Values=availability-zone \
   --query 'AvailabilityZones[0:2].ZoneName' --output text)&quot;
@@ -1149,8 +1126,10 @@ save PUBLIC_SUBNET &quot;$(make_subnet &quot;$PUBLIC_CIDR&quot; &quot;$AZ_A&quot
 save PRIVATE_SUBNET_A &quot;$(make_subnet &quot;$PRIVATE_A_CIDR&quot; &quot;$AZ_A&quot; private-a)&quot;
 save PRIVATE_SUBNET_B &quot;$(make_subnet &quot;$PRIVATE_B_CIDR&quot; &quot;$AZ_B&quot; private-b)&quot;
 </code></pre>
+<p><strong>Kết quả mong đợi.</strong> Có ba subnet: <code>public-a</code>, <code>private-a</code> và <code>private-b</code>.</p>
 <h2 id="3-thêm-định-tuyến">3. Thêm định tuyến</h2>
-<p>Chỉ bảng định tuyến công khai có đường ra internet gateway. Bảng riêng tư chỉ giữ tuyến nội bộ trong VPC.</p>
+<p><strong>Mục đích.</strong> Chỉ subnet công khai có đường ra internet.</p>
+<p><strong>Thao tác.</strong> Tạo internet gateway và hai bảng định tuyến. Chỉ bảng công khai có tuyến mặc định.</p>
 <pre><code class="language-bash">save IGW_ID &quot;$(aws ec2 create-internet-gateway \
   --tag-specifications &quot;ResourceType=internet-gateway,Tags=[{Key=Name,Value=$PROJECT-igw}]&quot; \
   --query InternetGateway.InternetGatewayId --output text)&quot;
@@ -1171,8 +1150,10 @@ aws ec2 associate-route-table --route-table-id &quot;$PRIVATE_RT&quot; --subnet-
 aws ec2 associate-route-table --route-table-id &quot;$PRIVATE_RT&quot; --subnet-id &quot;$PRIVATE_SUBNET_B&quot;
 </code></pre>
 <div class="shot-todo"><strong>TODO</strong> · Sơ đồ tài nguyên VPC với các subnet và bảng định tuyến<br><code>static/images/5-workshop/02-vpc-resource-map.png</code></div>
+<p><strong>Kết quả mong đợi.</strong> Bảng công khai có một tuyến mặc định. Bảng riêng tư chỉ giữ tuyến nội bộ trong VPC.</p>
 <h2 id="4-tạo-security-group">4. Tạo security group</h2>
-<p>Ứng dụng nhận lưu lượng web. Database chỉ nhận kết nối PostgreSQL từ security group của ứng dụng. Cả hai đều không mở cổng 22.</p>
+<p><strong>Mục đích.</strong> Ứng dụng nhận lưu lượng web. Database chỉ nhận kết nối PostgreSQL từ ứng dụng.</p>
+<p><strong>Thao tác.</strong> Tạo hai group cùng quy tắc inbound.</p>
 <pre><code class="language-bash">save APP_SG &quot;$(aws ec2 create-security-group --vpc-id &quot;$VPC_ID&quot; \
   --group-name &quot;$PROJECT-app&quot; --description &quot;GamePulse application&quot; \
   --query GroupId --output text)&quot;
@@ -1189,6 +1170,7 @@ aws ec2 authorize-security-group-ingress --group-id &quot;$DB_SG&quot; \
   --protocol tcp --port 5432 --source-group &quot;$APP_SG&quot;
 </code></pre>
 <div class="shot-todo"><strong>TODO</strong> · Quy tắc inbound của security group ứng dụng và database<br><code>static/images/5-workshop/03-security-groups.png</code></div>
+<p><strong>Kết quả mong đợi.</strong> Group ứng dụng mở cổng 80 và 443. Group database mở cổng 5432, chỉ cho group ứng dụng. Cả hai đều không mở cổng 22.</p>
 
 
 
@@ -1241,22 +1223,6 @@ aws ec2 authorize-security-group-ingress --group-id &quot;$DB_SG&quot; \
                     
                     
 
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
                         
             

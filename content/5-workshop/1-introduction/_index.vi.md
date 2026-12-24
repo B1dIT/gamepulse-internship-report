@@ -35,6 +35,17 @@ graph TB
 | AWS Systems Manager | Mở shell, chạy lệnh và lưu cấu hình mà không cần mở SSH |
 | AWS STS | Cấp thông tin xác thực có thời hạn |
 
+## Liên hệ với hệ thống GamePulse thật
+
+| Hệ thống thật | Workshop này |
+|---|---|
+| Region Sydney, EC2 `t3.small` chạy Docker Compose | Region Sydney, EC2 `t3.micro`, không cài ứng dụng |
+| RDS PostgreSQL 18, `db.t4g.micro`, Single-AZ | Subnet riêng tư và security group sẵn sàng cho database |
+| Dùng Session Manager để bật pipeline | Dùng Session Manager để mở shell |
+| Pipeline dùng instance role | Kiểm tra instance role bằng STS |
+
+Phần ghi **Trong GamePulse** kể lại việc đã làm trên hệ thống thật. Các bước còn lại thuộc môi trường thực hành.
+
 ## Những gì sẽ dựng
 
 - Một VPC có một subnet công khai và hai subnet riêng tư

@@ -10,17 +10,23 @@ title: "Internship Report"
 
 <div class="student-info">
 
-**Full name:** TODO
+**Full name:** Khổng Quang Hưng
 
-**University:** TODO
+**Phone number:** 0359318661
 
-**Major / class:** TODO
+**Email:** B1dgenz@gmail.com
 
-**Internship company:** TODO
+**University:** FPT Greenwich
 
-**Internship position:** TODO
+**Major:** Information Technology
 
-**Internship period:** TODO
+**Class:** CO1205
+
+**Internship company:** Amazon Web Services Viet Nam Company Limited
+
+**Internship position:** Workforce Bootcamp - First Cloud AI Journey
+
+**Internship period:** 17 October 2026 – 1 January 2027
 
 </div>
 

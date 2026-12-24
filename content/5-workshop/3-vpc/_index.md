@@ -4,7 +4,13 @@ weight: 3
 pre: "<b>5.3.</b> "
 ---
 
+A VPC is a private network inside AWS. Here it separates the application, which the public can reach, from the database, which it cannot.
+
 ## 1. Create the VPC
+
+**Purpose.** Gives the workshop its own network, apart from other resources.
+
+**Steps.** Create the VPC and turn on DNS hostnames.
 
 ```bash
 save VPC_ID "$(aws ec2 create-vpc --cidr-block "$VPC_CIDR" \
@@ -14,9 +20,13 @@ save VPC_ID "$(aws ec2 create-vpc --cidr-block "$VPC_CIDR" \
 aws ec2 modify-vpc-attribute --vpc-id "$VPC_ID" --enable-dns-hostnames Value=true
 ```
 
+**Expected result.** `echo "$VPC_ID"` prints an ID that starts with `vpc-`.
+
 ## 2. Create the subnets
 
-The two private subnets are in different Availability Zones because an RDS subnet group needs at least two.
+**Purpose.** The application goes in the public subnet. The two private subnets are in different Availability Zones because an RDS subnet group needs at least two.
+
+**Steps.** Create one public and two private subnets.
 
 ```bash
 read -r AZ_A AZ_B <<< "$(aws ec2 describe-availability-zones \
@@ -34,9 +44,13 @@ save PRIVATE_SUBNET_A "$(make_subnet "$PRIVATE_A_CIDR" "$AZ_A" private-a)"
 save PRIVATE_SUBNET_B "$(make_subnet "$PRIVATE_B_CIDR" "$AZ_B" private-b)"
 ```
 
+**Expected result.** Three subnets exist: `public-a`, `private-a` and `private-b`.
+
 ## 3. Add routing
 
-Only the public route table gets a route to the internet gateway. The private route table keeps just the local VPC route.
+**Purpose.** Only the public subnet should have a path to the internet.
+
+**Steps.** Create an internet gateway and two route tables. Only the public one gets a default route.
 
 ```bash
 save IGW_ID "$(aws ec2 create-internet-gateway \
@@ -61,9 +75,13 @@ aws ec2 associate-route-table --route-table-id "$PRIVATE_RT" --subnet-id "$PRIVA
 
 {{< screenshot src="5-workshop/02-vpc-resource-map.png" caption="VPC resource map with subnets and route tables" >}}
 
+**Expected result.** The public route table has a default route. The private one keeps only the local VPC route.
+
 ## 4. Create the security groups
 
-The application accepts web traffic. The database accepts PostgreSQL traffic only from the application's security group. Neither group opens port 22.
+**Purpose.** The application accepts web traffic. The database accepts PostgreSQL traffic only from the application.
+
+**Steps.** Create both groups and their inbound rules.
 
 ```bash
 save APP_SG "$(aws ec2 create-security-group --vpc-id "$VPC_ID" \
@@ -83,3 +101,5 @@ aws ec2 authorize-security-group-ingress --group-id "$DB_SG" \
 ```
 
 {{< screenshot src="5-workshop/03-security-groups.png" caption="Inbound rules of the application and database security groups" >}}
+
+**Expected result.** The application group opens ports 80 and 443. The database group opens port 5432 to the application group only. Port 22 is closed in both.

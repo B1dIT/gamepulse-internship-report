@@ -6,9 +6,9 @@ pre: "<b>7.</b> "
 
 ## Chia sẻ
 
-- **Điều hữu ích nhất tôi học được:** TODO
-- **Phần khó nhất và cách tôi xử lý:** TODO
-- **Điều tôi sẽ làm khác đi:** TODO
+- **Điều hữu ích nhất em học được:** TODO
+- **Phần khó nhất và cách em xử lý:** TODO
+- **Điều em sẽ làm khác đi:** TODO
 
 ## Góp ý
 

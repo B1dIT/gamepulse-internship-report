@@ -35,6 +35,17 @@ graph TB
 | AWS Systems Manager | Opens shells, runs commands and stores configuration without inbound SSH |
 | AWS STS | Issues credentials that expire |
 
+## How this relates to the real GamePulse system
+
+| Real system | This workshop |
+|---|---|
+| Sydney region, EC2 `t3.small` with Docker Compose | Sydney region, EC2 `t3.micro` without the application |
+| RDS PostgreSQL 18, `db.t4g.micro`, Single-AZ | Private subnets and a security group ready for a database |
+| Session Manager used to start the pipeline | Session Manager used to open a shell |
+| Pipeline uses the instance role | Instance role checked with STS |
+
+Notes marked **In GamePulse** describe what happened on the real system. All other steps belong to the practice environment.
+
 ## What you will build
 
 - One VPC with a public subnet and two private subnets
