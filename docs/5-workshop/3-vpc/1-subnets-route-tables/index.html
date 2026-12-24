@@ -1390,15 +1390,16 @@
 
 
 	<p>A subnet is public when its route table sends internet traffic to an internet gateway. Without that route, it is private.</p>
+<p>GamePulse uses the default VPC that the AWS account already had, with the range <code>172.31.0.0/16</code>. The team did not create a new VPC.</p>
 <h2 id="1-read-the-resource-map">1. Read the resource map</h2>
 <p><strong>Purpose.</strong> Shows at a glance how subnets, route tables and gateways are connected.</p>
 <p><strong>Steps.</strong></p>
 <ol>
-<li>Open <strong>VPC</strong>, then <strong>Your VPCs</strong>, and select the GamePulse VPC.</li>
+<li>Open <strong>VPC</strong>, then <strong>Your VPCs</strong>, and select the default VPC that GamePulse uses.</li>
 <li>Open the <strong>Resource map</strong> tab.</li>
 <li>Follow the line from each subnet to its route table and gateway.</li>
 </ol>
-<div class="shot-todo"><strong>TODO</strong> · VPC resource map with subnets and route tables<br>Needed: the Resource map tab of the GamePulse VPC, showing subnets, route tables and gateways. Hide IDs.<br><code>static/images/5-workshop/02-vpc-resource-map.png</code></div>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/02-vpc-resource-map.png" alt="VPC resource map: six subnets in three zones, two route tables (one is RDS-Pvt-rt) and one internet gateway, linked to the other route table"><figcaption>VPC resource map: six subnets in three zones, two route tables (one is RDS-Pvt-rt) and one internet gateway, linked to the other route table</figcaption></figure>
 <p><strong>Expected result.</strong> By design, the subnet of the EC2 instance leads to an internet gateway and the database subnets do not.</p>
 <h2 id="2-check-the-routes">2. Check the routes</h2>
 <p><strong>Purpose.</strong> The route table is what makes a subnet public, whatever its name says.</p>
@@ -1408,6 +1409,7 @@
 <li>In the <strong>Routes</strong> tab, look for the destination <code>0.0.0.0/0</code>.</li>
 <li>In the <strong>Subnet associations</strong> tab, see which subnets use the table.</li>
 </ol>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/route-table-public.png" alt="Routes of the public route table: 0.0.0.0/0 to an internet gateway and 172.31.0.0/16 to local, both Active. Taken before the S3 gateway endpoint was associated with this table, so the pl-… to vpce-… route is not shown"><figcaption>Routes of the public route table: 0.0.0.0/0 to an internet gateway and 172.31.0.0/16 to local, both Active. Taken before the S3 gateway endpoint was associated with this table, so the pl-… to vpce-… route is not shown</figcaption></figure>
 <p><strong>Expected result.</strong> Only the public route table has this route, and its target is an internet gateway.</p>
 <h2 id="why-there-is-no-nat-gateway">Why there is no NAT gateway</h2>
 <p>A NAT gateway lets private servers call the internet, and it is charged by the hour. In GamePulse only the EC2 instance calls the internet, and it is in the public subnet. The database does not need to. Leaving out the NAT gateway saves money without losing a function.</p>

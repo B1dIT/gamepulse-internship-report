@@ -14,26 +14,35 @@ graph TB
   ADMIN[Administrator] --> SSM[Session Manager]
   SSM --> PIPE
   STS[AWS STS] -->|temporary credentials| PIPE
-  subgraph PUB["Public subnet: EC2 t3.small, Docker Compose"]
-    CADDY[Caddy] --> SVC["catalog, analytics, admin"]
-    PIPE["pipeline, dbt"]
-  end
-  subgraph PRI["Private subnets"]
-    RDS[(RDS PostgreSQL 18)]
+  subgraph VPC["Default VPC, 172.31.0.0/16"]
+    subgraph PUB["Public subnet: EC2 t3.small, Docker Compose"]
+      CADDY[Caddy] --> SVC["catalog, analytics, admin"]
+      PIPE["pipeline, dbt (image built on EC2)"]
+    end
+    subgraph PRI["Private subnets"]
+      RDS[(RDS PostgreSQL 18)]
+    end
+    S3GW[S3 gateway endpoint]
   end
   SVC --> RDS
   PIPE --> RDS
+  PIPE -->|raw responses| S3GW --> S3[(Amazon S3)]
+  ATH[Amazon Athena] -->|reads files| S3
+  ATH -->|table metadata| GLUE[AWS Glue Data Catalog]
+  CW[Amazon CloudWatch] -->|alarm| SNS[Amazon SNS]
+  BUD[AWS Budgets]
 {{< /mermaid >}}
 
 | Part | In GamePulse |
 |---|---|
 | Region | Sydney, `ap-southeast-2` |
+| Network | The default VPC already in the account, `172.31.0.0/16`; the team did not create a new VPC |
 | Server | One EC2 `t3.small` running Docker Compose |
 | Database | RDS PostgreSQL 18, `db.t4g.micro`, Single-AZ |
 | Entry point | DuckDNS domain name, HTTPS through Caddy |
 | NAT gateway | None |
 
-The diagram shows the network as designed. **TODO:** confirm the subnets with the screenshots in section 5.3.
+The diagram follows the team's architecture. Section 5.3 shows the subnets, route tables, security groups and S3 gateway endpoint in the AWS Console.
 
 ## Services in this workshop
 

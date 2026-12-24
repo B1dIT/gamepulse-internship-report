@@ -32,11 +32,11 @@ The server needs three things: the agent, an instance role with the right policy
 2. Built the pipeline image on the server.
 3. Started the pipeline.
 
-Player counts arrived again at 00:05. CloudShell was not available because our account was still being verified, so having a shell in the browser mattered even more.
+The first player collection started at 00:05 and finished at 00:08. CloudShell was not available because our account was still being verified, so having a shell in the browser mattered even more.
 
 ## Keeping secrets
 
-Systems Manager also has Parameter Store, which keeps values encrypted. GamePulse is only partly there. The pipeline still reads its keys from a file on the server, and Parameter Store is where the values are kept encrypted. The next improvement is to read them from there directly.
+Systems Manager also has Parameter Store, which keeps values encrypted. GamePulse has only started. Parameter Store holds two values so far, and none of them is an API key. The pipeline reads its keys from a file on the server. Moving the keys to Parameter Store is the next improvement.
 
 ## What I take from this
 

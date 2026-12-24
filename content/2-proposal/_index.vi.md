@@ -61,7 +61,7 @@ graph TB
 graph TB
   subgraph SERVER["EC2 t3.small, Docker Compose"]
     CADDY[Caddy gateway] --> SVC["catalog, analytics, admin"]
-    PIPE["pipeline, dbt"]
+    PIPE["pipeline, dbt (image build trên EC2)"]
   end
   U[Người dùng web] --> CADDY
   ADMIN[Quản trị viên] --> SSM[Session Manager]
@@ -70,18 +70,24 @@ graph TB
   API["Steam, IsThereAnyDeal"] --> PIPE
   SVC --> RDS[(RDS PostgreSQL 18)]
   PIPE --> RDS
+  PIPE -->|phản hồi gốc| S3GW[S3 gateway endpoint] --> S3[(Amazon S3)]
+  ATH[Amazon Athena] -->|đọc file| S3
+  ATH -->|metadata của bảng| GLUE[AWS Glue Data Catalog]
+  CW[Amazon CloudWatch] -->|cảnh báo| SNS[Amazon SNS]
+  BUD[AWS Budgets]
 {{< /mermaid >}}
 
-- **EC2 `t3.small`** chạy các container của ứng dụng bằng Docker Compose.
-- **RDS PostgreSQL 18, `db.t4g.micro`, Single-AZ** lưu dữ liệu. Theo thiết kế, database không mở ra internet và chỉ nhận kết nối từ security group của ứng dụng.
+- **EC2 `t3.small`** chạy các container của ứng dụng bằng Docker Compose. Máy nằm trong VPC mặc định (`172.31.0.0/16`); nhóm dùng VPC có sẵn, không tạo mới. Em build image pipeline trên chính máy này.
+- **RDS PostgreSQL 18, `db.t4g.micro`, Single-AZ** lưu dữ liệu. Database đặt **Publicly accessible: No**. Security group của nó có một quy tắc inbound, PostgreSQL cổng 5432; ảnh không cho thấy nguồn.
 - **Caddy** phục vụ trang web qua HTTPS với tên miền DuckDNS.
 - **Không dùng NAT gateway**, vì chỉ máy EC2 cần gọi ra internet.
 - **Session Manager** cho quản trị viên mở shell mà không cần SSH key.
 - **AWS STS** cấp quyền tạm thời cho instance role, nên pipeline không cần AWS access key.
+- **Kiến trúc của nhóm còn có:** S3 gateway endpoint, Amazon Athena cùng AWS Glue Data Catalog để truy vấn file trong S3, cảnh báo Amazon CloudWatch gửi qua Amazon SNS, và AWS Budgets.
 
-Production được cấu hình lưu phản hồi gốc vào Amazon S3 (`RAW_STORAGE=s3`). **TODO:** xác nhận bằng ảnh rằng file đã có ở đó.
+Production được cấu hình lưu phản hồi gốc vào Amazon S3 (`RAW_STORAGE=s3`). Ảnh cho thấy các thư mục `source=…` trong bucket.
 
-{{< screenshot src="2-proposal/s3-raw-data.png" caption="Dữ liệu gốc trong Amazon S3" need="Ảnh cần có: thư mục dữ liệu gốc trong bucket S3, thấy file và giờ tải lên. Che tên bucket và Account ID." >}}
+{{< screenshot src="2-proposal/s3-raw-data.png" caption="Các thư mục source=itad/, source=steam_reviews/, source=steam_store/ và source=steam_web_api/ trong bucket S3" need="Ảnh cần có: thư mục dữ liệu gốc trong bucket S3, thấy file và giờ tải lên. Che tên bucket và Account ID." >}}
 
 **Đánh đổi chính.** Các service dùng chung một database ở chế độ chỉ đọc. Toàn bộ dữ liệu do một pipeline tạo ra, nên ở quy mô này việc tách database làm tăng công sức mà không có lợi ích rõ ràng.
 
@@ -96,12 +102,12 @@ Production được cấu hình lưu phản hồi gốc vào Amazon S3 (`RAW_STO
 
 ### Phần của em: AWS
 
-- **VPC:** subnet công khai và riêng tư, bảng định tuyến và security group. **TODO:** bổ sung minh chứng từ tài khoản AWS của dự án.
+- **VPC:** GamePulse dùng VPC mặc định (`172.31.0.0/16`); nhóm không tạo VPC mới. Em đã kiểm tra subnet, bảng định tuyến và security group, và chiều ngày 24/12/2026 em gắn S3 gateway endpoint vào bảng định tuyến công khai. Ảnh nằm ở [Workshop 5.3]({{< relref "/5-workshop/3-vpc" >}}).
 - **Systems Manager:** ngày 24/12/2026, em mở shell trên máy EC2 bằng Session Manager, build image pipeline và bật pipeline.
 - **STS:** pipeline dùng quyền tạm thời của instance role. Không lưu AWS access key nào cho pipeline.
-- **Quyền trong database:** ban đầu dbt báo lỗi `must be owner of view`, vì 11 view khôi phục từ dump thuộc user `postgres`. Em chuyển chúng sang `pipeline`, và dbt chạy thành công từ 02:20 cùng ngày.
+- **Quyền trong database:** ban đầu dbt báo lỗi `must be owner of view`, vì 11 view khôi phục từ dump thuộc user `postgres`. Em chuyển chúng sang `pipeline`, và dbt chạy thành công từ 02:20 cùng ngày, giờ Việt Nam (19:20 UTC ngày 23/12).
 
-Pipeline đọc API key từ file `.env.prod` trên máy chủ. Parameter Store là nơi lưu các giá trị này ở dạng mã hoá.
+Pipeline đọc API key từ file `.env.prod` trên máy chủ. Parameter Store hiện mới có `AWS_REGION` và `SECRET_TEST`; API key chưa được lưu ở đó.
 
 Phần [workshop]({{< relref "/5-workshop" >}}) hướng dẫn từng bước các chủ đề này.
 
@@ -158,18 +164,19 @@ Nguyên tắc của nhóm là chỉ dùng trong phạm vi AWS credit. Dự kiế
 | API nguồn giới hạn hoặc chặn yêu cầu | Dữ liệu trễ hoặc thiếu | Giới hạn tốc độ theo nguồn, thử lại, chỉ chạy một bộ lập lịch |
 | Nguồn đổi định dạng phản hồi | Nạp lỗi hoặc sai giá trị | Giữ phản hồi gốc; kiểm tra kết quả bằng dbt |
 | Chưa đủ lịch sử cho chỉ số xu hướng | Ban đầu chưa có số liệu tăng trưởng | Báo "chưa đủ dữ liệu" đến khi đủ số ngày |
-| Lộ thông tin xác thực | Truy cập trái phép | Dùng thông tin xác thực tạm thời, Parameter Store, không để bí mật trong Git |
-| Database truy cập được từ internet | Mất hoặc bị đánh cắp dữ liệu | Subnet riêng tư và security group chỉ cho phép ứng dụng |
+| Lộ thông tin xác thực | Truy cập trái phép | Dùng thông tin xác thực tạm thời, không để bí mật trong Git; chuyển API key sang Parameter Store là hướng cải thiện |
+| Database truy cập được từ internet | Mất hoặc bị đánh cắp dữ liệu | Subnet riêng tư, Publicly accessible là No, security group giới hạn cổng 5432 |
 | Chi phí vượt credit | Phải dừng dịch vụ | Cảnh báo ngân sách và xoá tài nguyên không dùng |
 | Phiên bản client và server PostgreSQL khác nhau | Bước dump hằng ngày bị lỗi | Dùng client khớp phiên bản với RDS |
 | Đối tượng khôi phục từ dump thuộc sai user database | dbt không thay được view | Sau mỗi lần khôi phục, kiểm tra chủ sở hữu của cả bảng và view |
 
 ### Hạn chế hiện tại
 
-- **Thiếu dữ liệu người chơi.** Không có dữ liệu từ 17:08 ngày 18/12 đến 00:05 ngày 24/12/2026 (giờ Việt Nam). Steam chỉ trả về số người chơi hiện tại, nên không lấy bù được.
+- **Thiếu dữ liệu người chơi.** Không có dữ liệu từ 17:08 ngày 18/12 đến lượt lấy đầu tiên ngày 24/12/2026, bắt đầu lúc 00:05 và hoàn tất lúc 00:08 (giờ Việt Nam). Steam chỉ trả về số người chơi hiện tại, nên không lấy bù được.
 - **Nguồn chưa thu thập.** IGDB và SteamSpy chưa có dữ liệu.
 - **Chỉ số tăng trưởng 7 ngày cần 14 ngày dữ liệu.** Tính từ lúc chạy lại ngày 24/12, đủ 14 ngày liên tục là 07/01/2027, sau khi kỳ thực tập kết thúc. Công thức chỉ xét thời gian từ lần ghi đầu tiên, nên con số có thể hiện ra từ 31/12. Khi đó nó so với một tuần thiếu phần lớn dữ liệu, nên chưa đáng tin.
-- **API key nằm trong file.** Pipeline đọc key từ `.env.prod` trên máy chủ, chưa đọc thẳng từ Parameter Store.
+- **API key nằm trong file.** Pipeline đọc key từ `.env.prod` trên máy chủ. Key chưa có trong Parameter Store.
+- **Nhãn môi trường sai.** Đầu trang web hiện Development, dù web chạy trên máy chủ production.
 - **Bước dump hằng ngày bị lỗi.** Ngày 24/12, bước cuối `dump_core_marts` không chạy được. Nguyên nhân chưa được xác nhận. Một khả năng là image pipeline cài `pg_dump` 16, còn server chạy PostgreSQL 18. Lỗi này không ảnh hưởng web.
 - **Ngân sách là ước tính.** Em chưa đối chiếu với hoá đơn thật.
 
@@ -177,11 +184,11 @@ Nguyên tắc của nhóm là chỉ dùng trong phạm vi AWS credit. Dự kiế
 
 | Kết quả kỳ vọng | Minh chứng đến hiện tại |
 |---|---|
-| Theo dõi 1.000 game | Lấy số người chơi mỗi giờ trên AWS từ 00:05 ngày 24/12 |
+| Theo dõi 1.000 game | Lấy số người chơi mỗi giờ trên AWS từ ngày 24/12; lượt đầu tiên bắt đầu lúc 00:05 và hoàn tất lúc 00:08 |
 | Dữ liệu tin cậy, có kiểm thử | Lần chạy hằng ngày đầu tiên trên AWS, ngày 24/12: dbt thành công 151/151 |
 | Lịch sử giá | 995/1.000 game có giá hiện tại trong bản dump ngày 18/12 |
 | API phân tích | Đã xây và kiểm tra 7 endpoint trên máy cá nhân |
-| Triển khai AWS an toàn | Đã dùng Session Manager và quyền tạm thời; minh chứng phần mạng TODO |
+| Triển khai AWS an toàn | Đã dùng Session Manager và quyền tạm thời; RDS không mở công khai; S3 gateway endpoint ở trạng thái Available |
 | Chỉ số xu hướng | Chưa có: cần 14 ngày dữ liệu |
 
 **Giá trị lâu dài.** Lịch sử số người chơi càng dài càng hữu ích, và cấu trúc hiện tại có thể nhận thêm nguồn và khu vực mới.

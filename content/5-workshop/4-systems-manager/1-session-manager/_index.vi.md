@@ -16,8 +16,6 @@ Agent trên máy chủ tự kết nối ra AWS qua HTTPS. Vì kết nối bắt 
 2. Kiểm tra role có policy `AmazonSSMManagedInstanceCore`.
 3. Trong **Systems Manager**, mở **Fleet Manager** và tìm máy chủ.
 
-{{< screenshot src="5-workshop/04-managed-node.png" caption="Máy chủ trong Fleet Manager" optional="true" need="Ảnh cần có: Fleet Manager, thấy ping status. Che ID máy và địa chỉ IP." >}}
-
 **Kết quả mong đợi.** Máy chủ có trong danh sách và ping status là **Online**.
 
 ## 2. Mở phiên làm việc
@@ -29,8 +27,6 @@ Agent trên máy chủ tự kết nối ra AWS qua HTTPS. Vì kết nối bắt 
 1. Trong **EC2**, chọn máy chủ rồi chọn **Connect**.
 2. Mở tab **Session Manager**, chọn **Connect**.
 3. Chạy `whoami`.
-
-{{< screenshot src="5-workshop/05-session-manager.png" caption="Shell Session Manager trên máy chủ" need="Ảnh cần có: shell Session Manager sau khi chạy whoami. Che ID máy và tên tài khoản." >}}
 
 **Kết quả mong đợi.** Shell mở ra trên trình duyệt và `whoami` in ra `ssm-user`.
 

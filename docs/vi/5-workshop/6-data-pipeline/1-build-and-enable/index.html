@@ -1420,7 +1420,7 @@
 <pre><code class="language-bash">docker compose -f docker-compose.prod.yml --env-file .env.prod ps pipeline
 docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 50 pipeline
 </code></pre>
-<div class="shot-todo"><strong>TODO</strong> · Trạng thái và log của pipeline trên máy chủ<br>Ảnh cần có: trạng thái container pipeline hoặc log lượt lấy số người chơi đầu tiên, có giờ. Che key và địa chỉ.<br><code>static/images/5-workshop/pipeline-running.png</code></div>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/pipeline-running.png" alt="Log container pipeline, giờ UTC (giờ Việt Nam là UTC&#43;7), ngày 24/12/2026 từ 02:08 đến 09:08 UTC, tức 09:08 đến 16:08 giờ Việt Nam: các lượt ingest_players_hourly (1.000 bản ghi) và transform_hourly (110 bản ghi) mỗi giờ, đều success"><figcaption>Log container pipeline, giờ UTC (giờ Việt Nam là UTC&#43;7), ngày 24/12/2026 từ 02:08 đến 09:08 UTC, tức 09:08 đến 16:08 giờ Việt Nam: các lượt ingest_players_hourly (1.000 bản ghi) và transform_hourly (110 bản ghi) mỗi giờ, đều success</figcaption></figure>
 <p><strong>Kết quả mong đợi.</strong> Trạng thái là <strong>Up</strong> và log có một lượt lấy số người chơi.</p>
 <h2 id="diễn-biến-ngày-24122026">Diễn biến ngày 24/12/2026</h2>
 <table>
@@ -1437,7 +1437,11 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 50 pi
 			</tr>
 			<tr>
 					<td>00:05</td>
-					<td>Số người chơi bắt đầu về lại</td>
+					<td>Lượt lấy số người chơi đầu tiên bắt đầu</td>
+			</tr>
+			<tr>
+					<td>00:08</td>
+					<td>Lượt lấy số người chơi đầu tiên hoàn tất</td>
 			</tr>
 			<tr>
 					<td>02:20</td>
@@ -1487,7 +1491,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 50 pi
 	</tbody>
 </table>
 <p>Chưa rõ vì sao bước dump lỗi, và web không bị ảnh hưởng. Một khả năng là lệch phiên bản: image của dự án cài <code>pg_dump</code> 16, bản này từ chối dump server PostgreSQL 18. <strong>TODO:</strong> xác nhận trong log.</p>
-<p>Dữ liệu người chơi từ 17:08 ngày 18/12 đến 00:05 ngày 24/12 bị thiếu. Steam chỉ cho biết số người chơi hiện tại, nên không lấy bù được.</p>
+<p>Dữ liệu người chơi từ 17:08 ngày 18/12 đến lượt lấy đầu tiên ngày 24/12 (bắt đầu 00:05, hoàn tất 00:08) bị thiếu. Steam chỉ cho biết số người chơi hiện tại, nên không lấy bù được.</p>
 
 
 

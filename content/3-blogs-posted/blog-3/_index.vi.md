@@ -37,7 +37,7 @@ Một lệnh là đủ để xem danh tính đang dùng:
 aws sts get-caller-identity --query Arn --output text
 ```
 
-Trên máy chủ có role, câu trả lời chứa `assumed-role`. Câu trả lời cũng chứa Account ID, nên phải che trước khi chia sẻ ảnh. [Workshop 5.5]({{< relref "/5-workshop/5-sts" >}}) có hướng dẫn.
+Trên máy chủ có role, câu trả lời chứa `assumed-role`. Câu trả lời cũng chứa Account ID, nên phải che trước khi chia sẻ ảnh. Trên máy chủ GamePulse, em gọi cùng hàm này bằng boto3 trong container pipeline; [Workshop 5.5]({{< relref "/5-workshop/5-sts" >}}) có hướng dẫn.
 
 ## Điều STS không giải quyết được
 

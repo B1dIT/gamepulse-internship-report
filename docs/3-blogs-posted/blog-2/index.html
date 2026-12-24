@@ -1427,9 +1427,9 @@
 <li>Built the pipeline image on the server.</li>
 <li>Started the pipeline.</li>
 </ol>
-<p>Player counts arrived again at 00:05. CloudShell was not available because our account was still being verified, so having a shell in the browser mattered even more.</p>
+<p>The first player collection started at 00:05 and finished at 00:08. CloudShell was not available because our account was still being verified, so having a shell in the browser mattered even more.</p>
 <h2 id="keeping-secrets">Keeping secrets</h2>
-<p>Systems Manager also has Parameter Store, which keeps values encrypted. GamePulse is only partly there. The pipeline still reads its keys from a file on the server, and Parameter Store is where the values are kept encrypted. The next improvement is to read them from there directly.</p>
+<p>Systems Manager also has Parameter Store, which keeps values encrypted. GamePulse has only started. Parameter Store holds two values so far, and none of them is an API key. The pipeline reads its keys from a file on the server. Moving the keys to Parameter Store is the next improvement.</p>
 <h2 id="what-i-take-from-this">What I take from this</h2>
 <p>Session Manager solved access, but it did not tell anyone that the data had stopped. The gap from 18 to 24 December cannot be filled, because Steam gives only the current player count. A good door is not a replacement for an alarm.</p>
 

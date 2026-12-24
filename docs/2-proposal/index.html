@@ -1472,7 +1472,7 @@ graph TB
 graph TB
   subgraph SERVER["EC2 t3.small, Docker Compose"]
     CADDY[Caddy gateway] --> SVC["catalog, analytics, admin"]
-    PIPE["pipeline, dbt"]
+    PIPE["pipeline, dbt (image built on EC2)"]
   end
   U[Web users] --> CADDY
   ADMIN[Administrator] --> SSM[Session Manager]
@@ -1481,18 +1481,24 @@ graph TB
   API["Steam, IsThereAnyDeal"] --> PIPE
   SVC --> RDS[(RDS PostgreSQL 18)]
   PIPE --> RDS
+  PIPE -->|raw responses| S3GW[S3 gateway endpoint] --> S3[(Amazon S3)]
+  ATH[Amazon Athena] -->|reads files| S3
+  ATH -->|table metadata| GLUE[AWS Glue Data Catalog]
+  CW[Amazon CloudWatch] -->|alarm| SNS[Amazon SNS]
+  BUD[AWS Budgets]
 </div>
 
 <ul>
-<li><strong>EC2 <code>t3.small</code></strong> runs the application containers with Docker Compose.</li>
-<li><strong>RDS PostgreSQL 18, <code>db.t4g.micro</code>, Single-AZ</strong> holds the data. The design keeps it private and accepts connections only from the application&rsquo;s security group.</li>
+<li><strong>EC2 <code>t3.small</code></strong> runs the application containers with Docker Compose. It sits in the default VPC (<code>172.31.0.0/16</code>), which the team used instead of creating a new one. I built the pipeline image on this instance.</li>
+<li><strong>RDS PostgreSQL 18, <code>db.t4g.micro</code>, Single-AZ</strong> holds the data. It is set to <strong>Publicly accessible: No</strong>. Its security group has one inbound rule, PostgreSQL on port 5432; the screenshot does not show the source.</li>
 <li><strong>Caddy</strong> serves the website over HTTPS under a DuckDNS domain name.</li>
 <li><strong>No NAT gateway</strong> is used, because only the EC2 instance needs to call the internet.</li>
 <li><strong>Session Manager</strong> gives administrators a shell without an SSH key.</li>
 <li><strong>AWS STS</strong> supplies the temporary credentials of the instance role, so the pipeline has no AWS access key.</li>
+<li><strong>Also in the team&rsquo;s architecture:</strong> an S3 gateway endpoint, Amazon Athena with the AWS Glue Data Catalog over the files in S3, Amazon CloudWatch alarms sent through Amazon SNS, and AWS Budgets.</li>
 </ul>
-<p>Production is configured to store raw responses in Amazon S3 (<code>RAW_STORAGE=s3</code>). <strong>TODO:</strong> confirm with a screenshot that the files are there.</p>
-<div class="shot-todo"><strong>TODO</strong> · Raw data in Amazon S3<br>Needed: the raw data folder in the S3 bucket, showing files and upload times. Hide the bucket name and account ID.<br><code>static/images/2-proposal/s3-raw-data.png</code></div>
+<p>Production is configured to store raw responses in Amazon S3 (<code>RAW_STORAGE=s3</code>). The screenshot shows <code>source=…</code> folders in the bucket.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/2-proposal/s3-raw-data.png" alt="Folders source=itad/, source=steam_reviews/, source=steam_store/ and source=steam_web_api/ in the S3 bucket"><figcaption>Folders source=itad/, source=steam_reviews/, source=steam_store/ and source=steam_web_api/ in the S3 bucket</figcaption></figure>
 <p><strong>Key trade-off.</strong> The services share one database in read-only mode. A single pipeline produces all the data, so separate databases would add work without a clear benefit at this size.</p>
 <h2 id="4-technical-implementation">4. Technical Implementation</h2>
 <h3 id="my-part-data">My part: data</h3>
@@ -1504,12 +1510,12 @@ graph TB
 </ul>
 <h3 id="my-part-aws">My part: AWS</h3>
 <ul>
-<li><strong>VPC:</strong> public and private subnets, route tables and security groups. <strong>TODO:</strong> add evidence from the project&rsquo;s AWS account.</li>
+<li><strong>VPC:</strong> GamePulse uses the default VPC (<code>172.31.0.0/16</code>); the team did not create a new one. I checked its subnets, route tables and security groups, and on the afternoon of 24 December 2026 I associated the S3 gateway endpoint with the public route table. <a href="/gamepulse-internship-report/5-workshop/3-vpc/">Workshop 5.3</a> has the screenshots.</li>
 <li><strong>Systems Manager:</strong> on 24 December 2026 I opened a Session Manager shell on the EC2 instance, built the pipeline image and started the pipeline.</li>
 <li><strong>STS:</strong> the pipeline uses temporary credentials from the instance role. No AWS access key is stored for it.</li>
-<li><strong>Database permissions:</strong> dbt first failed with <code>must be owner of view</code>, because 11 restored views belonged to <code>postgres</code>. I moved them to <code>pipeline</code>, and dbt has succeeded since 02:20 the same day.</li>
+<li><strong>Database permissions:</strong> dbt first failed with <code>must be owner of view</code>, because 11 restored views belonged to <code>postgres</code>. I moved them to <code>pipeline</code>, and dbt has succeeded since 02:20 the same day, Vietnam time (19:20 UTC on 23 December).</li>
 </ul>
-<p>The pipeline reads its API keys from the <code>.env.prod</code> file on the server. Parameter Store is where the values are kept encrypted.</p>
+<p>The pipeline reads its API keys from the <code>.env.prod</code> file on the server. Parameter Store so far holds only <code>AWS_REGION</code> and <code>SECRET_TEST</code>; the API keys are not stored there yet.</p>
 <p>The <a href="/gamepulse-internship-report/5-workshop/">workshop</a> explains these topics step by step.</p>
 <h3 id="who-does-what-on-aws">Who does what on AWS</h3>
 <table>
@@ -1698,12 +1704,12 @@ graph TB
 			<tr>
 					<td>Credentials are exposed</td>
 					<td>Unauthorised access</td>
-					<td>Temporary credentials, Parameter Store, no secrets in Git</td>
+					<td>Temporary credentials, no secrets in Git; moving the API keys to Parameter Store is a planned improvement</td>
 			</tr>
 			<tr>
 					<td>The database is reachable from the internet</td>
 					<td>Data loss or theft</td>
-					<td>Private subnets and a security group limited to the application</td>
+					<td>Private subnets, Publicly accessible set to No, and a security group that limits port 5432</td>
 			</tr>
 			<tr>
 					<td>Costs exceed the credits</td>
@@ -1724,10 +1730,11 @@ graph TB
 </table>
 <h3 id="known-limitations">Known limitations</h3>
 <ul>
-<li><strong>Missing player data.</strong> There is no player data from 17:08 on 18 December to 00:05 on 24 December 2026 (Vietnam time). Steam reports only the current count, so this gap cannot be filled.</li>
+<li><strong>Missing player data.</strong> There is no player data from 17:08 on 18 December to the first collection on 24 December 2026, which started at 00:05 and finished at 00:08 (Vietnam time). Steam reports only the current count, so this gap cannot be filled.</li>
 <li><strong>Sources not collected yet.</strong> IGDB and SteamSpy have no data.</li>
 <li><strong>Seven-day growth needs 14 days of data.</strong> Counting from the restart on 24 December, 14 unbroken days end on 7 January 2027, after the internship. The formula checks only the time since the first snapshot, so a figure may appear from 31 December. It would then compare against a week that is mostly missing and should not be relied on.</li>
-<li><strong>API keys sit in a file.</strong> The pipeline reads them from <code>.env.prod</code> on the server, not directly from Parameter Store.</li>
+<li><strong>API keys sit in a file.</strong> The pipeline reads them from <code>.env.prod</code> on the server. They are not in Parameter Store yet.</li>
+<li><strong>Wrong environment label.</strong> The website header shows Development, although the site runs on the production server.</li>
 <li><strong>The daily dump fails.</strong> On 24 December the last step, <code>dump_core_marts</code>, failed. The cause is not confirmed. A likely one is that the pipeline image installs <code>pg_dump</code> 16 while the server runs PostgreSQL 18. The website is not affected.</li>
 <li><strong>The budget is an estimate.</strong> It has not been checked against a real bill.</li>
 </ul>
@@ -1742,7 +1749,7 @@ graph TB
 	<tbody>
 			<tr>
 					<td>1,000 games tracked</td>
-					<td>Hourly player counts on AWS since 00:05 on 24 Dec</td>
+					<td>Hourly player counts on AWS since 24 Dec; the first run started at 00:05 and finished at 00:08</td>
 			</tr>
 			<tr>
 					<td>Reliable, tested data</td>
@@ -1758,7 +1765,7 @@ graph TB
 			</tr>
 			<tr>
 					<td>Secure AWS deployment</td>
-					<td>Session Manager access and temporary credentials are in use; network evidence TODO</td>
+					<td>Session Manager access and temporary credentials are in use; RDS is not publicly accessible; the S3 gateway endpoint is Available</td>
 			</tr>
 			<tr>
 					<td>Trend metrics</td>

@@ -7,7 +7,7 @@ pre: "<b>5.4.2.</b> "
 Parameter Store keeps configuration values in AWS. A value of the type `SecureString` is encrypted.
 
 {{% notice note %}}
-**TODO:** confirm with a screenshot which parameters have been created for GamePulse. Until then, this page is only a guide.
+**In GamePulse.** There are two parameters so far: `/gamepulse/prod/AWS_REGION` (String) and `/gamepulse/prod/SECRET_TEST` (SecureString), last modified on 19 December 2026. The API keys are not stored in Parameter Store yet.
 {{% /notice %}}
 
 ## 1. Create a parameter
@@ -21,7 +21,7 @@ Parameter Store keeps configuration values in AWS. A value of the type `SecureSt
 3. Choose the type **SecureString**.
 4. Paste the value and create the parameter.
 
-{{< screenshot src="5-workshop/parameter-store.png" caption="Parameter list with names and types" need="Needed: the parameter list, showing names and the type SecureString, with no values." >}}
+{{< screenshot src="5-workshop/parameter-store.png" caption="Parameter Store: /gamepulse/prod/AWS_REGION (String) and /gamepulse/prod/SECRET_TEST (SecureString), modified on 19 Dec 2026" need="Needed: the parameter list, showing names and the type SecureString, with no values." >}}
 
 **Expected result.** The parameter is listed with the type `SecureString`. Its value stays hidden.
 
@@ -41,6 +41,6 @@ aws ssm get-parameters-by-path --region ap-southeast-2 \
 
 ## Current limit in GamePulse
 
-The pipeline still reads its keys from the `.env.prod` file on the server. Parameter Store is where the values are kept encrypted. This means a readable copy also exists on the server, so access to the server must stay restricted.
+The pipeline reads its API keys from the `.env.prod` file on the server. The keys are not in Parameter Store yet. The only readable copy is on the server, so access to the server must stay restricted.
 
-A better next step is to load the values from Parameter Store when the containers start, and to limit the instance role to the project's own path.
+A possible improvement is to store the keys in Parameter Store as `SecureString`, load them when the containers start, and limit the instance role to the project's own path.

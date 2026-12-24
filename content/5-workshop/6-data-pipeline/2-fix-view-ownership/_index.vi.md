@@ -12,6 +12,8 @@ Sau khi bật pipeline, việc lấy số người chơi chạy tốt nhưng dbt
 must be owner of view <view_name>
 ```
 
+{{< screenshot src="5-workshop/dbt-error.png" caption="Đọc run_results.json của dbt trong container pipeline: tám model lỗi must be owner of view, gồm bảy view staging và int_tracked_games" >}}
+
 ## Nguyên nhân
 
 - Database được khôi phục từ dump, và 11 view thuộc về user `postgres`.
@@ -38,7 +40,11 @@ WHERE schemaname IN ('staging', 'marts')
 ORDER BY 1, 2;
 ```
 
+{{< screenshot src="5-workshop/view-owner.png" caption="Truy vấn trong container pipeline: PostgreSQL 18.4; 10 view (v) trong staging và 1 view trong marts thuộc postgres, các bảng (r) thuộc pipeline; pipeline được tạo đối tượng trong raw, staging, core, marts và ops; catalog_ro, analytics_ro và admin_svc đọc được marts.game_summary" >}}
+
 **Kết quả mong đợi.** Mỗi view sai chủ sở hữu là một dòng. GamePulse có 11 dòng.
+
+Ảnh dùng truy vấn trên `pg_class`, nhóm theo schema, chủ sở hữu và loại đối tượng, thay cho truy vấn `pg_views` ở trên. Kết quả giống nhau: 11 view thuộc `postgres`, 10 view trong `staging` và 1 view trong `marts`.
 
 ## 2. Chuyển chủ sở hữu
 
@@ -73,9 +79,9 @@ Trên Amazon RDS, user quản trị không phải superuser đầy đủ. Nếu 
 
 **Thao tác.** Chờ lần chạy theo lịch tiếp theo rồi đọc log của pipeline.
 
-{{< screenshot src="5-workshop/dbt-success.png" caption="Kết quả dbt trong log của pipeline" need="Ảnh cần có: log pipeline có lần chạy dbt thành công và giờ chạy. Che endpoint RDS." >}}
+{{< screenshot src="5-workshop/pipeline-history.png" caption="Log pipeline, giờ UTC (giờ Việt Nam là UTC+7). Dòng đầu, ingest_players_hourly lúc 17:08 UTC ngày 23/12, tức 00:08 ngày 24/12 giờ Việt Nam. transform_hourly, flow chạy dbt, lỗi errors=8 lúc 17:20 và 18:20 ngày 23/12, rồi thành công từ 19:20 UTC, tức 02:20 ngày 24/12 giờ Việt Nam. Các bước hằng ngày từ 01:25 đến 01:48 UTC ngày 24/12 đều thành công, trừ dump_core_marts" >}}
 
-**Kết quả mong đợi.** dbt chạy xong và không còn lỗi. Trên GamePulse, dbt thành công từ 02:20 ngày 24/12.
+**Kết quả mong đợi.** dbt chạy xong và không còn lỗi. Trong GamePulse, dbt chạy trong flow `transform_hourly`. Lần thành công đầu tiên là 19:20 UTC ngày 23/12, tức 02:20 ngày 24/12 giờ Việt Nam.
 
 ## Cách phòng tránh
 

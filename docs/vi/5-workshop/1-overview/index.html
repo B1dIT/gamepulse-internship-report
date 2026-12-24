@@ -1392,15 +1392,23 @@ graph TB
   ADMIN[Quản trị viên] --> SSM[Session Manager]
   SSM --> PIPE
   STS[AWS STS] -->|quyền tạm thời| PIPE
-  subgraph PUB["Subnet công khai: EC2 t3.small, Docker Compose"]
-    CADDY[Caddy] --> SVC["catalog, analytics, admin"]
-    PIPE["pipeline, dbt"]
-  end
-  subgraph PRI["Subnet riêng tư"]
-    RDS[(RDS PostgreSQL 18)]
+  subgraph VPC["VPC mặc định, 172.31.0.0/16"]
+    subgraph PUB["Subnet công khai: EC2 t3.small, Docker Compose"]
+      CADDY[Caddy] --> SVC["catalog, analytics, admin"]
+      PIPE["pipeline, dbt (image build trên EC2)"]
+    end
+    subgraph PRI["Subnet riêng tư"]
+      RDS[(RDS PostgreSQL 18)]
+    end
+    S3GW[S3 gateway endpoint]
   end
   SVC --> RDS
   PIPE --> RDS
+  PIPE -->|phản hồi gốc| S3GW --> S3[(Amazon S3)]
+  ATH[Amazon Athena] -->|đọc file| S3
+  ATH -->|metadata của bảng| GLUE[AWS Glue Data Catalog]
+  CW[Amazon CloudWatch] -->|cảnh báo| SNS[Amazon SNS]
+  BUD[AWS Budgets]
 </div>
 
 <table>
@@ -1414,6 +1422,10 @@ graph TB
 			<tr>
 					<td>Region</td>
 					<td>Sydney, <code>ap-southeast-2</code></td>
+			</tr>
+			<tr>
+					<td>Mạng</td>
+					<td>VPC mặc định có sẵn trong tài khoản, <code>172.31.0.0/16</code>; nhóm không tạo VPC mới</td>
 			</tr>
 			<tr>
 					<td>Máy chủ</td>
@@ -1433,7 +1445,7 @@ graph TB
 			</tr>
 	</tbody>
 </table>
-<p>Sơ đồ thể hiện mạng theo thiết kế. <strong>TODO:</strong> xác nhận các subnet bằng ảnh ở phần 5.3.</p>
+<p>Sơ đồ vẽ theo kiến trúc của nhóm. Phần 5.3 có ảnh subnet, bảng định tuyến, security group và S3 gateway endpoint trên AWS Console.</p>
 <h2 id="các-dịch-vụ-trong-workshop">Các dịch vụ trong workshop</h2>
 <table>
 	<thead>

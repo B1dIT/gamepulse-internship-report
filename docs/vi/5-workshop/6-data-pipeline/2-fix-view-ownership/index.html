@@ -1397,6 +1397,7 @@
 <p>Sau khi bật pipeline, việc lấy số người chơi chạy tốt nhưng dbt báo lỗi:</p>
 <pre><code class="language-text">must be owner of view &lt;view_name&gt;
 </code></pre>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/dbt-error.png" alt="Đọc run_results.json của dbt trong container pipeline: tám model lỗi must be owner of view, gồm bảy view staging và int_tracked_games"><figcaption>Đọc run_results.json của dbt trong container pipeline: tám model lỗi must be owner of view, gồm bảy view staging và int_tracked_games</figcaption></figure>
 <h2 id="nguyên-nhân">Nguyên nhân</h2>
 <ul>
 <li>Database được khôi phục từ dump, và 11 view thuộc về user <code>postgres</code>.</li>
@@ -1415,7 +1416,9 @@ WHERE schemaname IN ('staging', 'marts')
   AND viewowner &lt;&gt; 'pipeline'
 ORDER BY 1, 2;
 </code></pre>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/view-owner.png" alt="Truy vấn trong container pipeline: PostgreSQL 18.4; 10 view (v) trong staging và 1 view trong marts thuộc postgres, các bảng (r) thuộc pipeline; pipeline được tạo đối tượng trong raw, staging, core, marts và ops; catalog_ro, analytics_ro và admin_svc đọc được marts.game_summary"><figcaption>Truy vấn trong container pipeline: PostgreSQL 18.4; 10 view (v) trong staging và 1 view trong marts thuộc postgres, các bảng (r) thuộc pipeline; pipeline được tạo đối tượng trong raw, staging, core, marts và ops; catalog_ro, analytics_ro và admin_svc đọc được marts.game_summary</figcaption></figure>
 <p><strong>Kết quả mong đợi.</strong> Mỗi view sai chủ sở hữu là một dòng. GamePulse có 11 dòng.</p>
+<p>Ảnh dùng truy vấn trên <code>pg_class</code>, nhóm theo schema, chủ sở hữu và loại đối tượng, thay cho truy vấn <code>pg_views</code> ở trên. Kết quả giống nhau: 11 view thuộc <code>postgres</code>, 10 view trong <code>staging</code> và 1 view trong <code>marts</code>.</p>
 <h2 id="2-chuyển-chủ-sở-hữu">2. Chuyển chủ sở hữu</h2>
 <p><strong>Mục đích.</strong> Để dbt thay được các view.</p>
 <p><strong>Thao tác.</strong> Chạy bằng user quản trị database. Lệnh nằm trong một transaction, nên hoặc đổi hết, hoặc không đổi view nào.</p>
@@ -1439,8 +1442,8 @@ COMMIT;
 <h2 id="3-kiểm-tra-lần-chạy-dbt-tiếp-theo">3. Kiểm tra lần chạy dbt tiếp theo</h2>
 <p><strong>Mục đích.</strong> Chỉ khi chạy thành công mới chắc là đã sửa xong.</p>
 <p><strong>Thao tác.</strong> Chờ lần chạy theo lịch tiếp theo rồi đọc log của pipeline.</p>
-<div class="shot-todo"><strong>TODO</strong> · Kết quả dbt trong log của pipeline<br>Ảnh cần có: log pipeline có lần chạy dbt thành công và giờ chạy. Che endpoint RDS.<br><code>static/images/5-workshop/dbt-success.png</code></div>
-<p><strong>Kết quả mong đợi.</strong> dbt chạy xong và không còn lỗi. Trên GamePulse, dbt thành công từ 02:20 ngày 24/12.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/pipeline-history.png" alt="Log pipeline, giờ UTC (giờ Việt Nam là UTC&#43;7). Dòng đầu, ingest_players_hourly lúc 17:08 UTC ngày 23/12, tức 00:08 ngày 24/12 giờ Việt Nam. transform_hourly, flow chạy dbt, lỗi errors=8 lúc 17:20 và 18:20 ngày 23/12, rồi thành công từ 19:20 UTC, tức 02:20 ngày 24/12 giờ Việt Nam. Các bước hằng ngày từ 01:25 đến 01:48 UTC ngày 24/12 đều thành công, trừ dump_core_marts"><figcaption>Log pipeline, giờ UTC (giờ Việt Nam là UTC&#43;7). Dòng đầu, ingest_players_hourly lúc 17:08 UTC ngày 23/12, tức 00:08 ngày 24/12 giờ Việt Nam. transform_hourly, flow chạy dbt, lỗi errors=8 lúc 17:20 và 18:20 ngày 23/12, rồi thành công từ 19:20 UTC, tức 02:20 ngày 24/12 giờ Việt Nam. Các bước hằng ngày từ 01:25 đến 01:48 UTC ngày 24/12 đều thành công, trừ dump_core_marts</figcaption></figure>
+<p><strong>Kết quả mong đợi.</strong> dbt chạy xong và không còn lỗi. Trong GamePulse, dbt chạy trong flow <code>transform_hourly</code>. Lần thành công đầu tiên là 19:20 UTC ngày 23/12, tức 02:20 ngày 24/12 giờ Việt Nam.</p>
 <h2 id="cách-phòng-tránh">Cách phòng tránh</h2>
 <p>Khôi phục bằng <code>pg_restore --no-owner --role=pipeline</code>, để mọi đối tượng thuộc về <code>pipeline</code> ngay từ đầu. Sau mỗi lần khôi phục, kiểm tra chủ sở hữu của cả view, không chỉ của bảng.</p>
 <p><em>Em đã thử hai đoạn SQL trên một database PostgreSQL 16 riêng, nơi dựng lại đúng lỗi này. Chúng minh hoạ cách làm, không phải bản chép lại lệnh đã chạy trên production.</em></p>

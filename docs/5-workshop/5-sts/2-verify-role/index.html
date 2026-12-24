@@ -1391,16 +1391,16 @@
 
 	<h2 id="1-ask-who-the-server-is">1. Ask who the server is</h2>
 <p><strong>Purpose.</strong> Confirms that the server uses the role and not a personal identity.</p>
-<p><strong>Steps.</strong> Run this in a Session Manager shell. It hides the account ID and the instance ID.</p>
-<pre><code class="language-bash">aws sts get-caller-identity --query Arn --output text \
-  | sed -E 's/[0-9]{12}/************/; s#/i-[0-9a-f]+#/&lt;INSTANCE_ID&gt;#'
+<p><strong>Steps.</strong> In a Session Manager shell, call STS with boto3 inside the pipeline container. The container uses the instance role, like the pipeline itself.</p>
+<pre><code class="language-bash">sudo docker exec project-gamepulse-pipeline-1 python -c &quot;import boto3; print(boto3.client('sts', region_name='ap-southeast-2').get_caller_identity()['Arn'])&quot;
 </code></pre>
-<div class="shot-todo"><strong>TODO</strong> · Identity reported by STS on the server<br>Needed: the output of get-caller-identity on the server, showing assumed-role. Hide the account ID and full ARN.<br><code>static/images/5-workshop/06-sts-assume-role.png</code></div>
+<p>The answer contains the account ID and the instance ID. Hide both before sharing it.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/06-sts-assume-role.png" alt="get_caller_identity through boto3 in the pipeline container prints an ARN with assumed-role/gamepulse-ec2-role"><figcaption>get_caller_identity through boto3 in the pipeline container prints an ARN with assumed-role/gamepulse-ec2-role</figcaption></figure>
 <p><strong>Expected result.</strong> The result contains <code>assumed-role/</code> followed by the name of the instance role.</p>
 <h2 id="2-try-something-outside-the-role">2. Try something outside the role</h2>
 <p><strong>Purpose.</strong> A good role allows only what the application needs.</p>
-<p><strong>Steps.</strong> List the networks, which the pipeline never has to do.</p>
-<pre><code class="language-bash">aws ec2 describe-vpcs --region ap-southeast-2 2&gt;&amp;1 | grep -o UnauthorizedOperation
+<p><strong>Steps.</strong> From the same container, list the networks, which the pipeline never has to do.</p>
+<pre><code class="language-bash">sudo docker exec project-gamepulse-pipeline-1 python -c &quot;import boto3; boto3.client('ec2', region_name='ap-southeast-2').describe_vpcs()&quot; 2&gt;&amp;1 | grep -o UnauthorizedOperation
 </code></pre>
 <p><strong>Expected result.</strong> <code>UnauthorizedOperation</code>. If the command prints nothing, the role has more permission than it needs.</p>
 <h2 id="sts-and-github">STS and GitHub</h2>

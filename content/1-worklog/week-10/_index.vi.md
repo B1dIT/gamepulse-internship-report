@@ -22,9 +22,9 @@ pre: "<b>1.10.</b> "
 
 ### Kết quả đạt được trong tuần 10:
 
-- Việc thu thập số người chơi chạy lại từ 00:05 ngày 24/12. Trước đó dữ liệu đứng yên từ 18/12 vì thiếu image pipeline và API key.
+- Việc thu thập số người chơi chạy lại ngày 24/12: lượt đầu tiên bắt đầu lúc 00:05 và hoàn tất lúc 00:08. Trước đó dữ liệu đứng yên từ 18/12 vì thiếu image pipeline và API key.
 - dbt chạy thành công từ 02:20 ngày 24/12.
 - Lần chạy hằng ngày đầu tiên lúc 08:00 ngày 24/12 đều thành công: cửa hàng 1.000, đánh giá 1.010, IsThereAnyDeal 1.005, dbt 151/151.
 - Bước cuối của lần chạy này, `dump_core_marts`, bị lỗi. Chưa rõ nguyên nhân, và web không bị ảnh hưởng.
 - Pipeline gọi AWS bằng quyền tạm thời của instance role, không lưu access key nào.
-- Dữ liệu người chơi từ 17:08 ngày 18/12 đến 00:05 ngày 24/12 bị thiếu và không lấy bù được.
+- Dữ liệu người chơi từ 17:08 ngày 18/12 đến lượt lấy đầu tiên ngày 24/12 (bắt đầu 00:05, hoàn tất 00:08) bị thiếu và không lấy bù được.

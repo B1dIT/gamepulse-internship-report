@@ -61,7 +61,7 @@ graph TB
 graph TB
   subgraph SERVER["EC2 t3.small, Docker Compose"]
     CADDY[Caddy gateway] --> SVC["catalog, analytics, admin"]
-    PIPE["pipeline, dbt"]
+    PIPE["pipeline, dbt (image built on EC2)"]
   end
   U[Web users] --> CADDY
   ADMIN[Administrator] --> SSM[Session Manager]
@@ -70,18 +70,24 @@ graph TB
   API["Steam, IsThereAnyDeal"] --> PIPE
   SVC --> RDS[(RDS PostgreSQL 18)]
   PIPE --> RDS
+  PIPE -->|raw responses| S3GW[S3 gateway endpoint] --> S3[(Amazon S3)]
+  ATH[Amazon Athena] -->|reads files| S3
+  ATH -->|table metadata| GLUE[AWS Glue Data Catalog]
+  CW[Amazon CloudWatch] -->|alarm| SNS[Amazon SNS]
+  BUD[AWS Budgets]
 {{< /mermaid >}}
 
-- **EC2 `t3.small`** runs the application containers with Docker Compose.
-- **RDS PostgreSQL 18, `db.t4g.micro`, Single-AZ** holds the data. The design keeps it private and accepts connections only from the application's security group.
+- **EC2 `t3.small`** runs the application containers with Docker Compose. It sits in the default VPC (`172.31.0.0/16`), which the team used instead of creating a new one. I built the pipeline image on this instance.
+- **RDS PostgreSQL 18, `db.t4g.micro`, Single-AZ** holds the data. It is set to **Publicly accessible: No**. Its security group has one inbound rule, PostgreSQL on port 5432; the screenshot does not show the source.
 - **Caddy** serves the website over HTTPS under a DuckDNS domain name.
 - **No NAT gateway** is used, because only the EC2 instance needs to call the internet.
 - **Session Manager** gives administrators a shell without an SSH key.
 - **AWS STS** supplies the temporary credentials of the instance role, so the pipeline has no AWS access key.
+- **Also in the team's architecture:** an S3 gateway endpoint, Amazon Athena with the AWS Glue Data Catalog over the files in S3, Amazon CloudWatch alarms sent through Amazon SNS, and AWS Budgets.
 
-Production is configured to store raw responses in Amazon S3 (`RAW_STORAGE=s3`). **TODO:** confirm with a screenshot that the files are there.
+Production is configured to store raw responses in Amazon S3 (`RAW_STORAGE=s3`). The screenshot shows `source=…` folders in the bucket.
 
-{{< screenshot src="2-proposal/s3-raw-data.png" caption="Raw data in Amazon S3" need="Needed: the raw data folder in the S3 bucket, showing files and upload times. Hide the bucket name and account ID." >}}
+{{< screenshot src="2-proposal/s3-raw-data.png" caption="Folders source=itad/, source=steam_reviews/, source=steam_store/ and source=steam_web_api/ in the S3 bucket" need="Needed: the raw data folder in the S3 bucket, showing files and upload times. Hide the bucket name and account ID." >}}
 
 **Key trade-off.** The services share one database in read-only mode. A single pipeline produces all the data, so separate databases would add work without a clear benefit at this size.
 
@@ -96,12 +102,12 @@ Production is configured to store raw responses in Amazon S3 (`RAW_STORAGE=s3`).
 
 ### My part: AWS
 
-- **VPC:** public and private subnets, route tables and security groups. **TODO:** add evidence from the project's AWS account.
+- **VPC:** GamePulse uses the default VPC (`172.31.0.0/16`); the team did not create a new one. I checked its subnets, route tables and security groups, and on the afternoon of 24 December 2026 I associated the S3 gateway endpoint with the public route table. [Workshop 5.3]({{< relref "/5-workshop/3-vpc" >}}) has the screenshots.
 - **Systems Manager:** on 24 December 2026 I opened a Session Manager shell on the EC2 instance, built the pipeline image and started the pipeline.
 - **STS:** the pipeline uses temporary credentials from the instance role. No AWS access key is stored for it.
-- **Database permissions:** dbt first failed with `must be owner of view`, because 11 restored views belonged to `postgres`. I moved them to `pipeline`, and dbt has succeeded since 02:20 the same day.
+- **Database permissions:** dbt first failed with `must be owner of view`, because 11 restored views belonged to `postgres`. I moved them to `pipeline`, and dbt has succeeded since 02:20 the same day, Vietnam time (19:20 UTC on 23 December).
 
-The pipeline reads its API keys from the `.env.prod` file on the server. Parameter Store is where the values are kept encrypted.
+The pipeline reads its API keys from the `.env.prod` file on the server. Parameter Store so far holds only `AWS_REGION` and `SECRET_TEST`; the API keys are not stored there yet.
 
 The [workshop]({{< relref "/5-workshop" >}}) explains these topics step by step.
 
@@ -158,18 +164,19 @@ The team's rule is to stay within AWS credits. AWS Budgets alerts are planned at
 | A source API limits or blocks requests | Late or incomplete data | Per-source rate limits, retries, and only one active scheduler |
 | A source changes its response format | Failed loads or wrong values | Raw responses are kept; dbt tests check the results |
 | Too little history for trend metrics | Growth figures are unavailable at first | Return "insufficient data" until enough days exist |
-| Credentials are exposed | Unauthorised access | Temporary credentials, Parameter Store, no secrets in Git |
-| The database is reachable from the internet | Data loss or theft | Private subnets and a security group limited to the application |
+| Credentials are exposed | Unauthorised access | Temporary credentials, no secrets in Git; moving the API keys to Parameter Store is a planned improvement |
+| The database is reachable from the internet | Data loss or theft | Private subnets, Publicly accessible set to No, and a security group that limits port 5432 |
 | Costs exceed the credits | Services must stop | Budget alerts and removal of unused resources |
 | PostgreSQL client and server versions differ | The daily dump fails | Match the client version to RDS |
 | Restored objects belong to the wrong database user | dbt cannot replace its views | Check the owner of both tables and views after every restore |
 
 ### Known limitations
 
-- **Missing player data.** There is no player data from 17:08 on 18 December to 00:05 on 24 December 2026 (Vietnam time). Steam reports only the current count, so this gap cannot be filled.
+- **Missing player data.** There is no player data from 17:08 on 18 December to the first collection on 24 December 2026, which started at 00:05 and finished at 00:08 (Vietnam time). Steam reports only the current count, so this gap cannot be filled.
 - **Sources not collected yet.** IGDB and SteamSpy have no data.
 - **Seven-day growth needs 14 days of data.** Counting from the restart on 24 December, 14 unbroken days end on 7 January 2027, after the internship. The formula checks only the time since the first snapshot, so a figure may appear from 31 December. It would then compare against a week that is mostly missing and should not be relied on.
-- **API keys sit in a file.** The pipeline reads them from `.env.prod` on the server, not directly from Parameter Store.
+- **API keys sit in a file.** The pipeline reads them from `.env.prod` on the server. They are not in Parameter Store yet.
+- **Wrong environment label.** The website header shows Development, although the site runs on the production server.
 - **The daily dump fails.** On 24 December the last step, `dump_core_marts`, failed. The cause is not confirmed. A likely one is that the pipeline image installs `pg_dump` 16 while the server runs PostgreSQL 18. The website is not affected.
 - **The budget is an estimate.** It has not been checked against a real bill.
 
@@ -177,11 +184,11 @@ The team's rule is to stay within AWS credits. AWS Budgets alerts are planned at
 
 | Expected outcome | Evidence so far |
 |---|---|
-| 1,000 games tracked | Hourly player counts on AWS since 00:05 on 24 Dec |
+| 1,000 games tracked | Hourly player counts on AWS since 24 Dec; the first run started at 00:05 and finished at 00:08 |
 | Reliable, tested data | First daily run on AWS, 24 Dec: dbt 151/151 successful |
 | Price history | 995 of 1,000 games had a current price in the 18 Dec dump |
 | Analytics API | 7 endpoints built and checked locally |
-| Secure AWS deployment | Session Manager access and temporary credentials are in use; network evidence TODO |
+| Secure AWS deployment | Session Manager access and temporary credentials are in use; RDS is not publicly accessible; the S3 gateway endpoint is Available |
 | Trend metrics | Not available yet: 14 days of data are needed |
 
 **Longer-term value.** The recorded player history grows more useful over time, and the same structure can take new sources and regions.

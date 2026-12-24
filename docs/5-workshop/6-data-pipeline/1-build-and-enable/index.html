@@ -1420,7 +1420,7 @@
 <pre><code class="language-bash">docker compose -f docker-compose.prod.yml --env-file .env.prod ps pipeline
 docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 50 pipeline
 </code></pre>
-<div class="shot-todo"><strong>TODO</strong> · Pipeline status and log on the server<br>Needed: the pipeline container status or a log of the first player collection, with the time. Hide keys and addresses.<br><code>static/images/5-workshop/pipeline-running.png</code></div>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/pipeline-running.png" alt="Pipeline container log, times in UTC (Vietnam time is UTC&#43;7), 24 Dec 2026, 02:08 to 09:08 UTC, which is 09:08 to 16:08 in Vietnam: hourly ingest_players_hourly runs (1,000 loaded) and transform_hourly runs (110 loaded), all success"><figcaption>Pipeline container log, times in UTC (Vietnam time is UTC&#43;7), 24 Dec 2026, 02:08 to 09:08 UTC, which is 09:08 to 16:08 in Vietnam: hourly ingest_players_hourly runs (1,000 loaded) and transform_hourly runs (110 loaded), all success</figcaption></figure>
 <p><strong>Expected result.</strong> The status is <strong>Up</strong> and the log shows a player collection.</p>
 <h2 id="what-happened-on-24-december-2026">What happened on 24 December 2026</h2>
 <table>
@@ -1437,7 +1437,11 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 50 pi
 			</tr>
 			<tr>
 					<td>00:05</td>
-					<td>Player counts arrived again</td>
+					<td>The first player collection started</td>
+			</tr>
+			<tr>
+					<td>00:08</td>
+					<td>The first player collection finished</td>
 			</tr>
 			<tr>
 					<td>02:20</td>
@@ -1487,7 +1491,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 50 pi
 	</tbody>
 </table>
 <p>The cause of the failed dump is not known yet, and the website is not affected. One possible cause is a version mismatch: the project&rsquo;s image installs <code>pg_dump</code> 16, and that version refuses to dump a PostgreSQL 18 server. <strong>TODO:</strong> confirm in the log.</p>
-<p>Player data from 17:08 on 18 December to 00:05 on 24 December is missing. Steam gives only the current count, so it cannot be recovered.</p>
+<p>Player data from 17:08 on 18 December to the first collection on 24 December (started 00:05, finished 00:08) is missing. Steam gives only the current count, so it cannot be recovered.</p>
 
 
 

@@ -1391,7 +1391,7 @@
 
 	<p>An S3 gateway endpoint gives a VPC its own route to Amazon S3, so this traffic does not need the internet gateway. The endpoint has no charge.</p>
 
-<div class="notices note" ><p><strong>TODO:</strong> confirm with a screenshot whether the endpoint has been created in the GamePulse VPC. Until then, this page is only a guide.</p>
+<div class="notices note" ><p><strong>In GamePulse.</strong> The endpoint exists, with type <strong>Gateway</strong> and status <strong>Available</strong>. I associated it with the public route table on the afternoon of 24 December 2026.</p>
 </div>
 
 <h2 id="1-create-the-endpoint">1. Create the endpoint</h2>
@@ -1400,11 +1400,12 @@
 <ol>
 <li>Open <strong>VPC</strong>, then <strong>Endpoints</strong>, and choose <strong>Create endpoint</strong>.</li>
 <li>Choose <strong>AWS services</strong>, then the service that ends in <code>.s3</code> with the type <strong>Gateway</strong>.</li>
-<li>Choose the GamePulse VPC and the route table used by the EC2 subnet.</li>
+<li>Choose the default VPC that GamePulse uses and the route table used by the EC2 subnet.</li>
 <li>Keep the full access policy for the first test, then create the endpoint.</li>
 </ol>
-<div class="shot-todo"><strong>TODO</strong> · S3 gateway endpoint in the VPC console<br>Needed: the endpoint in the VPC console, showing type Gateway and status Available. Hide IDs.<br><code>static/images/5-workshop/s3-gateway-endpoint.png</code></div>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/s3-gateway-endpoint.png" alt="VPC endpoint gamepulse-s3-endpoi… of type Gateway, status Available, service com.amazonaws.ap-southeast-2.s3"><figcaption>VPC endpoint gamepulse-s3-endpoi… of type Gateway, status Available, service com.amazonaws.ap-southeast-2.s3</figcaption></figure>
 <p><strong>Expected result.</strong> The endpoint has the status <strong>Available</strong>.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/endpoint-route-tables.png" alt="Manage route tables for the endpoint: the public route table (Main: Yes, 3 subnets) is selected and RDS-Pvt-rt is not. Taken before choosing Modify route tables"><figcaption>Manage route tables for the endpoint: the public route table (Main: Yes, 3 subnets) is selected and RDS-Pvt-rt is not. Taken before choosing Modify route tables</figcaption></figure>
 <h2 id="2-check-the-route">2. Check the route</h2>
 <p><strong>Purpose.</strong> The endpoint only works for subnets whose route table contains it.</p>
 <p><strong>Steps.</strong></p>
@@ -1413,6 +1414,7 @@
 <li>In the <strong>Routes</strong> tab, find a destination that starts with <code>pl-</code>.</li>
 </ol>
 <p><strong>Expected result.</strong> The <code>pl-</code> entry, which stands for the S3 addresses, has a target that starts with <code>vpce-</code>.</p>
+<p>The route table screenshot in <a href="/gamepulse-internship-report/5-workshop/3-vpc/1-subnets-route-tables/">5.3.1</a> was taken before the association, so it does not show this route yet. There is no screenshot of the route after the association.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
 <li>The endpoint reaches S3 only in the same region.</li>

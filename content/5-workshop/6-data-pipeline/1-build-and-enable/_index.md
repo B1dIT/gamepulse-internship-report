@@ -58,7 +58,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod ps pipeline
 docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 50 pipeline
 ```
 
-{{< screenshot src="5-workshop/pipeline-running.png" caption="Pipeline status and log on the server" need="Needed: the pipeline container status or a log of the first player collection, with the time. Hide keys and addresses." >}}
+{{< screenshot src="5-workshop/pipeline-running.png" caption="Pipeline container log, times in UTC (Vietnam time is UTC+7), 24 Dec 2026, 02:08 to 09:08 UTC, which is 09:08 to 16:08 in Vietnam: hourly ingest_players_hourly runs (1,000 loaded) and transform_hourly runs (110 loaded), all success" need="Needed: the pipeline container status or a log of the first player collection, with the time. Hide keys and addresses." >}}
 
 **Expected result.** The status is **Up** and the log shows a player collection.
 
@@ -67,7 +67,8 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 50 pi
 | Time (Vietnam) | Event |
 |---|---|
 | 00:03 | I opened Session Manager, built the image and started the pipeline |
-| 00:05 | Player counts arrived again |
+| 00:05 | The first player collection started |
+| 00:08 | The first player collection finished |
 | 02:20 | dbt succeeded after the [ownership fix]({{< relref "/5-workshop/6-data-pipeline/2-fix-view-ownership" >}}) |
 | 08:00 | First daily run |
 
@@ -83,4 +84,4 @@ The daily run gave these results:
 
 The cause of the failed dump is not known yet, and the website is not affected. One possible cause is a version mismatch: the project's image installs `pg_dump` 16, and that version refuses to dump a PostgreSQL 18 server. **TODO:** confirm in the log.
 
-Player data from 17:08 on 18 December to 00:05 on 24 December is missing. Steam gives only the current count, so it cannot be recovered.
+Player data from 17:08 on 18 December to the first collection on 24 December (started 00:05, finished 00:08) is missing. Steam gives only the current count, so it cannot be recovered.

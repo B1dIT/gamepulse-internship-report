@@ -7,7 +7,7 @@ pre: "<b>5.4.2.</b> "
 Parameter Store giữ các giá trị cấu hình trong AWS. Giá trị kiểu `SecureString` được mã hoá.
 
 {{% notice note %}}
-**TODO:** xác nhận bằng ảnh những parameter nào đã được tạo cho GamePulse. Trước khi có ảnh, trang này chỉ là hướng dẫn.
+**Trong GamePulse.** Hiện mới có hai parameter: `/gamepulse/prod/AWS_REGION` (String) và `/gamepulse/prod/SECRET_TEST` (SecureString), sửa lần cuối ngày 19/12/2026. API key chưa được lưu vào Parameter Store.
 {{% /notice %}}
 
 ## 1. Tạo parameter
@@ -21,7 +21,7 @@ Parameter Store giữ các giá trị cấu hình trong AWS. Giá trị kiểu `
 3. Chọn kiểu **SecureString**.
 4. Dán giá trị rồi tạo parameter.
 
-{{< screenshot src="5-workshop/parameter-store.png" caption="Danh sách parameter với tên và kiểu" need="Ảnh cần có: danh sách parameter, thấy tên và kiểu SecureString, không có giá trị." >}}
+{{< screenshot src="5-workshop/parameter-store.png" caption="Parameter Store: /gamepulse/prod/AWS_REGION (String) và /gamepulse/prod/SECRET_TEST (SecureString), sửa ngày 19/12/2026" need="Ảnh cần có: danh sách parameter, thấy tên và kiểu SecureString, không có giá trị." >}}
 
 **Kết quả mong đợi.** Parameter có trong danh sách với kiểu `SecureString`. Giá trị vẫn được ẩn.
 
@@ -41,6 +41,6 @@ aws ssm get-parameters-by-path --region ap-southeast-2 \
 
 ## Hạn chế hiện tại trong GamePulse
 
-Pipeline vẫn đọc key từ file `.env.prod` trên máy chủ. Parameter Store là nơi lưu các giá trị ở dạng mã hoá. Như vậy trên máy chủ vẫn có một bản đọc được, nên phải giới hạn người vào được máy.
+Pipeline đọc API key từ file `.env.prod` trên máy chủ. Key chưa có trong Parameter Store. Bản đọc được duy nhất nằm trên máy chủ, nên phải giới hạn người vào được máy.
 
-Bước cải thiện tiếp theo là nạp giá trị từ Parameter Store khi container khởi động, và chỉ cho instance role đọc đường dẫn riêng của dự án.
+Hướng cải thiện là lưu key vào Parameter Store dạng `SecureString`, nạp khi container khởi động, và chỉ cho instance role đọc đường dẫn riêng của dự án.

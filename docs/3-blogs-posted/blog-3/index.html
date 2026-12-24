@@ -1430,7 +1430,7 @@
 <p>One command shows the identity in use:</p>
 <pre><code class="language-bash">aws sts get-caller-identity --query Arn --output text
 </code></pre>
-<p>On a server with a role, the answer contains <code>assumed-role</code>. The answer also contains the account ID, so hide it before sharing a screenshot. <a href="/gamepulse-internship-report/5-workshop/5-sts/">Workshop 5.5</a> shows how.</p>
+<p>On a server with a role, the answer contains <code>assumed-role</code>. The answer also contains the account ID, so hide it before sharing a screenshot. On the GamePulse server I made the same call with boto3 inside the pipeline container; <a href="/gamepulse-internship-report/5-workshop/5-sts/">Workshop 5.5</a> shows how.</p>
 <h2 id="what-sts-does-not-solve">What STS does not solve</h2>
 <ul>
 <li><strong>Keys of other services.</strong> Steam and IsThereAnyDeal have their own keys, and those still have to be stored.</li>

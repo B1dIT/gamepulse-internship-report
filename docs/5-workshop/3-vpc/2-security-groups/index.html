@@ -1361,7 +1361,7 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#intended-rules">Intended rules</a></li>
+    <li><a href="#rules-in-gamepulse">Rules in GamePulse</a></li>
     <li><a href="#1-check-the-ec2-group">1. Check the EC2 group</a></li>
     <li><a href="#2-check-the-rds-group">2. Check the RDS group</a></li>
   </ul>
@@ -1390,34 +1390,34 @@
 
 
 	<p>A security group is a firewall around a resource. It blocks all inbound traffic except what its rules allow.</p>
-<h2 id="intended-rules">Intended rules</h2>
+<h2 id="rules-in-gamepulse">Rules in GamePulse</h2>
 <table>
 	<thead>
 			<tr>
 					<th>Group</th>
 					<th>Port</th>
 					<th>Source</th>
-					<th>Reason</th>
+					<th>Note</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>EC2</td>
+					<td>EC2, <code>launch-wizard-1</code></td>
 					<td>80, 443</td>
 					<td>Anywhere</td>
 					<td>Website, handled by Caddy</td>
 			</tr>
 			<tr>
-					<td>EC2</td>
+					<td>EC2, <code>launch-wizard-1</code></td>
 					<td>22</td>
-					<td>None needed</td>
-					<td>Session Manager replaces SSH</td>
+					<td>A few specific IP addresses</td>
+					<td>SSH stays open to these addresses. Session Manager itself needs no inbound port</td>
 			</tr>
 			<tr>
 					<td>RDS</td>
-					<td>5432</td>
-					<td>EC2 security group</td>
-					<td>Only the application needs the database</td>
+					<td>5432, PostgreSQL</td>
+					<td>Not shown in the screenshot</td>
+					<td>The source has not been confirmed</td>
 			</tr>
 	</tbody>
 </table>
@@ -1428,8 +1428,8 @@
 <li>Open <strong>EC2</strong>, select the instance and open the <strong>Security</strong> tab.</li>
 <li>Read the <strong>Inbound rules</strong>.</li>
 </ol>
-<div class="shot-todo"><strong>TODO</strong> · Inbound rules of the security groups<br>Needed: the inbound rules of the EC2 and RDS groups, showing ports and sources. Hide IDs and IP addresses.<br><code>static/images/5-workshop/03-security-groups.png</code></div>
-<p><strong>Expected result.</strong> Ports 80 and 443 are open. If port 22 is listed, its source should be as narrow as possible.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/03-security-groups.png" alt="Inbound rules. Top: group launch-wizard-1, port 22 from two single addresses (hidden), ports 80 and 443 from 0.0.0.0/0. Bottom: one rule, PostgreSQL, TCP 5432"><figcaption>Inbound rules. Top: group launch-wizard-1, port 22 from two single addresses (hidden), ports 80 and 443 from 0.0.0.0/0. Bottom: one rule, PostgreSQL, TCP 5432</figcaption></figure>
+<p><strong>Expected result.</strong> Ports 80 and 443 are open. If port 22 is listed, its source should be as narrow as possible. In GamePulse, port 22 is open to two single addresses.</p>
 <h2 id="2-check-the-rds-group">2. Check the RDS group</h2>
 <p><strong>Purpose.</strong> Makes sure that the database accepts connections only from the application.</p>
 <p><strong>Steps.</strong></p>
@@ -1438,7 +1438,9 @@
 <li>Check <strong>Publicly accessible</strong>.</li>
 <li>Open the security group and read its inbound rules.</li>
 </ol>
-<p><strong>Expected result.</strong> <strong>Publicly accessible</strong> is <strong>No</strong>. Port 5432 has the EC2 security group as its source, not an address range.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/rds-connectivity.png" alt="RDS Connectivity &amp; security: port 5432, zone ap-southeast-2b, security group rds-ec2-1, Publicly accessible: No"><figcaption>RDS Connectivity &amp; security: port 5432, zone ap-southeast-2b, security group rds-ec2-1, Publicly accessible: No</figcaption></figure>
+<p><strong>Expected result.</strong> <strong>Publicly accessible</strong> is <strong>No</strong>. The source of port 5432 should be the EC2 security group, not an address range.</p>
+<p><strong>In GamePulse.</strong> The screenshots show <strong>Publicly accessible: No</strong> and one inbound rule, PostgreSQL on TCP 5432. The source column is not in the screenshot, so the source is not confirmed here.</p>
 
 <div class="notices tip" ><p>Using a security group as the source is safer than an IP address. The rule stays correct even when the server gets a new address.</p>
 </div>

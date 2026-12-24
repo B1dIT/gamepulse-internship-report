@@ -1389,6 +1389,7 @@
 <p><strong>Thao tác.</strong> Mở trang web, hoặc chạy lệnh này trên máy bất kỳ.</p>
 <pre><code class="language-bash">curl -sS -o /dev/null -w '%{http_code} %{ssl_verify_result}\n' https://&lt;DOMAIN&gt;/
 </code></pre>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/website-home.png" alt="Trang chủ GamePulse: Market overview với 1.000 game được theo dõi và các game nhiều người chơi nhất"><figcaption>Trang chủ GamePulse: Market overview với 1.000 game được theo dõi và các game nhiều người chơi nhất</figcaption></figure>
 <p><strong>Kết quả mong đợi.</strong> <code>200 0</code>: trang tải được và chứng chỉ HTTPS hợp lệ.</p>
 <h2 id="2-kiểm-tra-dữ-liệu-có-mới-không">2. Kiểm tra dữ liệu có mới không</h2>
 <p><strong>Mục đích.</strong> Web vẫn có thể tải bình thường mà dữ liệu đã cũ, như trong các ngày 18 đến 24/12.</p>
@@ -1397,8 +1398,9 @@
 <li>Mở trang <strong>Data Sources</strong> của GamePulse.</li>
 <li>So thời điểm cập nhật cuối của từng nguồn với lịch chạy.</li>
 </ol>
-<div class="shot-todo"><strong>TODO</strong> · Hệ thống được kiểm tra sau khi bật pipeline<br>Ảnh cần có: trang Data Sources của GamePulse, thấy thời điểm cập nhật cuối của từng nguồn.<br><code>static/images/5-workshop/07-verification.png</code></div>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/07-verification.png" alt="Trang Data Sources: 4 nguồn Ok, IGDB và SteamSpy Stale; Steam Players lấy lần cuối lúc 9:08 AM UTC ngày 24/12/2026"><figcaption>Trang Data Sources: 4 nguồn Ok, IGDB và SteamSpy Stale; Steam Players lấy lần cuối lúc 9:08 AM UTC ngày 24/12/2026</figcaption></figure>
 <p><strong>Kết quả mong đợi.</strong> Dữ liệu người chơi cũ khoảng một giờ trở lại. Giá và đánh giá là của lần chạy 08:00 gần nhất. IGDB và SteamSpy chưa có dữ liệu.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/market-analytics.png" alt="Trang Analytics, biểu đồ Genre player trends: số người chơi của sáu thể loại trên trục từ 16 đến 25/12/2026. Mỗi đường có hai điểm trước giữa biểu đồ và hai điểm sau, ở giữa không có điểm nào, đúng khoảng thiếu dữ liệu người chơi từ 18 đến 24/12. Bên dưới là phân bố giá và mức giảm giá"><figcaption>Trang Analytics, biểu đồ Genre player trends: số người chơi của sáu thể loại trên trục từ 16 đến 25/12/2026. Mỗi đường có hai điểm trước giữa biểu đồ và hai điểm sau, ở giữa không có điểm nào, đúng khoảng thiếu dữ liệu người chơi từ 18 đến 24/12. Bên dưới là phân bố giá và mức giảm giá</figcaption></figure>
 <h2 id="danh-sách-kiểm-tra">Danh sách kiểm tra</h2>
 <table>
 	<thead>
@@ -1412,7 +1414,7 @@
 			<tr>
 					<td>Số người chơi</td>
 					<td>Mỗi giờ</td>
-					<td>Chạy từ 00:05 ngày 24/12</td>
+					<td>Chạy từ ngày 24/12; lượt đầu tiên bắt đầu lúc 00:05 và hoàn tất lúc 00:08</td>
 			</tr>
 			<tr>
 					<td>Lần chạy 08:00 ngày 24/12</td>
@@ -1437,31 +1439,32 @@
 			<tr>
 					<td>Subnet riêng tư của database (5.3.1)</td>
 					<td>Không có tuyến tới internet gateway</td>
-					<td>TODO</td>
+					<td>Trong resource map, RDS-Pvt-rt không nối với gateway nào</td>
 			</tr>
 			<tr>
 					<td>Security group (5.3.2)</td>
 					<td>Chỉ mở 80 và 443 cho mọi người</td>
-					<td>TODO</td>
+					<td>80 và 443 mở cho mọi người; 22 mở cho hai địa chỉ đơn; ảnh RDS không có cột nguồn</td>
 			</tr>
 			<tr>
 					<td>S3 gateway endpoint (5.3.3)</td>
 					<td>Available</td>
-					<td>TODO</td>
+					<td>Available; đã gắn vào bảng định tuyến công khai chiều 24/12, không có ảnh tuyến</td>
 			</tr>
 			<tr>
 					<td>Dữ liệu gốc trong S3</td>
 					<td>Có file mới sau mỗi lần chạy</td>
-					<td>TODO</td>
+					<td>Bucket có các thư mục <code>source=…</code>; chưa kiểm tra file mới sau mỗi lần chạy</td>
 			</tr>
 	</tbody>
 </table>
 <h2 id="hạn-chế-hiện-tại">Hạn chế hiện tại</h2>
 <ul>
-<li>Thiếu dữ liệu người chơi từ 17:08 ngày 18/12 đến 00:05 ngày 24/12, không lấy bù được.</li>
+<li>Thiếu dữ liệu người chơi từ 17:08 ngày 18/12 đến lượt lấy đầu tiên ngày 24/12 (bắt đầu 00:05, hoàn tất 00:08), không lấy bù được.</li>
 <li>IGDB và SteamSpy chưa được thu thập.</li>
 <li>Chỉ số tăng trưởng 7 ngày cần 14 ngày dữ liệu.</li>
-<li>Pipeline vẫn đọc key từ <code>.env.prod</code>.</li>
+<li>Pipeline vẫn đọc API key từ <code>.env.prod</code>. Key chưa có trong Parameter Store.</li>
+<li>Đầu trang web hiện nhãn Development, dù web chạy trên máy chủ production.</li>
 <li><code>dump_core_marts</code> bị lỗi ngày 24/12.</li>
 </ul>
 

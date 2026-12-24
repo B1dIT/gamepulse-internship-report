@@ -37,7 +37,7 @@ One command shows the identity in use:
 aws sts get-caller-identity --query Arn --output text
 ```
 
-On a server with a role, the answer contains `assumed-role`. The answer also contains the account ID, so hide it before sharing a screenshot. [Workshop 5.5]({{< relref "/5-workshop/5-sts" >}}) shows how.
+On a server with a role, the answer contains `assumed-role`. The answer also contains the account ID, so hide it before sharing a screenshot. On the GamePulse server I made the same call with boto3 inside the pipeline container; [Workshop 5.5]({{< relref "/5-workshop/5-sts" >}}) shows how.
 
 ## What STS does not solve
 

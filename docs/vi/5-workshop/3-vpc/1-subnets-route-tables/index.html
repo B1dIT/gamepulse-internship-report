@@ -1390,15 +1390,16 @@
 
 
 	<p>Subnet là công khai khi bảng định tuyến của nó gửi lưu lượng internet tới internet gateway. Không có tuyến đó thì subnet là riêng tư.</p>
+<p>GamePulse dùng VPC mặc định có sẵn trong tài khoản AWS, dải <code>172.31.0.0/16</code>. Nhóm không tạo VPC mới.</p>
 <h2 id="1-đọc-sơ-đồ-tài-nguyên">1. Đọc sơ đồ tài nguyên</h2>
 <p><strong>Mục đích.</strong> Nhìn nhanh là thấy subnet, bảng định tuyến và gateway nối với nhau ra sao.</p>
 <p><strong>Thao tác.</strong></p>
 <ol>
-<li>Mở <strong>VPC</strong>, vào <strong>Your VPCs</strong>, chọn VPC của GamePulse.</li>
+<li>Mở <strong>VPC</strong>, vào <strong>Your VPCs</strong>, chọn VPC mặc định mà GamePulse đang dùng.</li>
 <li>Mở tab <strong>Resource map</strong>.</li>
 <li>Lần theo đường nối từ từng subnet tới bảng định tuyến và gateway.</li>
 </ol>
-<div class="shot-todo"><strong>TODO</strong> · Sơ đồ tài nguyên VPC với các subnet và bảng định tuyến<br>Ảnh cần có: tab Resource map của VPC GamePulse, thấy subnet, bảng định tuyến và gateway. Che các ID.<br><code>static/images/5-workshop/02-vpc-resource-map.png</code></div>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/02-vpc-resource-map.png" alt="Resource map của VPC: sáu subnet ở ba zone, hai bảng định tuyến (một bảng là RDS-Pvt-rt) và một internet gateway, nối với bảng định tuyến còn lại"><figcaption>Resource map của VPC: sáu subnet ở ba zone, hai bảng định tuyến (một bảng là RDS-Pvt-rt) và một internet gateway, nối với bảng định tuyến còn lại</figcaption></figure>
 <p><strong>Kết quả mong đợi.</strong> Theo thiết kế, subnet của máy EC2 nối tới internet gateway, còn subnet của database thì không.</p>
 <h2 id="2-kiểm-tra-các-tuyến">2. Kiểm tra các tuyến</h2>
 <p><strong>Mục đích.</strong> Bảng định tuyến mới quyết định subnet có công khai hay không, tên gọi thì không.</p>
@@ -1408,6 +1409,7 @@
 <li>Ở tab <strong>Routes</strong>, tìm đích <code>0.0.0.0/0</code>.</li>
 <li>Ở tab <strong>Subnet associations</strong>, xem subnet nào dùng bảng này.</li>
 </ol>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/route-table-public.png" alt="Các route của bảng định tuyến công khai: 0.0.0.0/0 tới internet gateway và 172.31.0.0/16 tới local, đều Active. Ảnh chụp trước khi gắn S3 gateway endpoint vào bảng này, nên chưa có tuyến pl-… tới vpce-…"><figcaption>Các route của bảng định tuyến công khai: 0.0.0.0/0 tới internet gateway và 172.31.0.0/16 tới local, đều Active. Ảnh chụp trước khi gắn S3 gateway endpoint vào bảng này, nên chưa có tuyến pl-… tới vpce-…</figcaption></figure>
 <p><strong>Kết quả mong đợi.</strong> Chỉ bảng định tuyến công khai có tuyến này, và đích của nó là internet gateway.</p>
 <h2 id="vì-sao-không-có-nat-gateway">Vì sao không có NAT gateway</h2>
 <p>NAT gateway giúp máy trong subnet riêng tư gọi ra internet, và tính phí theo giờ. Trong GamePulse, chỉ máy EC2 cần gọi ra internet, và máy này nằm ở subnet công khai. Database không cần việc đó. Vì vậy bỏ NAT gateway giúp tiết kiệm mà không mất chức năng nào.</p>

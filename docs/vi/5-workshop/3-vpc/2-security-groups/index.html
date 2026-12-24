@@ -1361,7 +1361,7 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#quy-tắc-theo-thiết-kế">Quy tắc theo thiết kế</a></li>
+    <li><a href="#quy-tắc-trong-gamepulse">Quy tắc trong GamePulse</a></li>
     <li><a href="#1-kiểm-tra-group-của-ec2">1. Kiểm tra group của EC2</a></li>
     <li><a href="#2-kiểm-tra-group-của-rds">2. Kiểm tra group của RDS</a></li>
   </ul>
@@ -1390,34 +1390,34 @@
 
 
 	<p>Security group là tường lửa bao quanh một tài nguyên. Nó chặn mọi lưu lượng đi vào, trừ những gì quy tắc cho phép.</p>
-<h2 id="quy-tắc-theo-thiết-kế">Quy tắc theo thiết kế</h2>
+<h2 id="quy-tắc-trong-gamepulse">Quy tắc trong GamePulse</h2>
 <table>
 	<thead>
 			<tr>
 					<th>Group</th>
 					<th>Cổng</th>
 					<th>Nguồn</th>
-					<th>Lý do</th>
+					<th>Ghi chú</th>
 			</tr>
 	</thead>
 	<tbody>
 			<tr>
-					<td>EC2</td>
+					<td>EC2, <code>launch-wizard-1</code></td>
 					<td>80, 443</td>
 					<td>Mọi nơi</td>
 					<td>Trang web, do Caddy xử lý</td>
 			</tr>
 			<tr>
-					<td>EC2</td>
+					<td>EC2, <code>launch-wizard-1</code></td>
 					<td>22</td>
-					<td>Không cần</td>
-					<td>Session Manager thay cho SSH</td>
+					<td>Một số địa chỉ IP cụ thể</td>
+					<td>SSH vẫn mở cho các địa chỉ này. Bản thân Session Manager không cần cổng inbound</td>
 			</tr>
 			<tr>
 					<td>RDS</td>
-					<td>5432</td>
-					<td>Security group của EC2</td>
-					<td>Chỉ ứng dụng cần tới database</td>
+					<td>5432, PostgreSQL</td>
+					<td>Ảnh không có cột nguồn</td>
+					<td>Chưa xác nhận nguồn</td>
 			</tr>
 	</tbody>
 </table>
@@ -1428,8 +1428,8 @@
 <li>Mở <strong>EC2</strong>, chọn máy chủ, vào tab <strong>Security</strong>.</li>
 <li>Đọc phần <strong>Inbound rules</strong>.</li>
 </ol>
-<div class="shot-todo"><strong>TODO</strong> · Quy tắc inbound của các security group<br>Ảnh cần có: quy tắc inbound của group EC2 và RDS, thấy cổng và nguồn. Che ID và địa chỉ IP.<br><code>static/images/5-workshop/03-security-groups.png</code></div>
-<p><strong>Kết quả mong đợi.</strong> Cổng 80 và 443 đang mở. Nếu có cổng 22, nguồn của nó nên hẹp nhất có thể.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/03-security-groups.png" alt="Quy tắc inbound. Trên: group launch-wizard-1, cổng 22 từ hai địa chỉ đơn (đã che), cổng 80 và 443 từ 0.0.0.0/0. Dưới: một quy tắc, PostgreSQL, TCP 5432"><figcaption>Quy tắc inbound. Trên: group launch-wizard-1, cổng 22 từ hai địa chỉ đơn (đã che), cổng 80 và 443 từ 0.0.0.0/0. Dưới: một quy tắc, PostgreSQL, TCP 5432</figcaption></figure>
+<p><strong>Kết quả mong đợi.</strong> Cổng 80 và 443 đang mở. Nếu có cổng 22, nguồn của nó nên hẹp nhất có thể. Trong GamePulse, cổng 22 mở cho hai địa chỉ đơn.</p>
 <h2 id="2-kiểm-tra-group-của-rds">2. Kiểm tra group của RDS</h2>
 <p><strong>Mục đích.</strong> Bảo đảm database chỉ nhận kết nối từ ứng dụng.</p>
 <p><strong>Thao tác.</strong></p>
@@ -1438,7 +1438,9 @@
 <li>Xem mục <strong>Publicly accessible</strong>.</li>
 <li>Mở security group và đọc quy tắc inbound.</li>
 </ol>
-<p><strong>Kết quả mong đợi.</strong> <strong>Publicly accessible</strong> là <strong>No</strong>. Cổng 5432 có nguồn là security group của EC2, không phải một dải địa chỉ.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/rds-connectivity.png" alt="Connectivity &amp; security của RDS: cổng 5432, zone ap-southeast-2b, security group rds-ec2-1, Publicly accessible: No"><figcaption>Connectivity &amp; security của RDS: cổng 5432, zone ap-southeast-2b, security group rds-ec2-1, Publicly accessible: No</figcaption></figure>
+<p><strong>Kết quả mong đợi.</strong> <strong>Publicly accessible</strong> là <strong>No</strong>. Nguồn của cổng 5432 nên là security group của EC2, không phải một dải địa chỉ.</p>
+<p><strong>Trong GamePulse.</strong> Ảnh cho thấy <strong>Publicly accessible: No</strong> và một quy tắc inbound, PostgreSQL trên TCP 5432. Ảnh không có cột nguồn, nên ở đây chưa xác nhận được nguồn.</p>
 
 <div class="notices tip" ><p>Dùng security group làm nguồn an toàn hơn dùng địa chỉ IP. Quy tắc vẫn đúng kể cả khi máy chủ đổi địa chỉ.</p>
 </div>

@@ -8,14 +8,15 @@ pre: "<b>5.5.2.</b> "
 
 **Purpose.** Confirms that the server uses the role and not a personal identity.
 
-**Steps.** Run this in a Session Manager shell. It hides the account ID and the instance ID.
+**Steps.** In a Session Manager shell, call STS with boto3 inside the pipeline container. The container uses the instance role, like the pipeline itself.
 
 ```bash
-aws sts get-caller-identity --query Arn --output text \
-  | sed -E 's/[0-9]{12}/************/; s#/i-[0-9a-f]+#/<INSTANCE_ID>#'
+sudo docker exec project-gamepulse-pipeline-1 python -c "import boto3; print(boto3.client('sts', region_name='ap-southeast-2').get_caller_identity()['Arn'])"
 ```
 
-{{< screenshot src="5-workshop/06-sts-assume-role.png" caption="Identity reported by STS on the server" need="Needed: the output of get-caller-identity on the server, showing assumed-role. Hide the account ID and full ARN." >}}
+The answer contains the account ID and the instance ID. Hide both before sharing it.
+
+{{< screenshot src="5-workshop/06-sts-assume-role.png" caption="get_caller_identity through boto3 in the pipeline container prints an ARN with assumed-role/gamepulse-ec2-role" need="Needed: the output of get-caller-identity on the server, showing assumed-role. Hide the account ID and full ARN." >}}
 
 **Expected result.** The result contains `assumed-role/` followed by the name of the instance role.
 
@@ -23,10 +24,10 @@ aws sts get-caller-identity --query Arn --output text \
 
 **Purpose.** A good role allows only what the application needs.
 
-**Steps.** List the networks, which the pipeline never has to do.
+**Steps.** From the same container, list the networks, which the pipeline never has to do.
 
 ```bash
-aws ec2 describe-vpcs --region ap-southeast-2 2>&1 | grep -o UnauthorizedOperation
+sudo docker exec project-gamepulse-pipeline-1 python -c "import boto3; boto3.client('ec2', region_name='ap-southeast-2').describe_vpcs()" 2>&1 | grep -o UnauthorizedOperation
 ```
 
 **Expected result.** `UnauthorizedOperation`. If the command prints nothing, the role has more permission than it needs.

@@ -8,14 +8,15 @@ pre: "<b>5.5.2.</b> "
 
 **Mục đích.** Xác nhận máy chủ dùng role, không dùng danh tính cá nhân.
 
-**Thao tác.** Chạy lệnh này trong shell Session Manager. Lệnh che Account ID và ID máy chủ.
+**Thao tác.** Trong shell Session Manager, gọi STS bằng boto3 bên trong container pipeline. Container dùng instance role, giống như pipeline.
 
 ```bash
-aws sts get-caller-identity --query Arn --output text \
-  | sed -E 's/[0-9]{12}/************/; s#/i-[0-9a-f]+#/<INSTANCE_ID>#'
+sudo docker exec project-gamepulse-pipeline-1 python -c "import boto3; print(boto3.client('sts', region_name='ap-southeast-2').get_caller_identity()['Arn'])"
 ```
 
-{{< screenshot src="5-workshop/06-sts-assume-role.png" caption="Danh tính do STS trả về trên máy chủ" need="Ảnh cần có: kết quả get-caller-identity trên máy chủ, thấy assumed-role. Che Account ID và ARN đầy đủ." >}}
+Kết quả có Account ID và ID máy chủ. Phải che cả hai trước khi chia sẻ.
+
+{{< screenshot src="5-workshop/06-sts-assume-role.png" caption="get_caller_identity qua boto3 trong container pipeline in ra ARN có assumed-role/gamepulse-ec2-role" need="Ảnh cần có: kết quả get-caller-identity trên máy chủ, thấy assumed-role. Che Account ID và ARN đầy đủ." >}}
 
 **Kết quả mong đợi.** Kết quả có `assumed-role/`, theo sau là tên instance role.
 
@@ -23,10 +24,10 @@ aws sts get-caller-identity --query Arn --output text \
 
 **Mục đích.** Role tốt chỉ cho phép những gì ứng dụng cần.
 
-**Thao tác.** Liệt kê các mạng, việc mà pipeline không bao giờ cần làm.
+**Thao tác.** Cũng từ container đó, liệt kê các mạng, việc mà pipeline không bao giờ cần làm.
 
 ```bash
-aws ec2 describe-vpcs --region ap-southeast-2 2>&1 | grep -o UnauthorizedOperation
+sudo docker exec project-gamepulse-pipeline-1 python -c "import boto3; boto3.client('ec2', region_name='ap-southeast-2').describe_vpcs()" 2>&1 | grep -o UnauthorizedOperation
 ```
 
 **Kết quả mong đợi.** `UnauthorizedOperation`. Nếu lệnh không in ra gì, role đang có nhiều quyền hơn mức cần.

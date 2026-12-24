@@ -40,7 +40,7 @@ Một máy chủ trong một VPC chỉ cần loại đầu tiên.
 
 ## Tình trạng trong GamePulse
 
-**TODO:** ghi rõ endpoint đã được tạo hay chưa, khi có ảnh. Các bước nằm ở [Workshop 5.3.3]({{< relref "/5-workshop/3-vpc/3-s3-gateway-endpoint" >}}).
+Endpoint đã có, kiểu Gateway, trạng thái Available. Em gắn nó vào bảng định tuyến công khai chiều ngày 24/12/2026. Các bước nằm ở [Workshop 5.3.3]({{< relref "/5-workshop/3-vpc/3-s3-gateway-endpoint" >}}).
 
 ## Điều em rút ra
 

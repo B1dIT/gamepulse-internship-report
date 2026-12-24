@@ -1397,6 +1397,7 @@
 <p>After the pipeline started, player collection worked but dbt failed:</p>
 <pre><code class="language-text">must be owner of view &lt;view_name&gt;
 </code></pre>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/dbt-error.png" alt="dbt run_results.json read inside the pipeline container: eight models failed with must be owner of view, seven staging views and int_tracked_games"><figcaption>dbt run_results.json read inside the pipeline container: eight models failed with must be owner of view, seven staging views and int_tracked_games</figcaption></figure>
 <h2 id="the-cause">The cause</h2>
 <ul>
 <li>The database had been restored from a dump, and 11 views belonged to the user <code>postgres</code>.</li>
@@ -1415,7 +1416,9 @@ WHERE schemaname IN ('staging', 'marts')
   AND viewowner &lt;&gt; 'pipeline'
 ORDER BY 1, 2;
 </code></pre>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/view-owner.png" alt="Query in the pipeline container: PostgreSQL 18.4; 10 views (v) in staging and 1 in marts belong to postgres, the tables (r) belong to pipeline; pipeline may create objects in raw, staging, core, marts and ops; catalog_ro, analytics_ro and admin_svc can read marts.game_summary"><figcaption>Query in the pipeline container: PostgreSQL 18.4; 10 views (v) in staging and 1 in marts belong to postgres, the tables (r) belong to pipeline; pipeline may create objects in raw, staging, core, marts and ops; catalog_ro, analytics_ro and admin_svc can read marts.game_summary</figcaption></figure>
 <p><strong>Expected result.</strong> One row for each view with the wrong owner. GamePulse had 11.</p>
+<p>The screenshot uses a query on <code>pg_class</code>, grouped by schema, owner and kind, instead of the <code>pg_views</code> query above. It gives the same result: 11 views belong to <code>postgres</code>, 10 in <code>staging</code> and 1 in <code>marts</code>.</p>
 <h2 id="2-change-the-owner">2. Change the owner</h2>
 <p><strong>Purpose.</strong> Lets dbt replace the views again.</p>
 <p><strong>Steps.</strong> Run this as the database administrator. It works in one transaction, so either all views change or none do.</p>
@@ -1439,8 +1442,8 @@ COMMIT;
 <h2 id="3-check-the-next-dbt-run">3. Check the next dbt run</h2>
 <p><strong>Purpose.</strong> Only a successful run proves that the problem is solved.</p>
 <p><strong>Steps.</strong> Wait for the next scheduled run and read the pipeline log.</p>
-<div class="shot-todo"><strong>TODO</strong> · dbt result in the pipeline log<br>Needed: the pipeline log with a successful dbt run and its time. Hide the RDS endpoint.<br><code>static/images/5-workshop/dbt-success.png</code></div>
-<p><strong>Expected result.</strong> dbt finishes without the error. On GamePulse it has succeeded since 02:20 on 24 December.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/pipeline-history.png" alt="Pipeline log, times in UTC (Vietnam time is UTC&#43;7). The first line, ingest_players_hourly at 17:08 UTC on 23 Dec, is 00:08 on 24 Dec in Vietnam. transform_hourly, the flow that runs dbt, failed with errors=8 at 17:20 and 18:20 on 23 Dec and succeeded from 19:20 UTC, which is 02:20 on 24 Dec in Vietnam. The daily steps on 24 Dec from 01:25 to 01:48 UTC succeeded, except dump_core_marts"><figcaption>Pipeline log, times in UTC (Vietnam time is UTC&#43;7). The first line, ingest_players_hourly at 17:08 UTC on 23 Dec, is 00:08 on 24 Dec in Vietnam. transform_hourly, the flow that runs dbt, failed with errors=8 at 17:20 and 18:20 on 23 Dec and succeeded from 19:20 UTC, which is 02:20 on 24 Dec in Vietnam. The daily steps on 24 Dec from 01:25 to 01:48 UTC succeeded, except dump_core_marts</figcaption></figure>
+<p><strong>Expected result.</strong> dbt finishes without the error. In GamePulse, dbt runs in the <code>transform_hourly</code> flow. It first succeeded at 19:20 UTC on 23 December, which is 02:20 on 24 December in Vietnam.</p>
 <h2 id="how-to-avoid-it">How to avoid it</h2>
 <p>Restore with <code>pg_restore --no-owner --role=pipeline</code>, so that every object belongs to <code>pipeline</code> from the start. After each restore, check the owner of views as well as tables.</p>
 <p><em>I tested both SQL blocks on a separate PostgreSQL 16 database that reproduced the same error. They show the method and are not a copy of the command run on production.</em></p>

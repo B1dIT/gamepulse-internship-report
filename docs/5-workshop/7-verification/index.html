@@ -1389,6 +1389,7 @@
 <p><strong>Steps.</strong> Open the website, or run this from any computer.</p>
 <pre><code class="language-bash">curl -sS -o /dev/null -w '%{http_code} %{ssl_verify_result}\n' https://&lt;DOMAIN&gt;/
 </code></pre>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/website-home.png" alt="GamePulse home page: Market overview with 1,000 tracked games and the most played games"><figcaption>GamePulse home page: Market overview with 1,000 tracked games and the most played games</figcaption></figure>
 <p><strong>Expected result.</strong> <code>200 0</code>: the page loads and the HTTPS certificate is valid.</p>
 <h2 id="2-check-that-data-is-fresh">2. Check that data is fresh</h2>
 <p><strong>Purpose.</strong> A website can load normally and still show old data, as it did from 18 to 24 December.</p>
@@ -1397,8 +1398,9 @@
 <li>Open the <strong>Data Sources</strong> page of GamePulse.</li>
 <li>Compare the last update time of each source with the schedule.</li>
 </ol>
-<div class="shot-todo"><strong>TODO</strong> · System checked after the pipeline was started<br>Needed: the Data Sources page of GamePulse, showing the last update time of each source.<br><code>static/images/5-workshop/07-verification.png</code></div>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/07-verification.png" alt="Data Sources page: 4 sources healthy, IGDB and SteamSpy stale; Steam Players last collected at 9:08 AM UTC on 24 Dec 2026"><figcaption>Data Sources page: 4 sources healthy, IGDB and SteamSpy stale; Steam Players last collected at 9:08 AM UTC on 24 Dec 2026</figcaption></figure>
 <p><strong>Expected result.</strong> Player data is about an hour old or newer. Prices and reviews are from the last 08:00 run. IGDB and SteamSpy have no data yet.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/market-analytics.png" alt="Analytics page, Genre player trends: player volume of six genres on an axis from 16 to 25 Dec 2026. Each line has two points before the middle of the chart and two after it, with none in between, where player data from 18 to 24 December is missing. Price and discount distributions are below"><figcaption>Analytics page, Genre player trends: player volume of six genres on an axis from 16 to 25 Dec 2026. Each line has two points before the middle of the chart and two after it, with none in between, where player data from 18 to 24 December is missing. Price and discount distributions are below</figcaption></figure>
 <h2 id="checklist">Checklist</h2>
 <table>
 	<thead>
@@ -1412,7 +1414,7 @@
 			<tr>
 					<td>Player counts</td>
 					<td>Every hour</td>
-					<td>Running since 00:05 on 24 December</td>
+					<td>Running since 24 December; the first run started at 00:05 and finished at 00:08</td>
 			</tr>
 			<tr>
 					<td>Daily run, 08:00 on 24 December</td>
@@ -1437,31 +1439,32 @@
 			<tr>
 					<td>Private database subnets (5.3.1)</td>
 					<td>No route to the internet gateway</td>
-					<td>TODO</td>
+					<td>In the resource map, RDS-Pvt-rt has no link to a gateway</td>
 			</tr>
 			<tr>
 					<td>Security groups (5.3.2)</td>
 					<td>Only 80 and 443 open to everyone</td>
-					<td>TODO</td>
+					<td>80 and 443 open to everyone; 22 open to two single addresses; RDS source not shown</td>
 			</tr>
 			<tr>
 					<td>S3 gateway endpoint (5.3.3)</td>
 					<td>Available</td>
-					<td>TODO</td>
+					<td>Available; associated with the public route table on the afternoon of 24 December, no screenshot of the route</td>
 			</tr>
 			<tr>
 					<td>Raw data in S3</td>
 					<td>New files after each run</td>
-					<td>TODO</td>
+					<td>The bucket has folders <code>source=…</code>; new files after each run not checked</td>
 			</tr>
 	</tbody>
 </table>
 <h2 id="known-limitations">Known limitations</h2>
 <ul>
-<li>Player data is missing from 17:08 on 18 December to 00:05 on 24 December and cannot be recovered.</li>
+<li>Player data is missing from 17:08 on 18 December to the first collection on 24 December (started 00:05, finished 00:08) and cannot be recovered.</li>
 <li>IGDB and SteamSpy are not collected yet.</li>
 <li>Seven-day growth needs 14 days of data.</li>
-<li>The pipeline still reads keys from <code>.env.prod</code>.</li>
+<li>The pipeline still reads its API keys from <code>.env.prod</code>. They are not in Parameter Store yet.</li>
+<li>The website header shows the label Development, although it runs on the production server.</li>
 <li><code>dump_core_marts</code> failed on 24 December.</li>
 </ul>
 

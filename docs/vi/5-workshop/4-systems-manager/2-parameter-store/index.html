@@ -1391,7 +1391,7 @@
 
 	<p>Parameter Store giữ các giá trị cấu hình trong AWS. Giá trị kiểu <code>SecureString</code> được mã hoá.</p>
 
-<div class="notices note" ><p><strong>TODO:</strong> xác nhận bằng ảnh những parameter nào đã được tạo cho GamePulse. Trước khi có ảnh, trang này chỉ là hướng dẫn.</p>
+<div class="notices note" ><p><strong>Trong GamePulse.</strong> Hiện mới có hai parameter: <code>/gamepulse/prod/AWS_REGION</code> (String) và <code>/gamepulse/prod/SECRET_TEST</code> (SecureString), sửa lần cuối ngày 19/12/2026. API key chưa được lưu vào Parameter Store.</p>
 </div>
 
 <h2 id="1-tạo-parameter">1. Tạo parameter</h2>
@@ -1403,7 +1403,7 @@
 <li>Chọn kiểu <strong>SecureString</strong>.</li>
 <li>Dán giá trị rồi tạo parameter.</li>
 </ol>
-<div class="shot-todo"><strong>TODO</strong> · Danh sách parameter với tên và kiểu<br>Ảnh cần có: danh sách parameter, thấy tên và kiểu SecureString, không có giá trị.<br><code>static/images/5-workshop/parameter-store.png</code></div>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/parameter-store.png" alt="Parameter Store: /gamepulse/prod/AWS_REGION (String) và /gamepulse/prod/SECRET_TEST (SecureString), sửa ngày 19/12/2026"><figcaption>Parameter Store: /gamepulse/prod/AWS_REGION (String) và /gamepulse/prod/SECRET_TEST (SecureString), sửa ngày 19/12/2026</figcaption></figure>
 <p><strong>Kết quả mong đợi.</strong> Parameter có trong danh sách với kiểu <code>SecureString</code>. Giá trị vẫn được ẩn.</p>
 <h2 id="2-liệt-kê-mà-không-lộ-giá-trị">2. Liệt kê mà không lộ giá trị</h2>
 <p><strong>Mục đích.</strong> Biết đang có những gì mà không làm lộ bí mật.</p>
@@ -1414,8 +1414,8 @@
 </code></pre>
 <p><strong>Kết quả mong đợi.</strong> Một bảng gồm tên, kiểu và phiên bản, không có giá trị.</p>
 <h2 id="hạn-chế-hiện-tại-trong-gamepulse">Hạn chế hiện tại trong GamePulse</h2>
-<p>Pipeline vẫn đọc key từ file <code>.env.prod</code> trên máy chủ. Parameter Store là nơi lưu các giá trị ở dạng mã hoá. Như vậy trên máy chủ vẫn có một bản đọc được, nên phải giới hạn người vào được máy.</p>
-<p>Bước cải thiện tiếp theo là nạp giá trị từ Parameter Store khi container khởi động, và chỉ cho instance role đọc đường dẫn riêng của dự án.</p>
+<p>Pipeline đọc API key từ file <code>.env.prod</code> trên máy chủ. Key chưa có trong Parameter Store. Bản đọc được duy nhất nằm trên máy chủ, nên phải giới hạn người vào được máy.</p>
+<p>Hướng cải thiện là lưu key vào Parameter Store dạng <code>SecureString</code>, nạp khi container khởi động, và chỉ cho instance role đọc đường dẫn riêng của dự án.</p>
 
 
 

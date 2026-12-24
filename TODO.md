@@ -2,39 +2,32 @@
 
 Những thông tin còn thiếu, không tự điền vào báo cáo. Mỗi mục cần sửa ở cả bản Anh và bản Việt.
 
-## Ảnh cần chụp
+## Ảnh
 
-Ảnh gốc để trong `_anh-goc/` (đã gitignore, không bao giờ commit). Che bằng khối đặc: Account ID, ARN, IP, email, số điện thoại, tên tài khoản, endpoint RDS, key, mật khẩu. Xoá metadata rồi lưu đúng tên dưới đây; khung TODO tự biến mất. Kiểm tra lại chú thích cho khớp với ảnh.
+Ảnh gốc để trong `_anh-goc/` (đã gitignore, không bao giờ commit). Che bằng khối đặc: Account ID, ARN, IP, email, số điện thoại, tên tài khoản, endpoint RDS, key, mật khẩu; che thêm ID tài nguyên và tên miền. Xoá metadata rồi lưu vào `static/images/`. Không chụp thêm ảnh: chỉ dùng ảnh đang có.
 
-Trong `static/images/5-workshop/`:
+- [x] Đã chèn ảnh vào 5.3.1, 5.3.2, 5.3.3, 5.4.2, 5.5.2, 5.6.1, 5.6.2, 5.7 và Proposal mục 3
+- [x] Đã bỏ khung ảnh không có: Fleet Manager (5.4.1), shell Session Manager (5.4.1, ảnh 132×32 quá nhỏ), ảnh cá nhân (trang đầu)
+- [x] Không dùng `architecture.jpg`; giữ sơ đồ mermaid
+- [x] `Manageroottable.png`: đã che ID và chèn vào 5.3.3 (bước chọn route table public, trước khi bấm Modify route tables)
 
-- [ ] `02-vpc-resource-map.png` (5.3.1): tab Resource map của VPC
-- [ ] `03-security-groups.png` (5.3.2): quy tắc inbound của group EC2 và RDS
-- [ ] `s3-gateway-endpoint.png` (5.3.3): endpoint kiểu Gateway, trạng thái Available
-- [ ] `04-managed-node.png` (5.4.1, không bắt buộc, chưa có thì không hiện khung): Fleet Manager
-- [ ] `05-session-manager.png` (5.4.1): shell Session Manager
-- [ ] `parameter-store.png` (5.4.2): danh sách parameter, không có giá trị
-- [ ] `06-sts-assume-role.png` (5.5.2): kết quả get-caller-identity
-- [ ] `pipeline-running.png` (5.6.1): trạng thái hoặc log pipeline
-- [ ] `dbt-success.png` (5.6.2): log dbt thành công
-- [ ] `07-verification.png` (5.7): trang Data Sources
+## Đã khớp chữ với ảnh
 
-Nơi khác:
-
-- [ ] `static/images/2-proposal/s3-raw-data.png` (Proposal mục 3): file dữ liệu gốc trong S3
-- [ ] `static/images/profile.jpg` (trang đầu, không bắt buộc; không dùng thì xoá dòng `screenshot`)
-
-## Chỉ viết là "đã làm" khi có ảnh
-
-- [ ] Đã tạo S3 gateway endpoint (5.3.3, 5.7, Blog 1)
-- [ ] Đã tạo parameter (5.4.2)
-- [ ] Đã ghi dữ liệu gốc vào S3 (Proposal, 5.7)
-- [ ] Subnet và security group đúng như thiết kế (5.1, 5.3, 5.7, Proposal)
+- [x] S3 gateway endpoint: Gateway, Available, gắn vào bảng định tuyến công khai chiều 24/12/2026 (5.3.3, 5.7, Blog 1, Proposal). Ảnh route table chụp trước khi gắn, không có ảnh tuyến sau khi gắn
+- [x] Parameter: chỉ có `AWS_REGION` và `SECRET_TEST`, chưa có API key (5.4, 5.4.2, 5.7, Blog 2, Proposal)
+- [x] VPC mặc định `172.31.0.0/16`, nhóm không tạo mới (5.1, 5.3.1, 5.3.3, Proposal)
+- [x] Security group: EC2 `launch-wizard-1`, cổng 22 mở cho vài IP; nguồn của group RDS chưa xác nhận (5.3.2, 5.7, Proposal)
+- [x] STS kiểm tra bằng boto3 trong container pipeline (5.5.2, Blog 3)
+- [x] Giờ trong log là UTC; dbt (`transform_hourly`) thành công lần đầu 19:20 UTC ngày 23/12 = 02:20 ngày 24/12 giờ Việt Nam (5.6.1, 5.6.2, Proposal)
+- [x] Nhãn "Development" trên web ghi vào phần hạn chế (5.7, Proposal)
+- [ ] Dữ liệu gốc trong S3: ảnh chỉ thấy các thư mục `source=…`, chưa có minh chứng file mới sau mỗi lần chạy (Proposal, 5.7)
+- [ ] Nguồn của quy tắc cổng 5432 trong group RDS chưa xác nhận (5.3.2)
 
 ## Thông tin còn thiếu
 
 - [ ] Worklog tuần 1–4, 6–8, 11: mục tiêu, công việc, kết quả
 - [ ] Worklog tuần 10: việc khác ngoài ngày 24/12
+- [x] Mốc thời gian: lượt lấy số người chơi đầu tiên bắt đầu 00:05, hoàn tất 00:08 ngày 24/12 giờ Việt Nam (5.6.1, 5.7, worklog tuần 10, Proposal, Blog 2); chú thích ảnh log chỉ dùng mốc 00:08
 - [ ] Kết quả thử đăng nhập GitHub vào AWS ngày 19/12 (Proposal, 5.5.2)
 - [ ] Nguyên nhân bước `dump_core_marts` lỗi: đọc log (khả năng: `pg_dump` 16 với server PostgreSQL 18)
 - [ ] Nghiệm thu production và ngày thực hiện

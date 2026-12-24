@@ -1392,15 +1392,23 @@ graph TB
   ADMIN[Administrator] --> SSM[Session Manager]
   SSM --> PIPE
   STS[AWS STS] -->|temporary credentials| PIPE
-  subgraph PUB["Public subnet: EC2 t3.small, Docker Compose"]
-    CADDY[Caddy] --> SVC["catalog, analytics, admin"]
-    PIPE["pipeline, dbt"]
-  end
-  subgraph PRI["Private subnets"]
-    RDS[(RDS PostgreSQL 18)]
+  subgraph VPC["Default VPC, 172.31.0.0/16"]
+    subgraph PUB["Public subnet: EC2 t3.small, Docker Compose"]
+      CADDY[Caddy] --> SVC["catalog, analytics, admin"]
+      PIPE["pipeline, dbt (image built on EC2)"]
+    end
+    subgraph PRI["Private subnets"]
+      RDS[(RDS PostgreSQL 18)]
+    end
+    S3GW[S3 gateway endpoint]
   end
   SVC --> RDS
   PIPE --> RDS
+  PIPE -->|raw responses| S3GW --> S3[(Amazon S3)]
+  ATH[Amazon Athena] -->|reads files| S3
+  ATH -->|table metadata| GLUE[AWS Glue Data Catalog]
+  CW[Amazon CloudWatch] -->|alarm| SNS[Amazon SNS]
+  BUD[AWS Budgets]
 </div>
 
 <table>
@@ -1414,6 +1422,10 @@ graph TB
 			<tr>
 					<td>Region</td>
 					<td>Sydney, <code>ap-southeast-2</code></td>
+			</tr>
+			<tr>
+					<td>Network</td>
+					<td>The default VPC already in the account, <code>172.31.0.0/16</code>; the team did not create a new VPC</td>
 			</tr>
 			<tr>
 					<td>Server</td>
@@ -1433,7 +1445,7 @@ graph TB
 			</tr>
 	</tbody>
 </table>
-<p>The diagram shows the network as designed. <strong>TODO:</strong> confirm the subnets with the screenshots in section 5.3.</p>
+<p>The diagram follows the team&rsquo;s architecture. Section 5.3 shows the subnets, route tables, security groups and S3 gateway endpoint in the AWS Console.</p>
 <h2 id="services-in-this-workshop">Services in this workshop</h2>
 <table>
 	<thead>

@@ -40,7 +40,7 @@ A single server in one VPC only needs the first kind.
 
 ## Status in GamePulse
 
-**TODO:** state whether the endpoint has been created, once there is a screenshot. The steps are in [Workshop 5.3.3]({{< relref "/5-workshop/3-vpc/3-s3-gateway-endpoint" >}}).
+The endpoint is in place, with type Gateway and status Available. I associated it with the public route table on the afternoon of 24 December 2026. The steps are in [Workshop 5.3.3]({{< relref "/5-workshop/3-vpc/3-s3-gateway-endpoint" >}}).
 
 ## What I take from this
 

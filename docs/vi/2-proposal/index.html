@@ -1472,7 +1472,7 @@ graph TB
 graph TB
   subgraph SERVER["EC2 t3.small, Docker Compose"]
     CADDY[Caddy gateway] --> SVC["catalog, analytics, admin"]
-    PIPE["pipeline, dbt"]
+    PIPE["pipeline, dbt (image build trên EC2)"]
   end
   U[Người dùng web] --> CADDY
   ADMIN[Quản trị viên] --> SSM[Session Manager]
@@ -1481,18 +1481,24 @@ graph TB
   API["Steam, IsThereAnyDeal"] --> PIPE
   SVC --> RDS[(RDS PostgreSQL 18)]
   PIPE --> RDS
+  PIPE -->|phản hồi gốc| S3GW[S3 gateway endpoint] --> S3[(Amazon S3)]
+  ATH[Amazon Athena] -->|đọc file| S3
+  ATH -->|metadata của bảng| GLUE[AWS Glue Data Catalog]
+  CW[Amazon CloudWatch] -->|cảnh báo| SNS[Amazon SNS]
+  BUD[AWS Budgets]
 </div>
 
 <ul>
-<li><strong>EC2 <code>t3.small</code></strong> chạy các container của ứng dụng bằng Docker Compose.</li>
-<li><strong>RDS PostgreSQL 18, <code>db.t4g.micro</code>, Single-AZ</strong> lưu dữ liệu. Theo thiết kế, database không mở ra internet và chỉ nhận kết nối từ security group của ứng dụng.</li>
+<li><strong>EC2 <code>t3.small</code></strong> chạy các container của ứng dụng bằng Docker Compose. Máy nằm trong VPC mặc định (<code>172.31.0.0/16</code>); nhóm dùng VPC có sẵn, không tạo mới. Em build image pipeline trên chính máy này.</li>
+<li><strong>RDS PostgreSQL 18, <code>db.t4g.micro</code>, Single-AZ</strong> lưu dữ liệu. Database đặt <strong>Publicly accessible: No</strong>. Security group của nó có một quy tắc inbound, PostgreSQL cổng 5432; ảnh không cho thấy nguồn.</li>
 <li><strong>Caddy</strong> phục vụ trang web qua HTTPS với tên miền DuckDNS.</li>
 <li><strong>Không dùng NAT gateway</strong>, vì chỉ máy EC2 cần gọi ra internet.</li>
 <li><strong>Session Manager</strong> cho quản trị viên mở shell mà không cần SSH key.</li>
 <li><strong>AWS STS</strong> cấp quyền tạm thời cho instance role, nên pipeline không cần AWS access key.</li>
+<li><strong>Kiến trúc của nhóm còn có:</strong> S3 gateway endpoint, Amazon Athena cùng AWS Glue Data Catalog để truy vấn file trong S3, cảnh báo Amazon CloudWatch gửi qua Amazon SNS, và AWS Budgets.</li>
 </ul>
-<p>Production được cấu hình lưu phản hồi gốc vào Amazon S3 (<code>RAW_STORAGE=s3</code>). <strong>TODO:</strong> xác nhận bằng ảnh rằng file đã có ở đó.</p>
-<div class="shot-todo"><strong>TODO</strong> · Dữ liệu gốc trong Amazon S3<br>Ảnh cần có: thư mục dữ liệu gốc trong bucket S3, thấy file và giờ tải lên. Che tên bucket và Account ID.<br><code>static/images/2-proposal/s3-raw-data.png</code></div>
+<p>Production được cấu hình lưu phản hồi gốc vào Amazon S3 (<code>RAW_STORAGE=s3</code>). Ảnh cho thấy các thư mục <code>source=…</code> trong bucket.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/2-proposal/s3-raw-data.png" alt="Các thư mục source=itad/, source=steam_reviews/, source=steam_store/ và source=steam_web_api/ trong bucket S3"><figcaption>Các thư mục source=itad/, source=steam_reviews/, source=steam_store/ và source=steam_web_api/ trong bucket S3</figcaption></figure>
 <p><strong>Đánh đổi chính.</strong> Các service dùng chung một database ở chế độ chỉ đọc. Toàn bộ dữ liệu do một pipeline tạo ra, nên ở quy mô này việc tách database làm tăng công sức mà không có lợi ích rõ ràng.</p>
 <h2 id="4-triển-khai-kỹ-thuật">4. Triển khai kỹ thuật</h2>
 <h3 id="phần-của-em-dữ-liệu">Phần của em: dữ liệu</h3>
@@ -1504,12 +1510,12 @@ graph TB
 </ul>
 <h3 id="phần-của-em-aws">Phần của em: AWS</h3>
 <ul>
-<li><strong>VPC:</strong> subnet công khai và riêng tư, bảng định tuyến và security group. <strong>TODO:</strong> bổ sung minh chứng từ tài khoản AWS của dự án.</li>
+<li><strong>VPC:</strong> GamePulse dùng VPC mặc định (<code>172.31.0.0/16</code>); nhóm không tạo VPC mới. Em đã kiểm tra subnet, bảng định tuyến và security group, và chiều ngày 24/12/2026 em gắn S3 gateway endpoint vào bảng định tuyến công khai. Ảnh nằm ở <a href="/gamepulse-internship-report/vi/5-workshop/3-vpc/">Workshop 5.3</a>.</li>
 <li><strong>Systems Manager:</strong> ngày 24/12/2026, em mở shell trên máy EC2 bằng Session Manager, build image pipeline và bật pipeline.</li>
 <li><strong>STS:</strong> pipeline dùng quyền tạm thời của instance role. Không lưu AWS access key nào cho pipeline.</li>
-<li><strong>Quyền trong database:</strong> ban đầu dbt báo lỗi <code>must be owner of view</code>, vì 11 view khôi phục từ dump thuộc user <code>postgres</code>. Em chuyển chúng sang <code>pipeline</code>, và dbt chạy thành công từ 02:20 cùng ngày.</li>
+<li><strong>Quyền trong database:</strong> ban đầu dbt báo lỗi <code>must be owner of view</code>, vì 11 view khôi phục từ dump thuộc user <code>postgres</code>. Em chuyển chúng sang <code>pipeline</code>, và dbt chạy thành công từ 02:20 cùng ngày, giờ Việt Nam (19:20 UTC ngày 23/12).</li>
 </ul>
-<p>Pipeline đọc API key từ file <code>.env.prod</code> trên máy chủ. Parameter Store là nơi lưu các giá trị này ở dạng mã hoá.</p>
+<p>Pipeline đọc API key từ file <code>.env.prod</code> trên máy chủ. Parameter Store hiện mới có <code>AWS_REGION</code> và <code>SECRET_TEST</code>; API key chưa được lưu ở đó.</p>
 <p>Phần <a href="/gamepulse-internship-report/vi/5-workshop/">workshop</a> hướng dẫn từng bước các chủ đề này.</p>
 <h3 id="phân-công-phần-aws">Phân công phần AWS</h3>
 <table>
@@ -1698,12 +1704,12 @@ graph TB
 			<tr>
 					<td>Lộ thông tin xác thực</td>
 					<td>Truy cập trái phép</td>
-					<td>Dùng thông tin xác thực tạm thời, Parameter Store, không để bí mật trong Git</td>
+					<td>Dùng thông tin xác thực tạm thời, không để bí mật trong Git; chuyển API key sang Parameter Store là hướng cải thiện</td>
 			</tr>
 			<tr>
 					<td>Database truy cập được từ internet</td>
 					<td>Mất hoặc bị đánh cắp dữ liệu</td>
-					<td>Subnet riêng tư và security group chỉ cho phép ứng dụng</td>
+					<td>Subnet riêng tư, Publicly accessible là No, security group giới hạn cổng 5432</td>
 			</tr>
 			<tr>
 					<td>Chi phí vượt credit</td>
@@ -1724,10 +1730,11 @@ graph TB
 </table>
 <h3 id="hạn-chế-hiện-tại">Hạn chế hiện tại</h3>
 <ul>
-<li><strong>Thiếu dữ liệu người chơi.</strong> Không có dữ liệu từ 17:08 ngày 18/12 đến 00:05 ngày 24/12/2026 (giờ Việt Nam). Steam chỉ trả về số người chơi hiện tại, nên không lấy bù được.</li>
+<li><strong>Thiếu dữ liệu người chơi.</strong> Không có dữ liệu từ 17:08 ngày 18/12 đến lượt lấy đầu tiên ngày 24/12/2026, bắt đầu lúc 00:05 và hoàn tất lúc 00:08 (giờ Việt Nam). Steam chỉ trả về số người chơi hiện tại, nên không lấy bù được.</li>
 <li><strong>Nguồn chưa thu thập.</strong> IGDB và SteamSpy chưa có dữ liệu.</li>
 <li><strong>Chỉ số tăng trưởng 7 ngày cần 14 ngày dữ liệu.</strong> Tính từ lúc chạy lại ngày 24/12, đủ 14 ngày liên tục là 07/01/2027, sau khi kỳ thực tập kết thúc. Công thức chỉ xét thời gian từ lần ghi đầu tiên, nên con số có thể hiện ra từ 31/12. Khi đó nó so với một tuần thiếu phần lớn dữ liệu, nên chưa đáng tin.</li>
-<li><strong>API key nằm trong file.</strong> Pipeline đọc key từ <code>.env.prod</code> trên máy chủ, chưa đọc thẳng từ Parameter Store.</li>
+<li><strong>API key nằm trong file.</strong> Pipeline đọc key từ <code>.env.prod</code> trên máy chủ. Key chưa có trong Parameter Store.</li>
+<li><strong>Nhãn môi trường sai.</strong> Đầu trang web hiện Development, dù web chạy trên máy chủ production.</li>
 <li><strong>Bước dump hằng ngày bị lỗi.</strong> Ngày 24/12, bước cuối <code>dump_core_marts</code> không chạy được. Nguyên nhân chưa được xác nhận. Một khả năng là image pipeline cài <code>pg_dump</code> 16, còn server chạy PostgreSQL 18. Lỗi này không ảnh hưởng web.</li>
 <li><strong>Ngân sách là ước tính.</strong> Em chưa đối chiếu với hoá đơn thật.</li>
 </ul>
@@ -1742,7 +1749,7 @@ graph TB
 	<tbody>
 			<tr>
 					<td>Theo dõi 1.000 game</td>
-					<td>Lấy số người chơi mỗi giờ trên AWS từ 00:05 ngày 24/12</td>
+					<td>Lấy số người chơi mỗi giờ trên AWS từ ngày 24/12; lượt đầu tiên bắt đầu lúc 00:05 và hoàn tất lúc 00:08</td>
 			</tr>
 			<tr>
 					<td>Dữ liệu tin cậy, có kiểm thử</td>
@@ -1758,7 +1765,7 @@ graph TB
 			</tr>
 			<tr>
 					<td>Triển khai AWS an toàn</td>
-					<td>Đã dùng Session Manager và quyền tạm thời; minh chứng phần mạng TODO</td>
+					<td>Đã dùng Session Manager và quyền tạm thời; RDS không mở công khai; S3 gateway endpoint ở trạng thái Available</td>
 			</tr>
 			<tr>
 					<td>Chỉ số xu hướng</td>

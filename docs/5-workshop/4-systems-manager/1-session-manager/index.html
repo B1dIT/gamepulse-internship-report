@@ -1399,7 +1399,6 @@
 <li>Check that the role includes the policy <code>AmazonSSMManagedInstanceCore</code>.</li>
 <li>In <strong>Systems Manager</strong>, open <strong>Fleet Manager</strong> and find the instance.</li>
 </ol>
-
 <p><strong>Expected result.</strong> The instance is listed and its ping status is <strong>Online</strong>.</p>
 <h2 id="2-open-a-session">2. Open a session</h2>
 <p><strong>Purpose.</strong> Gives a shell in the browser, without an SSH key.</p>
@@ -1409,7 +1408,6 @@
 <li>Open the <strong>Session Manager</strong> tab and choose <strong>Connect</strong>.</li>
 <li>Run <code>whoami</code>.</li>
 </ol>
-<div class="shot-todo"><strong>TODO</strong> · A Session Manager shell on the instance<br>Needed: a Session Manager shell after running whoami. Hide the instance ID and account name.<br><code>static/images/5-workshop/05-session-manager.png</code></div>
 <p><strong>Expected result.</strong> A shell opens in the browser and <code>whoami</code> prints <code>ssm-user</code>.</p>
 <h2 id="in-gamepulse">In GamePulse</h2>
 <p>I used this method at 00:03 on 24 December 2026 (Vietnam time) to start the pipeline. Section <a href="/gamepulse-internship-report/5-workshop/6-data-pipeline/1-build-and-enable/">5.6.1</a> describes that work.</p>

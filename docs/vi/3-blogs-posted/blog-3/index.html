@@ -1430,7 +1430,7 @@
 <p>Một lệnh là đủ để xem danh tính đang dùng:</p>
 <pre><code class="language-bash">aws sts get-caller-identity --query Arn --output text
 </code></pre>
-<p>Trên máy chủ có role, câu trả lời chứa <code>assumed-role</code>. Câu trả lời cũng chứa Account ID, nên phải che trước khi chia sẻ ảnh. <a href="/gamepulse-internship-report/vi/5-workshop/5-sts/">Workshop 5.5</a> có hướng dẫn.</p>
+<p>Trên máy chủ có role, câu trả lời chứa <code>assumed-role</code>. Câu trả lời cũng chứa Account ID, nên phải che trước khi chia sẻ ảnh. Trên máy chủ GamePulse, em gọi cùng hàm này bằng boto3 trong container pipeline; <a href="/gamepulse-internship-report/vi/5-workshop/5-sts/">Workshop 5.5</a> có hướng dẫn.</p>
 <h2 id="điều-sts-không-giải-quyết-được">Điều STS không giải quyết được</h2>
 <ul>
 <li><strong>Key của dịch vụ khác.</strong> Steam và IsThereAnyDeal có key riêng, và vẫn phải lưu chúng ở đâu đó.</li>

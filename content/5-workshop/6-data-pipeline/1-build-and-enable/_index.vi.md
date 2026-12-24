@@ -58,7 +58,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod ps pipeline
 docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 50 pipeline
 ```
 
-{{< screenshot src="5-workshop/pipeline-running.png" caption="Trạng thái và log của pipeline trên máy chủ" need="Ảnh cần có: trạng thái container pipeline hoặc log lượt lấy số người chơi đầu tiên, có giờ. Che key và địa chỉ." >}}
+{{< screenshot src="5-workshop/pipeline-running.png" caption="Log container pipeline, giờ UTC (giờ Việt Nam là UTC+7), ngày 24/12/2026 từ 02:08 đến 09:08 UTC, tức 09:08 đến 16:08 giờ Việt Nam: các lượt ingest_players_hourly (1.000 bản ghi) và transform_hourly (110 bản ghi) mỗi giờ, đều success" need="Ảnh cần có: trạng thái container pipeline hoặc log lượt lấy số người chơi đầu tiên, có giờ. Che key và địa chỉ." >}}
 
 **Kết quả mong đợi.** Trạng thái là **Up** và log có một lượt lấy số người chơi.
 
@@ -67,7 +67,8 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod logs --tail 50 pi
 | Giờ Việt Nam | Sự việc |
 |---|---|
 | 00:03 | Em mở Session Manager, build image và bật pipeline |
-| 00:05 | Số người chơi bắt đầu về lại |
+| 00:05 | Lượt lấy số người chơi đầu tiên bắt đầu |
+| 00:08 | Lượt lấy số người chơi đầu tiên hoàn tất |
 | 02:20 | dbt thành công sau khi [sửa quyền sở hữu]({{< relref "/5-workshop/6-data-pipeline/2-fix-view-ownership" >}}) |
 | 08:00 | Lần chạy hằng ngày đầu tiên |
 
@@ -83,4 +84,4 @@ Kết quả lần chạy hằng ngày:
 
 Chưa rõ vì sao bước dump lỗi, và web không bị ảnh hưởng. Một khả năng là lệch phiên bản: image của dự án cài `pg_dump` 16, bản này từ chối dump server PostgreSQL 18. **TODO:** xác nhận trong log.
 
-Dữ liệu người chơi từ 17:08 ngày 18/12 đến 00:05 ngày 24/12 bị thiếu. Steam chỉ cho biết số người chơi hiện tại, nên không lấy bù được.
+Dữ liệu người chơi từ 17:08 ngày 18/12 đến lượt lấy đầu tiên ngày 24/12 (bắt đầu 00:05, hoàn tất 00:08) bị thiếu. Steam chỉ cho biết số người chơi hiện tại, nên không lấy bù được.

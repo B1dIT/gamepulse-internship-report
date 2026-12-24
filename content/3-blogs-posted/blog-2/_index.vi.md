@@ -32,11 +32,11 @@ Máy chủ cần ba thứ: agent, một instance role có đúng policy, và đ�
 2. Build image pipeline ngay trên máy chủ.
 3. Bật pipeline.
 
-Số người chơi về lại lúc 00:05. CloudShell khi đó không dùng được vì tài khoản đang chờ xác minh, nên có shell ngay trên trình duyệt càng quan trọng.
+Lượt lấy số người chơi đầu tiên bắt đầu lúc 00:05 và hoàn tất lúc 00:08. CloudShell khi đó không dùng được vì tài khoản đang chờ xác minh, nên có shell ngay trên trình duyệt càng quan trọng.
 
 ## Giữ bí mật
 
-Systems Manager còn có Parameter Store, nơi lưu giá trị ở dạng mã hoá. GamePulse mới làm được một phần. Pipeline vẫn đọc key từ một file trên máy chủ, còn Parameter Store là nơi lưu mã hoá. Bước cải thiện tiếp theo là đọc thẳng từ đó.
+Systems Manager còn có Parameter Store, nơi lưu giá trị ở dạng mã hoá. GamePulse mới bắt đầu. Parameter Store hiện có hai giá trị, không giá trị nào là API key. Pipeline đọc key từ một file trên máy chủ. Chuyển key sang Parameter Store là bước cải thiện tiếp theo.
 
 ## Điều em rút ra
 

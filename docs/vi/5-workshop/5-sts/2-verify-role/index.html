@@ -1391,16 +1391,16 @@
 
 	<h2 id="1-hỏi-xem-máy-chủ-là-ai">1. Hỏi xem máy chủ là ai</h2>
 <p><strong>Mục đích.</strong> Xác nhận máy chủ dùng role, không dùng danh tính cá nhân.</p>
-<p><strong>Thao tác.</strong> Chạy lệnh này trong shell Session Manager. Lệnh che Account ID và ID máy chủ.</p>
-<pre><code class="language-bash">aws sts get-caller-identity --query Arn --output text \
-  | sed -E 's/[0-9]{12}/************/; s#/i-[0-9a-f]+#/&lt;INSTANCE_ID&gt;#'
+<p><strong>Thao tác.</strong> Trong shell Session Manager, gọi STS bằng boto3 bên trong container pipeline. Container dùng instance role, giống như pipeline.</p>
+<pre><code class="language-bash">sudo docker exec project-gamepulse-pipeline-1 python -c &quot;import boto3; print(boto3.client('sts', region_name='ap-southeast-2').get_caller_identity()['Arn'])&quot;
 </code></pre>
-<div class="shot-todo"><strong>TODO</strong> · Danh tính do STS trả về trên máy chủ<br>Ảnh cần có: kết quả get-caller-identity trên máy chủ, thấy assumed-role. Che Account ID và ARN đầy đủ.<br><code>static/images/5-workshop/06-sts-assume-role.png</code></div>
+<p>Kết quả có Account ID và ID máy chủ. Phải che cả hai trước khi chia sẻ.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/06-sts-assume-role.png" alt="get_caller_identity qua boto3 trong container pipeline in ra ARN có assumed-role/gamepulse-ec2-role"><figcaption>get_caller_identity qua boto3 trong container pipeline in ra ARN có assumed-role/gamepulse-ec2-role</figcaption></figure>
 <p><strong>Kết quả mong đợi.</strong> Kết quả có <code>assumed-role/</code>, theo sau là tên instance role.</p>
 <h2 id="2-thử-một-việc-ngoài-quyền-của-role">2. Thử một việc ngoài quyền của role</h2>
 <p><strong>Mục đích.</strong> Role tốt chỉ cho phép những gì ứng dụng cần.</p>
-<p><strong>Thao tác.</strong> Liệt kê các mạng, việc mà pipeline không bao giờ cần làm.</p>
-<pre><code class="language-bash">aws ec2 describe-vpcs --region ap-southeast-2 2&gt;&amp;1 | grep -o UnauthorizedOperation
+<p><strong>Thao tác.</strong> Cũng từ container đó, liệt kê các mạng, việc mà pipeline không bao giờ cần làm.</p>
+<pre><code class="language-bash">sudo docker exec project-gamepulse-pipeline-1 python -c &quot;import boto3; boto3.client('ec2', region_name='ap-southeast-2').describe_vpcs()&quot; 2&gt;&amp;1 | grep -o UnauthorizedOperation
 </code></pre>
 <p><strong>Kết quả mong đợi.</strong> <code>UnauthorizedOperation</code>. Nếu lệnh không in ra gì, role đang có nhiều quyền hơn mức cần.</p>
 <h2 id="sts-và-github">STS và GitHub</h2>

@@ -26,8 +26,6 @@ title: "Internship Report"
 
 </div>
 
-{{< screenshot src="profile.jpg" caption="Profile photo (optional)" >}}
-
 ## About the project
 
 GamePulse collects PC game data from several public sources and turns it into prices, player counts and review metrics that can be explored by game, by genre and over time. It is a four-person project hosted in the AWS Sydney region (`ap-southeast-2`).

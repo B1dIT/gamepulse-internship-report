@@ -1427,9 +1427,9 @@
 <li>Build image pipeline ngay trên máy chủ.</li>
 <li>Bật pipeline.</li>
 </ol>
-<p>Số người chơi về lại lúc 00:05. CloudShell khi đó không dùng được vì tài khoản đang chờ xác minh, nên có shell ngay trên trình duyệt càng quan trọng.</p>
+<p>Lượt lấy số người chơi đầu tiên bắt đầu lúc 00:05 và hoàn tất lúc 00:08. CloudShell khi đó không dùng được vì tài khoản đang chờ xác minh, nên có shell ngay trên trình duyệt càng quan trọng.</p>
 <h2 id="giữ-bí-mật">Giữ bí mật</h2>
-<p>Systems Manager còn có Parameter Store, nơi lưu giá trị ở dạng mã hoá. GamePulse mới làm được một phần. Pipeline vẫn đọc key từ một file trên máy chủ, còn Parameter Store là nơi lưu mã hoá. Bước cải thiện tiếp theo là đọc thẳng từ đó.</p>
+<p>Systems Manager còn có Parameter Store, nơi lưu giá trị ở dạng mã hoá. GamePulse mới bắt đầu. Parameter Store hiện có hai giá trị, không giá trị nào là API key. Pipeline đọc key từ một file trên máy chủ. Chuyển key sang Parameter Store là bước cải thiện tiếp theo.</p>
 <h2 id="điều-em-rút-ra">Điều em rút ra</h2>
 <p>Session Manager giải quyết việc vào máy chủ, nhưng không báo cho ai biết dữ liệu đã ngừng. Khoảng trống từ 18 đến 24/12 không lấp lại được, vì Steam chỉ cho biết số người chơi hiện tại. Có cánh cửa tốt thì vẫn cần chuông báo động.</p>
 

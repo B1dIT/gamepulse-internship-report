@@ -1391,7 +1391,7 @@
 
 	<p>S3 gateway endpoint cho VPC một đường riêng tới Amazon S3, nên lưu lượng này không cần đi qua internet gateway. Endpoint không tính phí.</p>
 
-<div class="notices note" ><p><strong>TODO:</strong> xác nhận bằng ảnh rằng endpoint đã được tạo trong VPC của GamePulse hay chưa. Trước khi có ảnh, trang này chỉ là hướng dẫn.</p>
+<div class="notices note" ><p><strong>Trong GamePulse.</strong> Endpoint đã có, kiểu <strong>Gateway</strong>, trạng thái <strong>Available</strong>. Em đã gắn endpoint vào bảng định tuyến công khai chiều ngày 24/12/2026.</p>
 </div>
 
 <h2 id="1-tạo-endpoint">1. Tạo endpoint</h2>
@@ -1400,11 +1400,12 @@
 <ol>
 <li>Mở <strong>VPC</strong>, vào <strong>Endpoints</strong>, chọn <strong>Create endpoint</strong>.</li>
 <li>Chọn <strong>AWS services</strong>, rồi chọn dịch vụ có tên kết thúc bằng <code>.s3</code> và kiểu <strong>Gateway</strong>.</li>
-<li>Chọn VPC của GamePulse và bảng định tuyến mà subnet của EC2 đang dùng.</li>
+<li>Chọn VPC mặc định mà GamePulse đang dùng và bảng định tuyến mà subnet của EC2 đang dùng.</li>
 <li>Giữ policy full access cho lần thử đầu, rồi tạo endpoint.</li>
 </ol>
-<div class="shot-todo"><strong>TODO</strong> · S3 gateway endpoint trên VPC console<br>Ảnh cần có: endpoint trên VPC console, thấy kiểu Gateway và trạng thái Available. Che các ID.<br><code>static/images/5-workshop/s3-gateway-endpoint.png</code></div>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/s3-gateway-endpoint.png" alt="VPC endpoint gamepulse-s3-endpoi… kiểu Gateway, trạng thái Available, dịch vụ com.amazonaws.ap-southeast-2.s3"><figcaption>VPC endpoint gamepulse-s3-endpoi… kiểu Gateway, trạng thái Available, dịch vụ com.amazonaws.ap-southeast-2.s3</figcaption></figure>
 <p><strong>Kết quả mong đợi.</strong> Endpoint có trạng thái <strong>Available</strong>.</p>
+<figure class="shot"><img src="/gamepulse-internship-report/images/5-workshop/endpoint-route-tables.png" alt="Manage route tables của endpoint: đã chọn bảng định tuyến công khai (Main: Yes, 3 subnet), không chọn RDS-Pvt-rt. Ảnh chụp trước khi bấm Modify route tables"><figcaption>Manage route tables của endpoint: đã chọn bảng định tuyến công khai (Main: Yes, 3 subnet), không chọn RDS-Pvt-rt. Ảnh chụp trước khi bấm Modify route tables</figcaption></figure>
 <h2 id="2-kiểm-tra-tuyến">2. Kiểm tra tuyến</h2>
 <p><strong>Mục đích.</strong> Endpoint chỉ có tác dụng với subnet mà bảng định tuyến có chứa nó.</p>
 <p><strong>Thao tác.</strong></p>
@@ -1413,6 +1414,7 @@
 <li>Ở tab <strong>Routes</strong>, tìm đích bắt đầu bằng <code>pl-</code>.</li>
 </ol>
 <p><strong>Kết quả mong đợi.</strong> Dòng <code>pl-</code>, đại diện cho các địa chỉ của S3, có target bắt đầu bằng <code>vpce-</code>.</p>
+<p>Ảnh bảng định tuyến ở <a href="/gamepulse-internship-report/vi/5-workshop/3-vpc/1-subnets-route-tables/">5.3.1</a> được chụp trước khi gắn endpoint, nên chưa có tuyến này. Báo cáo không có ảnh tuyến sau khi gắn.</p>
 <h2 id="cần-biết">Cần biết</h2>
 <ul>
 <li>Endpoint chỉ tới được S3 trong cùng region.</li>

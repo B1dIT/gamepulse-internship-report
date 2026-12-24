@@ -26,8 +26,6 @@ title: "Báo cáo thực tập"
 
 </div>
 
-{{< screenshot src="profile.jpg" caption="Ảnh cá nhân (không bắt buộc)" >}}
-
 ## Giới thiệu dự án
 
 GamePulse thu thập dữ liệu game PC từ nhiều nguồn công khai, rồi biến chúng thành các chỉ số về giá, số người chơi và đánh giá, xem được theo từng game, theo thể loại và theo thời gian. Dự án do nhóm 4 người thực hiện, đặt tại region AWS Sydney (`ap-southeast-2`).
