@@ -7,7 +7,8 @@ pre: "<b>5.2.</b> "
 ## Cần có
 
 - Một tài khoản AWS được phép dùng để thử nghiệm
-- IAM user hoặc role có quyền quản lý EC2, VPC, IAM role và Systems Manager, đồng thời gọi được `sts:AssumeRole`. Không dùng user root, vì root không thể assume role.
+- IAM user hoặc role có quyền quản lý EC2, VPC, IAM role và Systems Manager
+- Một trình duyệt web. Mọi bước đều dùng AWS Console và Session Manager.
 
 {{% notice warning %}}
 Làm trong môi trường thử nghiệm, không làm trên tài nguyên production của GamePulse. Che Account ID, địa chỉ IP và access key trong mọi ảnh chụp trước khi đăng.
@@ -17,42 +18,30 @@ Làm trong môi trường thử nghiệm, không làm trên tài nguyên product
 
 Máy EC2, ổ đĩa và địa chỉ IPv4 công khai có thể bị tính phí khi còn tồn tại. Nên làm xong bước dọn dẹp ngay trong ngày. **TODO:** ghi lại chi phí thực tế.
 
-## 1. Mở CloudShell
+## 1. Chọn region
 
-**Mục đích.** CloudShell có sẵn AWS CLI và plugin Session Manager, nên không phải cài gì thêm.
+**Mục đích.** Tài nguyên ở các region khác nhau không thấy nhau, nên phải tạo tất cả ở cùng một nơi.
 
-**Thao tác.** Đăng nhập AWS console, chọn **Asia Pacific (Sydney)** rồi mở CloudShell.
+**Thao tác.**
 
-{{< screenshot src="5-workshop/01-cloudshell.png" caption="CloudShell mở tại region Sydney" >}}
+1. Đăng nhập AWS Console.
+2. Ở menu region góc trên bên phải, chọn **Asia Pacific (Sydney)**, `ap-southeast-2`.
 
-**Kết quả mong đợi.** Dấu nhắc lệnh hiện ra và console đang ở region Sydney.
+**Kết quả mong đợi.** Menu region hiện **Sydney**. Nên nhìn lại chỗ này trước mỗi bước.
 
-## 2. Đặt các biến
+## 2. Thống nhất cách đặt tên
 
-**Mục đích.** Các lệnh sau dùng lại những giá trị này, nên tên và dải địa chỉ luôn thống nhất.
+**Mục đích.** Tên rõ ràng giúp dễ tìm và tránh xoá nhầm.
 
-**Thao tác.** Chọn một dải địa chỉ riêng cho VPC và ba dải nhỏ hơn nằm trong đó, không chồng lấn nhau. VPC `/16` với các subnet `/24` là đủ. Thay bốn placeholder trước khi chạy.
+**Thao tác.** Dùng các tên sau cho những bước tiếp theo.
 
-```bash
-export AWS_PAGER=""
-VARS=~/gamepulse-workshop.vars
-save() { export "$1=$2"; echo "export $1=\"$2\"" >> "$VARS"; }
+| Tài nguyên | Tên |
+|---|---|
+| VPC | `gamepulse-workshop-vpc` |
+| Security group ứng dụng | `gamepulse-workshop-app` |
+| Security group database | `gamepulse-workshop-db` |
+| Role của máy chủ | `gamepulse-workshop-ec2-role` |
+| Máy EC2 | `gamepulse-workshop-app` |
+| Parameter | `/gamepulse/workshop/demo` |
 
-save AWS_REGION ap-southeast-2
-save PROJECT gamepulse-workshop
-save VPC_CIDR "<VPC_CIDR>"
-save PUBLIC_CIDR "<PUBLIC_SUBNET_CIDR>"
-save PRIVATE_A_CIDR "<PRIVATE_SUBNET_A_CIDR>"
-save PRIVATE_B_CIDR "<PRIVATE_SUBNET_B_CIDR>"
-```
-
-Hàm `save` cũng ghi từng giá trị vào file. Nếu CloudShell khởi động lại, khôi phục bằng:
-
-```bash
-export AWS_PAGER=""
-VARS=~/gamepulse-workshop.vars
-save() { export "$1=$2"; echo "export $1=\"$2\"" >> "$VARS"; }
-source "$VARS"
-```
-
-**Kết quả mong đợi.** `echo "$PROJECT"` in ra `gamepulse-workshop`.
+**Kết quả mong đợi.** Mọi tài nguyên của workshop đều có `gamepulse-workshop` hoặc `/gamepulse/workshop` trong tên.

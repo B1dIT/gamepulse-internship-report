@@ -4,6 +4,6 @@ weight: 4
 pre: "<b>4.</b> "
 ---
 
-TODO: no event has been provided for this report yet. Add or remove pages to match the events actually attended.
+There are no events in this report yet. **TODO:** add the events I attended.
 
 {{% children %}}

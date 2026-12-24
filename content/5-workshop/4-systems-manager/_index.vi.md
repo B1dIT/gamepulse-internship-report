@@ -10,117 +10,78 @@ Agent của Systems Manager trên máy chủ tự tạo kết nối HTTPS đi ra
 
 **Mục đích.** Agent cần quyền để làm việc với Systems Manager. Role cấp quyền này mà không phải lưu khoá nào.
 
-**Thao tác.** Tạo role và instance profile.
+**Thao tác.**
 
-```bash
-cat > ec2-trust.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Principal": { "Service": "ec2.amazonaws.com" },
-    "Action": "sts:AssumeRole"
-  }]
-}
-EOF
+1. Mở **IAM**, vào **Roles**, chọn **Create role**.
+2. Chọn **AWS service** và use case **EC2**.
+3. Chọn policy `AmazonSSMManagedInstanceCore`.
+4. Đặt tên role là `gamepulse-workshop-ec2-role` rồi tạo.
 
-aws iam create-role --role-name "$PROJECT-ec2-role" \
-  --assume-role-policy-document file://ec2-trust.json
-aws iam attach-role-policy --role-name "$PROJECT-ec2-role" \
-  --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
-aws iam create-instance-profile --instance-profile-name "$PROJECT-ec2-profile"
-aws iam add-role-to-instance-profile \
-  --instance-profile-name "$PROJECT-ec2-profile" --role-name "$PROJECT-ec2-role"
-aws iam wait instance-profile-exists --instance-profile-name "$PROJECT-ec2-profile"
-sleep 15
-```
-
-Khoảng chờ ngắn để IAM kịp đưa profile mới tới EC2.
-
-**Kết quả mong đợi.** Có role `gamepulse-workshop-ec2-role`, đã gắn vào instance profile.
+**Kết quả mong đợi.** Role xuất hiện trong danh sách. Console cũng tự tạo instance profile mà EC2 cần.
 
 ## 2. Khởi chạy máy chủ
 
-**Mục đích.** Có một máy để quản trị. Amazon Linux 2023 đã có sẵn agent.
+**Mục đích.** Có một máy để quản trị. Amazon Linux 2023 đã có sẵn agent và AWS CLI.
 
-**Thao tác.** Khởi chạy máy không dùng SSH key pair và bắt buộc IMDSv2.
+**Thao tác.**
 
-```bash
-save INSTANCE_ID "$(aws ec2 run-instances \
-  --image-id resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 \
-  --instance-type t3.micro \
-  --subnet-id "$PUBLIC_SUBNET" --associate-public-ip-address \
-  --security-group-ids "$APP_SG" \
-  --iam-instance-profile Name="$PROJECT-ec2-profile" \
-  --metadata-options HttpTokens=required \
-  --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=$PROJECT-app}]" \
-  --query 'Instances[0].InstanceId' --output text)"
+1. Mở **EC2**, chọn **Launch instance**. Đặt tên `gamepulse-workshop-app`.
+2. Chọn **Amazon Linux 2023** và `t3.micro`.
+3. Ở **Key pair**, chọn **Proceed without a key pair**.
+4. Ở **Network settings**, chọn VPC của workshop, một subnet công khai, bật (**Enable**) địa chỉ IP công khai và chọn group `gamepulse-workshop-app`.
+5. Ở **Advanced details**, chọn role ở bước 1 làm instance profile và đặt phiên bản metadata là **V2 only**.
+6. Chọn **Launch instance**.
 
-aws ec2 wait instance-status-ok --instance-ids "$INSTANCE_ID"
-```
-
-**Kết quả mong đợi.** Lệnh chờ kết thúc mà không báo lỗi.
+**Kết quả mong đợi.** Máy ở trạng thái **Running** và qua các bước status check.
 
 ## 3. Kiểm tra máy đã được quản lý
 
 **Mục đích.** Xác nhận agent, role và mạng đều hoạt động.
 
-**Thao tác.** Hỏi Systems Manager về trạng thái của máy.
+**Thao tác.**
 
-```bash
-aws ssm describe-instance-information \
-  --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
-  --query 'InstanceInformationList[].[PingStatus,PlatformName]' --output table
-```
+1. Mở **Systems Manager**, vào **Fleet Manager**.
+2. Tìm máy chủ trong danh sách managed node.
 
-{{< screenshot src="5-workshop/04-managed-node.png" caption="Máy chủ ở trạng thái Online trong Systems Manager" >}}
+{{< screenshot src="5-workshop/04-managed-node.png" caption="Máy chủ ở trạng thái Online trong Systems Manager" optional="true" >}}
 
-**Kết quả mong đợi.** Trạng thái là `Online`. Có thể mất vài phút.
+**Kết quả mong đợi.** Ping status là **Online**. Có thể mất vài phút.
 
 ## 4. Mở phiên làm việc
 
-**Mục đích.** Có shell trên máy chủ mà không cần SSH.
+**Mục đích.** Có shell ngay trên trình duyệt mà không cần SSH.
 
-**Thao tác.** Mở phiên, chạy `whoami`, rồi `exit`.
+**Thao tác.**
 
-```bash
-aws ssm start-session --target "$INSTANCE_ID"
-```
+1. Trong **EC2**, chọn máy chủ rồi chọn **Connect**.
+2. Mở tab **Session Manager**, chọn **Connect**.
+3. Chạy `whoami`.
 
 {{< screenshot src="5-workshop/05-session-manager.png" caption="Shell Session Manager trên máy chủ" >}}
 
-**Kết quả mong đợi.** `whoami` in ra `ssm-user`.
+**Kết quả mong đợi.** Shell mở ra và `whoami` in ra `ssm-user`.
 
 ## 5. Chạy lệnh từ xa
 
 **Mục đích.** Tiện cho việc ngắn và tự động hoá, không cần mở shell.
 
-**Thao tác.** Gửi hai lệnh rồi đọc kết quả.
+**Thao tác.**
 
-```bash
-COMMAND_ID="$(aws ssm send-command --instance-ids "$INSTANCE_ID" \
-  --document-name AWS-RunShellScript \
-  --parameters 'commands=["uptime","df -h /"]' \
-  --query Command.CommandId --output text)"
+1. Trong **Systems Manager**, mở **Run Command**, chọn **Run command**.
+2. Chọn document `AWS-RunShellScript`.
+3. Nhập lệnh `uptime` và chọn máy chủ làm đích.
+4. Chọn **Run** rồi mở phần output.
 
-aws ssm wait command-executed --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID"
-aws ssm get-command-invocation --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" \
-  --query '[Status,StandardOutputContent]' --output text
-```
-
-**Kết quả mong đợi.** Kết quả bắt đầu bằng `Success`, sau đó là thời gian chạy của máy và dung lượng ổ đĩa.
+**Kết quả mong đợi.** Trạng thái là **Success** và output cho biết máy đã chạy bao lâu.
 
 ## 6. Lưu một giá trị cấu hình
 
 **Mục đích.** Parameter Store lưu giá trị kiểu `SecureString` ở dạng mã hoá.
 
-**Thao tác.** Lưu một giá trị ngẫu nhiên, rồi chỉ đọc thông tin của nó.
+**Thao tác.** Trong **Systems Manager**, mở **Parameter Store** và tạo `/gamepulse/workshop/demo` với kiểu **SecureString** và một giá trị tự nghĩ ra. Sau đó chạy lệnh này trong phiên ở bước 4:
 
 ```bash
-aws ssm put-parameter --name /gamepulse/workshop/demo --type SecureString \
-  --value "$(openssl rand -hex 16)"
-
-aws ssm get-parameter --name /gamepulse/workshop/demo \
+aws ssm get-parameter --region ap-southeast-2 --name /gamepulse/workshop/demo \
   --query 'Parameter.[Name,Type,Version]' --output table
 ```
 
@@ -138,16 +99,6 @@ Trước đó web đứng ở dữ liệu ngày 18/12, vì máy chủ thiếu im
 2. Build image pipeline ngay trên máy chủ.
 3. Bật pipeline bằng Docker Compose.
 
-Lượt số người chơi đầu tiên về lúc 00:05. Sau đó pipeline lấy số người chơi mỗi giờ, còn giá và đánh giá theo lịch mỗi ngày lúc 08:00.
+Lượt số người chơi đầu tiên về lúc 00:05. Sau đó pipeline lấy số người chơi mỗi giờ. Lúc 08:00 là lần chạy hằng ngày đầu tiên: các bước cửa hàng, đánh giá, giá và cả 151 bước dbt đều thành công. Chỉ bước cuối `dump_core_marts` bị lỗi, xem phần [Kiểm tra]({{< relref "/5-workshop/6-verification" >}}).
 
 Pipeline đọc API key từ file `.env.prod` trên máy chủ. Parameter Store là nơi lưu các key này ở dạng mã hoá; pipeline chưa đọc trực tiếp từ đó.
-
-## Tuỳ chọn: kết nối tới database riêng tư
-
-Nếu VPC đã có database RDS chấp nhận security group của ứng dụng, lệnh sau chuyển tiếp một cổng trên máy cá nhân tới database thông qua máy chủ:
-
-```bash
-aws ssm start-session --target "$INSTANCE_ID" \
-  --document-name AWS-StartPortForwardingSessionToRemoteHost \
-  --parameters '{"host":["<RDS_ENDPOINT>"],"portNumber":["5432"],"localPortNumber":["15432"]}'
-```

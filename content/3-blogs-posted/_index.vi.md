@@ -4,6 +4,6 @@ weight: 3
 pre: "<b>3.</b> "
 ---
 
-TODO: chưa có thông tin bài blog nào cho báo cáo này. Thêm hoặc xoá trang con cho khớp với số bài đã đăng thật.
+Báo cáo hiện chưa có bài blog nào. **TODO:** bổ sung khi có bài đã đăng.
 
 {{% children %}}

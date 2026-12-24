@@ -48,9 +48,11 @@ Notes marked **In GamePulse** describe what happened on the real system. All oth
 
 ## What you will build
 
-- One VPC with a public subnet and two private subnets
+- One VPC with two public and two private subnets
 - Security groups for the application and the database
 - One EC2 instance managed through Systems Manager
-- One read-only role used through temporary credentials
+- One instance role, whose temporary credentials are checked with STS
+
+The steps use the AWS Console and a Session Manager shell. CloudShell and SSH are not needed.
 
 The workshop prepares the private database network but does not create an RDS database. This keeps cost and clean-up small.

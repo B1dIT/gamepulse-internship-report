@@ -8,27 +8,21 @@ pre: "<b>5.6.</b> "
 
 **Mục đích.** Chứng minh subnet riêng tư không có đường ra internet.
 
-**Thao tác.** Đếm số tuyến mặc định trong từng bảng định tuyến.
+**Thao tác.**
 
-```bash
-aws ec2 describe-route-tables --route-table-ids "$PUBLIC_RT" "$PRIVATE_RT" \
-  --query "RouteTables[].[Tags[?Key=='Name']|[0].Value, length(Routes[?DestinationCidrBlock=='0.0.0.0/0'])]" \
-  --output table
-```
+1. Mở **VPC**, vào **Route tables**, chọn từng bảng định tuyến của workshop.
+2. Mở tab **Routes** và tìm tuyến tới internet gateway.
 
-**Kết quả mong đợi.** Bảng công khai là `1`, bảng riêng tư là `0`.
+**Kết quả mong đợi.** Bảng công khai có tuyến này. Các bảng riêng tư thì không.
 
 ## 2. Kiểm tra cổng đang mở
 
 **Mục đích.** Chứng minh SSH và database không mở cho tất cả mọi người.
 
-**Thao tác.** Liệt kê cổng inbound và security group nguồn.
+**Thao tác.**
 
-```bash
-aws ec2 describe-security-groups --group-ids "$APP_SG" "$DB_SG" \
-  --query 'SecurityGroups[].[GroupName, IpPermissions[].FromPort, IpPermissions[].UserIdGroupPairs[].GroupId]' \
-  --output json
-```
+1. Mở **Security groups**, chọn từng group của workshop.
+2. Đọc tab **Inbound rules**.
 
 **Kết quả mong đợi.** Ứng dụng mở cổng 80 và 443. Database mở cổng 5432, nguồn là group của ứng dụng.
 
@@ -36,31 +30,28 @@ aws ec2 describe-security-groups --group-ids "$APP_SG" "$DB_SG" \
 
 **Mục đích.** Xác nhận máy không có SSH key và bắt buộc IMDSv2.
 
-**Thao tác.** Hiển thị tên key và thiết lập metadata.
+**Thao tác.**
 
-```bash
-aws ec2 describe-instances --instance-ids "$INSTANCE_ID" \
-  --query 'Reservations[].Instances[].[KeyName, MetadataOptions.HttpTokens]' --output text
-```
+1. Mở **EC2**, chọn máy chủ.
+2. Ở tab **Details**, xem key pair, thiết lập **IMDSv2** và IAM role.
 
-{{< screenshot src="5-workshop/07-verification.png" caption="Kết quả các lệnh kiểm tra" >}}
+{{< screenshot src="5-workshop/07-verification.png" caption="Các thiết lập đã kiểm tra trên AWS Console" >}}
 
-**Kết quả mong đợi.** `None` và `required`.
+**Kết quả mong đợi.** Không có key pair, IMDSv2 là **Required** và role là `gamepulse-workshop-ec2-role`.
 
 ## Danh sách kiểm tra
 
 | Kiểm tra | Kết quả mong đợi | Thực tế |
 |---|---|---|
-| Bảng định tuyến công khai | 1 tuyến mặc định | TODO |
-| Bảng định tuyến riêng tư | 0 tuyến mặc định | TODO |
+| Bảng định tuyến công khai | Có tuyến tới internet gateway | TODO |
+| Các bảng định tuyến riêng tư | Không có tuyến tới internet gateway | TODO |
 | Security group ứng dụng | Chỉ có cổng 80 và 443 | TODO |
 | Security group database | Cổng 5432, chỉ từ group của ứng dụng | TODO |
-| SSH key pair | `None` | TODO |
-| Metadata của máy chủ | `required` | TODO |
+| SSH key pair | Không có | TODO |
+| IMDSv2 | Required | TODO |
 | Trạng thái Systems Manager (5.4) | `Online` | TODO |
 | Định danh máy chủ (5.5) | `assumed-role/gamepulse-workshop-ec2-role` | TODO |
-| Role tạm thời, đọc (5.5) | `available` | TODO |
-| Role tạm thời, thay đổi (5.5) | `UnauthorizedOperation` | TODO |
+| Việc nằm ngoài quyền của role (5.5) | `UnauthorizedOperation` | TODO |
 
 ## Xử lý sự cố: dbt báo `must be owner of view`
 
@@ -118,6 +109,7 @@ Trên Amazon RDS, user quản trị không phải superuser đầy đủ. Nếu 
 | Hiện tượng | Nguyên nhân thường gặp | Cách xử lý |
 |---|---|---|
 | Máy chủ mãi không chuyển sang `Online` | Thiếu role, hoặc máy không ra được internet | Kiểm tra instance profile, tuyến mặc định và địa chỉ IP công khai |
-| `start-session` báo `TargetNotConnected` | Agent chưa kết nối | Chờ vài phút rồi làm lại bước 5.4.3 |
-| `assume-role` báo `AccessDenied` | Danh tính thiếu quyền `sts:AssumeRole`, hoặc IAM chưa cập nhật xong | Kiểm tra quyền, chờ một phút rồi thử lại |
+| Nút **Connect** của Session Manager bị mờ | Agent chưa kết nối | Chờ vài phút rồi xem lại bước 5.4.3 |
+| Trong phiên báo `Unable to locate credentials` | Máy chủ chưa có role | Gắn role ở **Actions**, **Security**, **Modify IAM role** |
 | Dữ liệu trên web không đổi | Pipeline không chạy hoặc thiếu API key | Kiểm tra container pipeline có đang chạy không và đọc log |
+| Job hằng ngày thành công nhưng `dump_core_marts` lỗi | Trên GamePulse, nguyên nhân chưa được xác nhận. Image pipeline cài `pg_dump` 16, bản này không dump được server PostgreSQL 18 | Đọc log trước. Nếu log báo lệch phiên bản, cài client bản 18 |

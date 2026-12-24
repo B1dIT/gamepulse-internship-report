@@ -4,6 +4,6 @@ weight: 4
 pre: "<b>4.</b> "
 ---
 
-TODO: chưa có thông tin sự kiện nào cho báo cáo này. Thêm hoặc xoá trang con cho khớp với số sự kiện đã tham gia thật.
+Báo cáo hiện chưa có sự kiện nào. **TODO:** bổ sung các sự kiện em đã tham gia.
 
 {{% children %}}

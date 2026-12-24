@@ -10,117 +10,78 @@ The Systems Manager agent on the instance makes an outbound HTTPS connection to 
 
 **Purpose.** The agent needs permission to talk to Systems Manager. A role provides it without any stored key.
 
-**Steps.** Create the role and its instance profile.
+**Steps.**
 
-```bash
-cat > ec2-trust.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Principal": { "Service": "ec2.amazonaws.com" },
-    "Action": "sts:AssumeRole"
-  }]
-}
-EOF
+1. Open **IAM**, then **Roles**, and choose **Create role**.
+2. Choose **AWS service** and the **EC2** use case.
+3. Select the policy `AmazonSSMManagedInstanceCore`.
+4. Name the role `gamepulse-workshop-ec2-role` and create it.
 
-aws iam create-role --role-name "$PROJECT-ec2-role" \
-  --assume-role-policy-document file://ec2-trust.json
-aws iam attach-role-policy --role-name "$PROJECT-ec2-role" \
-  --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
-aws iam create-instance-profile --instance-profile-name "$PROJECT-ec2-profile"
-aws iam add-role-to-instance-profile \
-  --instance-profile-name "$PROJECT-ec2-profile" --role-name "$PROJECT-ec2-role"
-aws iam wait instance-profile-exists --instance-profile-name "$PROJECT-ec2-profile"
-sleep 15
-```
-
-The short pause gives IAM time to make the new profile available to EC2.
-
-**Expected result.** The role `gamepulse-workshop-ec2-role` exists and is attached to the instance profile.
+**Expected result.** The role appears in the list. The console also creates the instance profile that EC2 needs.
 
 ## 2. Launch the instance
 
-**Purpose.** Provides a server to manage. Amazon Linux 2023 already includes the agent.
+**Purpose.** Provides a server to manage. Amazon Linux 2023 already includes the agent and the AWS CLI.
 
-**Steps.** Launch the instance without an SSH key pair and with IMDSv2 required.
+**Steps.**
 
-```bash
-save INSTANCE_ID "$(aws ec2 run-instances \
-  --image-id resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 \
-  --instance-type t3.micro \
-  --subnet-id "$PUBLIC_SUBNET" --associate-public-ip-address \
-  --security-group-ids "$APP_SG" \
-  --iam-instance-profile Name="$PROJECT-ec2-profile" \
-  --metadata-options HttpTokens=required \
-  --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=$PROJECT-app}]" \
-  --query 'Instances[0].InstanceId' --output text)"
+1. Open **EC2** and choose **Launch instance**. Name it `gamepulse-workshop-app`.
+2. Choose **Amazon Linux 2023** and `t3.micro`.
+3. Under **Key pair**, choose **Proceed without a key pair**.
+4. Under **Network settings**, choose the workshop VPC, a public subnet, **Enable** for the public IP address, and the group `gamepulse-workshop-app`.
+5. Under **Advanced details**, choose the role from step 1 as the instance profile and set the metadata version to **V2 only**.
+6. Choose **Launch instance**.
 
-aws ec2 wait instance-status-ok --instance-ids "$INSTANCE_ID"
-```
-
-**Expected result.** The wait command returns without an error.
+**Expected result.** The instance is **Running** and passes its status checks.
 
 ## 3. Check that it is managed
 
 **Purpose.** Confirms that the agent, the role and the network work together.
 
-**Steps.** Ask Systems Manager for the instance status.
+**Steps.**
 
-```bash
-aws ssm describe-instance-information \
-  --filters "Key=InstanceIds,Values=$INSTANCE_ID" \
-  --query 'InstanceInformationList[].[PingStatus,PlatformName]' --output table
-```
+1. Open **Systems Manager**, then **Fleet Manager**.
+2. Find the instance in the list of managed nodes.
 
-{{< screenshot src="5-workshop/04-managed-node.png" caption="The instance shown as Online in Systems Manager" >}}
+{{< screenshot src="5-workshop/04-managed-node.png" caption="The instance shown as Online in Systems Manager" optional="true" >}}
 
-**Expected result.** The status is `Online`. It can take a few minutes.
+**Expected result.** The ping status is **Online**. It can take a few minutes.
 
 ## 4. Open a session
 
-**Purpose.** Gives a shell without SSH.
+**Purpose.** Gives a shell in the browser, without SSH.
 
-**Steps.** Start a session, run `whoami`, then `exit`.
+**Steps.**
 
-```bash
-aws ssm start-session --target "$INSTANCE_ID"
-```
+1. In **EC2**, select the instance and choose **Connect**.
+2. Open the **Session Manager** tab and choose **Connect**.
+3. Run `whoami`.
 
 {{< screenshot src="5-workshop/05-session-manager.png" caption="A Session Manager shell on the instance" >}}
 
-**Expected result.** `whoami` prints `ssm-user`.
+**Expected result.** A shell opens and `whoami` prints `ssm-user`.
 
 ## 5. Run a command remotely
 
 **Purpose.** Useful for short tasks and automation, without opening a shell.
 
-**Steps.** Send two commands and read the output.
+**Steps.**
 
-```bash
-COMMAND_ID="$(aws ssm send-command --instance-ids "$INSTANCE_ID" \
-  --document-name AWS-RunShellScript \
-  --parameters 'commands=["uptime","df -h /"]' \
-  --query Command.CommandId --output text)"
+1. In **Systems Manager**, open **Run Command** and choose **Run command**.
+2. Choose the document `AWS-RunShellScript`.
+3. Enter `uptime` as the command and select the instance as the target.
+4. Choose **Run** and open the output.
 
-aws ssm wait command-executed --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID"
-aws ssm get-command-invocation --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" \
-  --query '[Status,StandardOutputContent]' --output text
-```
-
-**Expected result.** The output starts with `Success`, followed by the uptime and the disk usage.
+**Expected result.** The status is **Success** and the output shows how long the server has been running.
 
 ## 6. Store a configuration value
 
 **Purpose.** Parameter Store keeps a `SecureString` value encrypted.
 
-**Steps.** Store a random value, then read only its details.
+**Steps.** In **Systems Manager**, open **Parameter Store** and create `/gamepulse/workshop/demo` with the type **SecureString** and a made-up value. Then run this in the session from step 4:
 
 ```bash
-aws ssm put-parameter --name /gamepulse/workshop/demo --type SecureString \
-  --value "$(openssl rand -hex 16)"
-
-aws ssm get-parameter --name /gamepulse/workshop/demo \
+aws ssm get-parameter --region ap-southeast-2 --name /gamepulse/workshop/demo \
   --query 'Parameter.[Name,Type,Version]' --output table
 ```
 
@@ -138,16 +99,6 @@ The website had shown data from 18 December, because the pipeline image and the 
 2. Built the pipeline image on the server.
 3. Started the pipeline with Docker Compose.
 
-The first player counts arrived at 00:05. Collection then ran every hour, and prices and reviews are scheduled daily at 08:00.
+The first player counts arrived at 00:05. Collection then ran every hour. The first daily run followed at 08:00: the store, review and price steps and all 151 dbt steps succeeded. Only the last step, `dump_core_marts`, failed; see [Verification]({{< relref "/5-workshop/6-verification" >}}).
 
 The pipeline reads its API keys from the `.env.prod` file on the server. Parameter Store is the encrypted place where they are kept; the pipeline does not read from it directly.
-
-## Optional: reach a private database
-
-If your VPC already has an RDS database that accepts the application's security group, this forwards a local port to it through the instance:
-
-```bash
-aws ssm start-session --target "$INSTANCE_ID" \
-  --document-name AWS-StartPortForwardingSessionToRemoteHost \
-  --parameters '{"host":["<RDS_ENDPOINT>"],"portNumber":["5432"],"localPortNumber":["15432"]}'
-```

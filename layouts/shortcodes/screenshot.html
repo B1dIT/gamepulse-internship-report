@@ -1,7 +1,7 @@
-{{- /* Shows static/images/<src>; renders a TODO box until that file exists. */ -}}
+{{- /* Shows static/images/<src>. Until that file exists: a TODO box, or nothing when optional="true". */ -}}
 {{- $src := .Get "src" -}}{{- $cap := .Get "caption" -}}
 {{- if fileExists (printf "static/images/%s" $src) -}}
 <figure class="shot"><img src="{{ printf "images/%s" $src | relURL }}" alt="{{ $cap }}"><figcaption>{{ $cap }}</figcaption></figure>
-{{- else -}}
+{{- else if ne (.Get "optional") "true" -}}
 <div class="shot-todo"><strong>TODO</strong> · {{ $cap }}<br><code>static/images/{{ $src }}</code></div>
 {{- end -}}

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Event 2"
 weight: 2
 pre: "<b>4.2.</b> "

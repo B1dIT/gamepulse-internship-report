@@ -7,7 +7,8 @@ pre: "<b>5.2.</b> "
 ## What you need
 
 - An AWS account you are allowed to test in
-- An IAM user or role that can manage EC2, VPC, IAM roles and Systems Manager, and can call `sts:AssumeRole`. Do not use the root user: it cannot assume roles.
+- An IAM user or role that can manage EC2, VPC, IAM roles and Systems Manager
+- A web browser. All steps use the AWS Console and Session Manager.
 
 {{% notice warning %}}
 Use a test environment, not the production GamePulse resources. Hide account IDs, IP addresses and access keys in every screenshot before publishing it.
@@ -17,42 +18,30 @@ Use a test environment, not the production GamePulse resources. Hide account IDs
 
 The EC2 instance, its disk and its public IPv4 address can be charged while they exist. Finish the clean-up step on the same day. **TODO:** record the actual cost.
 
-## 1. Open CloudShell
+## 1. Choose the region
 
-**Purpose.** CloudShell already includes the AWS CLI and the Session Manager plugin, so nothing has to be installed.
+**Purpose.** Resources in different regions cannot see each other, so everything must be created in one place.
 
-**Steps.** Sign in to the AWS console, choose **Asia Pacific (Sydney)** and open CloudShell.
+**Steps.**
 
-{{< screenshot src="5-workshop/01-cloudshell.png" caption="CloudShell open in the Sydney region" >}}
+1. Sign in to the AWS Console.
+2. In the region menu at the top right, choose **Asia Pacific (Sydney)**, `ap-southeast-2`.
 
-**Expected result.** A command prompt opens and the console shows the Sydney region.
+**Expected result.** The region menu shows **Sydney**. Check it again before each step.
 
-## 2. Set the variables
+## 2. Agree on the names
 
-**Purpose.** Later commands reuse these values, so names and address ranges stay consistent.
+**Purpose.** Clear names make the resources easy to find and safe to delete.
 
-**Steps.** Choose one private address range for the VPC and three smaller ranges inside it that do not overlap. A `/16` VPC with `/24` subnets is enough. Replace the four placeholders before running this block.
+**Steps.** Use these names in the next steps.
 
-```bash
-export AWS_PAGER=""
-VARS=~/gamepulse-workshop.vars
-save() { export "$1=$2"; echo "export $1=\"$2\"" >> "$VARS"; }
+| Resource | Name |
+|---|---|
+| VPC | `gamepulse-workshop-vpc` |
+| Application security group | `gamepulse-workshop-app` |
+| Database security group | `gamepulse-workshop-db` |
+| Instance role | `gamepulse-workshop-ec2-role` |
+| EC2 instance | `gamepulse-workshop-app` |
+| Parameter | `/gamepulse/workshop/demo` |
 
-save AWS_REGION ap-southeast-2
-save PROJECT gamepulse-workshop
-save VPC_CIDR "<VPC_CIDR>"
-save PUBLIC_CIDR "<PUBLIC_SUBNET_CIDR>"
-save PRIVATE_A_CIDR "<PRIVATE_SUBNET_A_CIDR>"
-save PRIVATE_B_CIDR "<PRIVATE_SUBNET_B_CIDR>"
-```
-
-The `save` function also writes each value to a file. If CloudShell restarts, restore everything with:
-
-```bash
-export AWS_PAGER=""
-VARS=~/gamepulse-workshop.vars
-save() { export "$1=$2"; echo "export $1=\"$2\"" >> "$VARS"; }
-source "$VARS"
-```
-
-**Expected result.** `echo "$PROJECT"` prints `gamepulse-workshop`.
+**Expected result.** Every resource in this workshop has `gamepulse-workshop` or `/gamepulse/workshop` in its name.

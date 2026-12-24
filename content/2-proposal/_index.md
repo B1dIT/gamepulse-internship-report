@@ -14,7 +14,7 @@ GamePulse brings PC game prices, player counts and reviews together in one place
 
 A Python pipeline collects the data, dbt turns it into tested tables in PostgreSQL, and small read-only APIs serve it to a web interface. The team has four members. It runs on AWS in the Sydney region (`ap-southeast-2`).
 
-The data pipeline has run on AWS since 24 December 2026. Player counts arrive every hour, and prices and reviews are scheduled daily at 08:00 Vietnam time. Some limits remain, including a gap in the player data; they are listed in section 7.
+The data pipeline has run on AWS since 24 December 2026. Player counts arrive every hour, and prices and reviews arrive daily at 08:00 Vietnam time. Some limits remain, including a gap in the player data; they are listed in section 7.
 
 ## 2. Problem Statement
 
@@ -77,7 +77,9 @@ graph TB
 - **Session Manager** gives administrators a shell without an SSH key.
 - **AWS STS** supplies the temporary credentials of the instance role, so the pipeline has no AWS access key.
 
-**TODO:** confirm whether raw responses are written to Amazon S3 in production, as the design intends.
+Production is configured to store raw responses in Amazon S3 (`RAW_STORAGE=s3`). **TODO:** confirm with a screenshot that the files are there.
+
+{{< screenshot src="2-proposal/s3-raw-data.png" caption="Raw data in Amazon S3" >}}
 
 **Key trade-off.** The services share one database in read-only mode. A single pipeline produces all the data, so separate databases would add work without a clear benefit at this size.
 
@@ -88,7 +90,7 @@ graph TB
 - **Pipeline.** Hourly player collection and daily store, review and price collection. Each source has its own rate limit. Requests retry on network errors, HTTP 429 and server errors. Raw responses are only ever added, so later tables can be rebuilt.
 - **dbt.** Staging, intermediate, core and marts layers. Price history is rebuilt daily as non-overlapping periods. The marts tables act as a contract with the APIs.
 - **analytics-service.** Seven read-only endpoints: health, overview, genre trends, price distribution, top discounts, platforms and source status.
-- **Dashboard.** A progress dashboard fed from the project's progress file. **TODO:** confirm whether this section should also cover the web dashboard pages.
+- **Dashboard.** The Home, Analytics and Data Sources pages of the GamePulse website.
 
 ### My part: AWS
 
@@ -101,9 +103,14 @@ The pipeline reads its API keys from the `.env.prod` file on the server. Paramet
 
 The [workshop]({{< relref "/5-workshop" >}}) explains these topics step by step.
 
-### Other members' parts
+### Who does what on AWS
 
-The catalogue API, the public web interface, the administration tool, containers and CI/CD. **TODO:** confirm the role of each member.
+| Member | AWS services |
+|---|---|
+| Hưng (me) | VPC, STS, Systems Manager |
+| Kiên | EC2, RDS, IAM |
+| Linh | CloudWatch, SNS, S3 Lifecycle |
+| Gia | Glue, Athena, Budgets |
 
 ## 5. Timeline
 
@@ -118,7 +125,7 @@ The internship runs from 17 October 2026 to 1 January 2027. The dates up to 21 D
 | 18 Dec 2026 | Data handoff; data work merged into the integration branch | Done |
 | 19 Dec 2026 | Workflow added to test GitHub sign-in to AWS | Added; result TODO |
 | 21 Dec 2026 | Deployment, logging and scheduling configuration | On a feature branch, not merged as of 24 Dec |
-| 24 Dec 2026 | Pipeline started on EC2; dbt succeeds on RDS | Done |
+| 24 Dec 2026 | Pipeline started on EC2; dbt succeeds on RDS; first daily run on AWS | Done, except the dump step |
 | TODO | Production acceptance checks | TODO |
 | TODO | Extensions: IGDB, SteamSpy, Prefect | Not started |
 
@@ -161,6 +168,7 @@ The team's rule is to stay within AWS credits. AWS Budgets alerts are planned at
 - **Sources not collected yet.** IGDB and SteamSpy have no data.
 - **Seven-day growth needs 14 days of data.** Counting from the restart on 24 December, 14 unbroken days end on 7 January 2027, after the internship. The formula checks only the time since the first snapshot, so a figure may appear from 31 December. It would then compare against a week that is mostly missing and should not be relied on.
 - **API keys sit in a file.** The pipeline reads them from `.env.prod` on the server, not directly from Parameter Store.
+- **The daily dump fails.** On 24 December the last step, `dump_core_marts`, failed. The cause is not confirmed. A likely one is that the pipeline image installs `pg_dump` 16 while the server runs PostgreSQL 18. The website is not affected.
 - **The budget is an estimate.** It has not been checked against a real bill.
 
 ## 8. Expected Outcomes
@@ -168,7 +176,7 @@ The team's rule is to stay within AWS credits. AWS Budgets alerts are planned at
 | Expected outcome | Evidence so far |
 |---|---|
 | 1,000 games tracked | Hourly player counts on AWS since 00:05 on 24 Dec |
-| Reliable, tested data | Local check on 17 Dec: 110 data tests, 109 passed, 1 known warning |
+| Reliable, tested data | First daily run on AWS, 24 Dec: dbt 151/151 successful |
 | Price history | 995 of 1,000 games had a current price in the 18 Dec dump |
 | Analytics API | 7 endpoints built and checked locally |
 | Secure AWS deployment | Session Manager access and temporary credentials are in use; network evidence TODO |

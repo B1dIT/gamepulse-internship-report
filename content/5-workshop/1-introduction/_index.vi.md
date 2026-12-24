@@ -48,9 +48,11 @@ Phần ghi **Trong GamePulse** kể lại việc đã làm trên hệ thống th
 
 ## Những gì sẽ dựng
 
-- Một VPC có một subnet công khai và hai subnet riêng tư
+- Một VPC có hai subnet công khai và hai subnet riêng tư
 - Security group cho ứng dụng và cho database
 - Một máy EC2 được quản lý qua Systems Manager
-- Một role chỉ đọc, sử dụng qua thông tin xác thực tạm thời
+- Một instance role, quyền tạm thời của role được kiểm tra bằng STS
+
+Các bước dùng AWS Console và shell của Session Manager. Không cần CloudShell hay SSH.
 
 Workshop chuẩn bị sẵn mạng riêng cho database nhưng không tạo database RDS, để chi phí thấp và dễ dọn dẹp.

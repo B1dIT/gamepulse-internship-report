@@ -6,110 +6,53 @@ pre: "<b>5.5.</b> "
 
 AWS STS issues credentials that expire. A leaked temporary credential stops working by itself, unlike a permanent access key.
 
-## 1. See who you are
+Run the commands in the Session Manager shell from step 5.4.
 
-**Purpose.** Confirms which identity runs the commands.
+## 1. See who the instance is
 
-**Steps.** Ask STS for your identity. The `sed` part hides the account ID.
+**Purpose.** Shows that the server has its own identity, although nobody signed in on it.
+
+**Steps.** Ask STS for the current identity. The `sed` part hides the account ID.
 
 ```bash
 aws sts get-caller-identity --query Arn --output text | sed -E 's/[0-9]{12}/************/'
 ```
 
-**Expected result.** An ARN with the account ID replaced by asterisks.
-
-## 2. See who the instance is
-
-**Purpose.** Shows that the server has its own identity.
-
-**Steps.** Run the same command on the instance.
-
-```bash
-COMMAND_ID="$(aws ssm send-command --instance-ids "$INSTANCE_ID" \
-  --document-name AWS-RunShellScript \
-  --parameters 'commands=["aws sts get-caller-identity --query Arn --output text"]' \
-  --query Command.CommandId --output text)"
-
-aws ssm wait command-executed --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID"
-aws ssm get-command-invocation --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" \
-  --query StandardOutputContent --output text | sed -E 's/[0-9]{12}/************/'
-```
+{{< screenshot src="5-workshop/06-sts-assume-role.png" caption="STS shows that the instance is using its role" >}}
 
 **Expected result.** The result contains `assumed-role/gamepulse-workshop-ec2-role`. The instance received temporary credentials from its role, and no key was copied to it.
 
-{{% notice note %}}
-**In GamePulse:** the pipeline calls AWS in this way, with temporary credentials from the instance role. It has no AWS access key. The API keys of the game data sources are separate and still have to be stored.
-{{% /notice %}}
+## 2. See when the credentials expire
 
-## 3. Create a read-only role
+**Purpose.** Proves that the credentials are temporary.
 
-**Purpose.** Prepares a role that can view the network but not change it.
-
-**Steps.** Create the role and its policy.
+**Steps.** Read only the two time fields. The keys themselves are not printed.
 
 ```bash
-ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
-
-cat > viewer-trust.json <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Principal": { "AWS": "arn:aws:iam::${ACCOUNT_ID}:root" },
-    "Action": "sts:AssumeRole"
-  }]
-}
-EOF
-
-cat > viewer-policy.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Action": ["ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups"],
-    "Resource": "*"
-  }]
-}
-EOF
-
-aws iam create-role --role-name "$PROJECT-viewer" \
-  --assume-role-policy-document file://viewer-trust.json
-aws iam put-role-policy --role-name "$PROJECT-viewer" \
-  --policy-name network-read-only --policy-document file://viewer-policy.json
-rm viewer-trust.json
-sleep 15
+TOKEN="$(curl -s -X PUT http://169.254.169.254/latest/api/token \
+  -H 'X-aws-ec2-metadata-token-ttl-seconds: 60')"
+curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
+  http://169.254.169.254/latest/meta-data/iam/security-credentials/gamepulse-workshop-ec2-role \
+  | grep -E '"(LastUpdated|Expiration)"'
 ```
 
-Here `root` in the trust policy means the whole account, not the root user. Callers still need their own permission to use `sts:AssumeRole`.
+**Expected result.** Two times in UTC. `Expiration` is a few hours after `LastUpdated`, and AWS replaces the credentials before then.
 
-**Expected result.** The role `gamepulse-workshop-viewer` exists.
+## 3. See what the role cannot do
 
-## 4. Use the role for 15 minutes
+**Purpose.** Having an identity does not mean having every permission.
 
-**Purpose.** Tests both what the role allows and what it denies.
-
-**Steps.** The parentheses run everything in a subshell, so the temporary credentials disappear when it ends.
+**Steps.** Try to list the networks, which this role is not allowed to do.
 
 ```bash
-(
-  CREDS="$(aws sts assume-role \
-    --role-arn "arn:aws:iam::${ACCOUNT_ID}:role/$PROJECT-viewer" \
-    --role-session-name workshop --duration-seconds 900 \
-    --query 'Credentials.[AccessKeyId,SecretAccessKey,SessionToken]' --output text)"
-  read -r AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN <<< "$CREDS"
-  export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
-
-  echo "Allowed:"
-  aws ec2 describe-vpcs --vpc-ids "$VPC_ID" --query 'Vpcs[].State' --output text
-
-  echo "Denied:"
-  aws ec2 create-vpc --cidr-block "$VPC_CIDR" --dry-run 2>&1 | grep -o UnauthorizedOperation
-)
+aws ec2 describe-vpcs --region ap-southeast-2 2>&1 | grep -o UnauthorizedOperation
 ```
 
-{{< screenshot src="5-workshop/06-sts-assume-role.png" caption="Allowed and denied calls with the temporary role" >}}
+**Expected result.** `UnauthorizedOperation`. The role allows Systems Manager and nothing about the network.
 
-**Expected result.** The first call prints `available`. The second prints `UnauthorizedOperation`, because the role cannot change the network.
+## In GamePulse: the pipeline uses the instance role
+
+The pipeline calls AWS in this way, with temporary credentials from the instance role. It has no AWS access key. The API keys of the game data sources are separate and still have to be stored.
 
 ## How the GamePulse deployment design uses STS
 
@@ -133,3 +76,5 @@ GitHub Actions can exchange its own identity token for AWS credentials through S
   }]
 }
 ```
+
+A sign-in test from GitHub to AWS was added on 19 December 2026. **TODO:** record its result.

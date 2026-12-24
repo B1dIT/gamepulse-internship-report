@@ -4,105 +4,72 @@ weight: 7
 pre: "<b>5.7.</b> "
 ---
 
-Delete the resources in this order. Each step removes something the next one depends on.
+Delete the resources in this order. Each step removes something the next one depends on. I have not carried out this clean-up yet; the page gives the steps only.
 
 {{% notice warning %}}
-Delete only what this workshop created. Do not run these steps against the real GamePulse system: its player history cannot be collected again.
+Delete only resources with `gamepulse-workshop` in the name. Do not run these steps against the real GamePulse system: its player history cannot be collected again.
 {{% /notice %}}
 
-## 1. Check the target
-
-**Purpose.** Avoids deleting the wrong resources.
-
-**Steps.** Close any open session, then print the names behind the saved IDs.
-
-```bash
-echo "Project: $PROJECT"
-aws ec2 describe-vpcs --vpc-ids "$VPC_ID" \
-  --query "Vpcs[].Tags[?Key=='Name'].Value" --output text
-aws ec2 describe-instances --instance-ids "$INSTANCE_ID" \
-  --query "Reservations[].Instances[].Tags[?Key=='Name'].Value" --output text
-```
-
-**Expected result.** `gamepulse-workshop`, `gamepulse-workshop-vpc` and `gamepulse-workshop-app`. Stop here if any name is different.
-
-## 2. Delete the instance and the parameter
+## 1. Terminate the instance
 
 **Purpose.** The instance uses the network and the role, so it goes first. This also ends its charges.
 
-**Steps.** Terminate the instance and wait for it to finish.
+**Steps.**
 
-```bash
-aws ec2 terminate-instances --instance-ids "$INSTANCE_ID"
-aws ec2 wait instance-terminated --instance-ids "$INSTANCE_ID"
-aws ssm delete-parameter --name /gamepulse/workshop/demo
-```
+1. Close any open session.
+2. In **EC2**, select `gamepulse-workshop-app` and check the name again.
+3. Choose **Instance state**, then **Terminate instance**.
 
-**Expected result.** The wait command returns without an error.
+**Expected result.** The state becomes **Terminated**. Wait for it before the next step.
 
-## 3. Delete the network
+## 2. Delete the parameter
 
-**Purpose.** Nothing uses it any more.
+**Purpose.** Removes the demo value.
 
-**Steps.** Delete the database group before the application group it refers to. Then delete the subnets, route tables, internet gateway and VPC.
+**Steps.** In **Parameter Store**, delete `/gamepulse/workshop/demo`.
 
-```bash
-aws ec2 delete-security-group --group-id "$DB_SG"
-aws ec2 delete-security-group --group-id "$APP_SG"
+**Expected result.** The parameter is no longer listed.
 
-for SUBNET in "$PUBLIC_SUBNET" "$PRIVATE_SUBNET_A" "$PRIVATE_SUBNET_B"; do
-  aws ec2 delete-subnet --subnet-id "$SUBNET"
-done
-aws ec2 delete-route-table --route-table-id "$PUBLIC_RT"
-aws ec2 delete-route-table --route-table-id "$PRIVATE_RT"
+## 3. Delete the security groups
 
-aws ec2 detach-internet-gateway --internet-gateway-id "$IGW_ID" --vpc-id "$VPC_ID"
-aws ec2 delete-internet-gateway --internet-gateway-id "$IGW_ID"
-aws ec2 delete-vpc --vpc-id "$VPC_ID"
-```
+**Purpose.** The database group refers to the application group, so it goes first.
 
-**Expected result.** No error. If you see `DependencyViolation`, wait a minute and run the failed command again.
+**Steps.**
 
-## 4. Delete the IAM roles
+1. Delete `gamepulse-workshop-db`.
+2. Delete `gamepulse-workshop-app`.
+
+**Expected result.** Neither group is listed. If a deletion is refused, check that the instance is fully terminated.
+
+## 4. Delete the VPC
+
+**Purpose.** Nothing uses the network any more.
+
+**Steps.**
+
+1. In **VPC**, select `gamepulse-workshop-vpc` and choose **Delete VPC**.
+2. Read the list of items that will be deleted with it, then confirm.
+
+**Expected result.** The VPC, its subnets, route tables and internet gateway are gone.
+
+## 5. Delete the role
 
 **Purpose.** Removes permissions that are no longer needed.
 
-**Steps.** Detach the policies, then delete the profile and both roles.
+**Steps.** In **IAM**, delete the role `gamepulse-workshop-ec2-role`.
 
-```bash
-aws iam remove-role-from-instance-profile \
-  --instance-profile-name "$PROJECT-ec2-profile" --role-name "$PROJECT-ec2-role"
-aws iam delete-instance-profile --instance-profile-name "$PROJECT-ec2-profile"
-aws iam detach-role-policy --role-name "$PROJECT-ec2-role" \
-  --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
-aws iam delete-role --role-name "$PROJECT-ec2-role"
+**Expected result.** The role is no longer listed.
 
-aws iam delete-role-policy --role-name "$PROJECT-viewer" --policy-name network-read-only
-aws iam delete-role --role-name "$PROJECT-viewer"
-```
-
-**Expected result.** No error.
-
-## 5. Confirm
+## 6. Confirm
 
 **Purpose.** Makes sure nothing is left that could be charged.
 
-**Steps.** Count the remaining resources. Run the last line only when all counts are `0`, because it deletes the saved IDs.
+**Steps.**
 
-```bash
-aws ec2 describe-vpcs --filters "Name=tag:Name,Values=$PROJECT-vpc" --query 'length(Vpcs)'
-aws ec2 describe-instances \
-  --filters "Name=tag:Name,Values=$PROJECT-app" \
-            "Name=instance-state-name,Values=pending,running,stopping,stopped" \
-  --query 'length(Reservations)'
-aws iam list-roles --query "length(Roles[?starts_with(RoleName, '$PROJECT')])"
+1. In **EC2**, check instances, volumes and Elastic IP addresses in the Sydney region.
+2. The next day, check the cost in **Billing and Cost Management**.
 
-rm -f ec2-trust.json viewer-policy.json ~/gamepulse-workshop.vars
-```
-
-{{< screenshot src="5-workshop/08-clean-up.png" caption="No workshop resources left" >}}
-
-**Expected result.** All three counts are `0`.
+**Expected result.** No workshop resource is left and no new charge appears.
 
 ## If the real system is ever retired
 

@@ -471,102 +471,6 @@
       </a>
       
       
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-1/" title="Blog 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-1/">
-          <b>3.1.</b> Blog 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-2/" title="Blog 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-2/">
-          <b>3.2.</b> Blog 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-3/" title="Blog 3" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-3/">
-          <b>3.3.</b> Blog 3
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
     </li>
   
  
@@ -592,74 +496,6 @@
           
       </a>
       
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-1/" title="Event 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/4-events-participated/event-1/">
-          <b>4.1.</b> Event 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-2/" title="Event 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/4-events-participated/event-2/">
-          <b>4.2.</b> Event 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
       
     </li>
   
@@ -1076,7 +912,6 @@
     <li><a href="#5-run-a-command-remotely">5. Run a command remotely</a></li>
     <li><a href="#6-store-a-configuration-value">6. Store a configuration value</a></li>
     <li><a href="#in-gamepulse-starting-the-pipeline-on-24-december-2026">In GamePulse: starting the pipeline on 24 December 2026</a></li>
-    <li><a href="#optional-reach-a-private-database">Optional: reach a private database</a></li>
   </ul>
 </nav>
     </div>
@@ -1105,82 +940,59 @@
 	<p>The Systems Manager agent on the instance makes an outbound HTTPS connection to AWS. No inbound port is needed.</p>
 <h2 id="1-create-the-instance-role">1. Create the instance role</h2>
 <p><strong>Purpose.</strong> The agent needs permission to talk to Systems Manager. A role provides it without any stored key.</p>
-<p><strong>Steps.</strong> Create the role and its instance profile.</p>
-<pre><code class="language-bash">cat &gt; ec2-trust.json &lt;&lt;'EOF'
-{
-  &quot;Version&quot;: &quot;2012-10-17&quot;,
-  &quot;Statement&quot;: [{
-    &quot;Effect&quot;: &quot;Allow&quot;,
-    &quot;Principal&quot;: { &quot;Service&quot;: &quot;ec2.amazonaws.com&quot; },
-    &quot;Action&quot;: &quot;sts:AssumeRole&quot;
-  }]
-}
-EOF
-
-aws iam create-role --role-name &quot;$PROJECT-ec2-role&quot; \
-  --assume-role-policy-document file://ec2-trust.json
-aws iam attach-role-policy --role-name &quot;$PROJECT-ec2-role&quot; \
-  --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
-aws iam create-instance-profile --instance-profile-name &quot;$PROJECT-ec2-profile&quot;
-aws iam add-role-to-instance-profile \
-  --instance-profile-name &quot;$PROJECT-ec2-profile&quot; --role-name &quot;$PROJECT-ec2-role&quot;
-aws iam wait instance-profile-exists --instance-profile-name &quot;$PROJECT-ec2-profile&quot;
-sleep 15
-</code></pre>
-<p>The short pause gives IAM time to make the new profile available to EC2.</p>
-<p><strong>Expected result.</strong> The role <code>gamepulse-workshop-ec2-role</code> exists and is attached to the instance profile.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Open <strong>IAM</strong>, then <strong>Roles</strong>, and choose <strong>Create role</strong>.</li>
+<li>Choose <strong>AWS service</strong> and the <strong>EC2</strong> use case.</li>
+<li>Select the policy <code>AmazonSSMManagedInstanceCore</code>.</li>
+<li>Name the role <code>gamepulse-workshop-ec2-role</code> and create it.</li>
+</ol>
+<p><strong>Expected result.</strong> The role appears in the list. The console also creates the instance profile that EC2 needs.</p>
 <h2 id="2-launch-the-instance">2. Launch the instance</h2>
-<p><strong>Purpose.</strong> Provides a server to manage. Amazon Linux 2023 already includes the agent.</p>
-<p><strong>Steps.</strong> Launch the instance without an SSH key pair and with IMDSv2 required.</p>
-<pre><code class="language-bash">save INSTANCE_ID &quot;$(aws ec2 run-instances \
-  --image-id resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64 \
-  --instance-type t3.micro \
-  --subnet-id &quot;$PUBLIC_SUBNET&quot; --associate-public-ip-address \
-  --security-group-ids &quot;$APP_SG&quot; \
-  --iam-instance-profile Name=&quot;$PROJECT-ec2-profile&quot; \
-  --metadata-options HttpTokens=required \
-  --tag-specifications &quot;ResourceType=instance,Tags=[{Key=Name,Value=$PROJECT-app}]&quot; \
-  --query 'Instances[0].InstanceId' --output text)&quot;
-
-aws ec2 wait instance-status-ok --instance-ids &quot;$INSTANCE_ID&quot;
-</code></pre>
-<p><strong>Expected result.</strong> The wait command returns without an error.</p>
+<p><strong>Purpose.</strong> Provides a server to manage. Amazon Linux 2023 already includes the agent and the AWS CLI.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Open <strong>EC2</strong> and choose <strong>Launch instance</strong>. Name it <code>gamepulse-workshop-app</code>.</li>
+<li>Choose <strong>Amazon Linux 2023</strong> and <code>t3.micro</code>.</li>
+<li>Under <strong>Key pair</strong>, choose <strong>Proceed without a key pair</strong>.</li>
+<li>Under <strong>Network settings</strong>, choose the workshop VPC, a public subnet, <strong>Enable</strong> for the public IP address, and the group <code>gamepulse-workshop-app</code>.</li>
+<li>Under <strong>Advanced details</strong>, choose the role from step 1 as the instance profile and set the metadata version to <strong>V2 only</strong>.</li>
+<li>Choose <strong>Launch instance</strong>.</li>
+</ol>
+<p><strong>Expected result.</strong> The instance is <strong>Running</strong> and passes its status checks.</p>
 <h2 id="3-check-that-it-is-managed">3. Check that it is managed</h2>
 <p><strong>Purpose.</strong> Confirms that the agent, the role and the network work together.</p>
-<p><strong>Steps.</strong> Ask Systems Manager for the instance status.</p>
-<pre><code class="language-bash">aws ssm describe-instance-information \
-  --filters &quot;Key=InstanceIds,Values=$INSTANCE_ID&quot; \
-  --query 'InstanceInformationList[].[PingStatus,PlatformName]' --output table
-</code></pre>
-<div class="shot-todo"><strong>TODO</strong> · The instance shown as Online in Systems Manager<br><code>static/images/5-workshop/04-managed-node.png</code></div>
-<p><strong>Expected result.</strong> The status is <code>Online</code>. It can take a few minutes.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Open <strong>Systems Manager</strong>, then <strong>Fleet Manager</strong>.</li>
+<li>Find the instance in the list of managed nodes.</li>
+</ol>
+
+<p><strong>Expected result.</strong> The ping status is <strong>Online</strong>. It can take a few minutes.</p>
 <h2 id="4-open-a-session">4. Open a session</h2>
-<p><strong>Purpose.</strong> Gives a shell without SSH.</p>
-<p><strong>Steps.</strong> Start a session, run <code>whoami</code>, then <code>exit</code>.</p>
-<pre><code class="language-bash">aws ssm start-session --target &quot;$INSTANCE_ID&quot;
-</code></pre>
+<p><strong>Purpose.</strong> Gives a shell in the browser, without SSH.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>In <strong>EC2</strong>, select the instance and choose <strong>Connect</strong>.</li>
+<li>Open the <strong>Session Manager</strong> tab and choose <strong>Connect</strong>.</li>
+<li>Run <code>whoami</code>.</li>
+</ol>
 <div class="shot-todo"><strong>TODO</strong> · A Session Manager shell on the instance<br><code>static/images/5-workshop/05-session-manager.png</code></div>
-<p><strong>Expected result.</strong> <code>whoami</code> prints <code>ssm-user</code>.</p>
+<p><strong>Expected result.</strong> A shell opens and <code>whoami</code> prints <code>ssm-user</code>.</p>
 <h2 id="5-run-a-command-remotely">5. Run a command remotely</h2>
 <p><strong>Purpose.</strong> Useful for short tasks and automation, without opening a shell.</p>
-<p><strong>Steps.</strong> Send two commands and read the output.</p>
-<pre><code class="language-bash">COMMAND_ID=&quot;$(aws ssm send-command --instance-ids &quot;$INSTANCE_ID&quot; \
-  --document-name AWS-RunShellScript \
-  --parameters 'commands=[&quot;uptime&quot;,&quot;df -h /&quot;]' \
-  --query Command.CommandId --output text)&quot;
-
-aws ssm wait command-executed --command-id &quot;$COMMAND_ID&quot; --instance-id &quot;$INSTANCE_ID&quot;
-aws ssm get-command-invocation --command-id &quot;$COMMAND_ID&quot; --instance-id &quot;$INSTANCE_ID&quot; \
-  --query '[Status,StandardOutputContent]' --output text
-</code></pre>
-<p><strong>Expected result.</strong> The output starts with <code>Success</code>, followed by the uptime and the disk usage.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>In <strong>Systems Manager</strong>, open <strong>Run Command</strong> and choose <strong>Run command</strong>.</li>
+<li>Choose the document <code>AWS-RunShellScript</code>.</li>
+<li>Enter <code>uptime</code> as the command and select the instance as the target.</li>
+<li>Choose <strong>Run</strong> and open the output.</li>
+</ol>
+<p><strong>Expected result.</strong> The status is <strong>Success</strong> and the output shows how long the server has been running.</p>
 <h2 id="6-store-a-configuration-value">6. Store a configuration value</h2>
 <p><strong>Purpose.</strong> Parameter Store keeps a <code>SecureString</code> value encrypted.</p>
-<p><strong>Steps.</strong> Store a random value, then read only its details.</p>
-<pre><code class="language-bash">aws ssm put-parameter --name /gamepulse/workshop/demo --type SecureString \
-  --value &quot;$(openssl rand -hex 16)&quot;
-
-aws ssm get-parameter --name /gamepulse/workshop/demo \
+<p><strong>Steps.</strong> In <strong>Systems Manager</strong>, open <strong>Parameter Store</strong> and create <code>/gamepulse/workshop/demo</code> with the type <strong>SecureString</strong> and a made-up value. Then run this in the session from step 4:</p>
+<pre><code class="language-bash">aws ssm get-parameter --region ap-southeast-2 --name /gamepulse/workshop/demo \
   --query 'Parameter.[Name,Type,Version]' --output table
 </code></pre>
 <p><strong>Expected result.</strong> A table shows the name, the type <code>SecureString</code> and the version. The value itself is not printed.</p>
@@ -1195,14 +1007,8 @@ aws ssm get-parameter --name /gamepulse/workshop/demo \
 <li>Built the pipeline image on the server.</li>
 <li>Started the pipeline with Docker Compose.</li>
 </ol>
-<p>The first player counts arrived at 00:05. Collection then ran every hour, and prices and reviews are scheduled daily at 08:00.</p>
+<p>The first player counts arrived at 00:05. Collection then ran every hour. The first daily run followed at 08:00: the store, review and price steps and all 151 dbt steps succeeded. Only the last step, <code>dump_core_marts</code>, failed; see <a href="/gamepulse-internship-report/5-workshop/6-verification/">Verification</a>.</p>
 <p>The pipeline reads its API keys from the <code>.env.prod</code> file on the server. Parameter Store is the encrypted place where they are kept; the pipeline does not read from it directly.</p>
-<h2 id="optional-reach-a-private-database">Optional: reach a private database</h2>
-<p>If your VPC already has an RDS database that accepts the application&rsquo;s security group, this forwards a local port to it through the instance:</p>
-<pre><code class="language-bash">aws ssm start-session --target &quot;$INSTANCE_ID&quot; \
-  --document-name AWS-StartPortForwardingSessionToRemoteHost \
-  --parameters '{&quot;host&quot;:[&quot;&lt;RDS_ENDPOINT&gt;&quot;],&quot;portNumber&quot;:[&quot;5432&quot;],&quot;localPortNumber&quot;:[&quot;15432&quot;]}'
-</code></pre>
 
 
 
@@ -1461,21 +1267,6 @@ aws ssm get-parameter --name /gamepulse/workshop/demo \
 
                     
                     
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
                     
 
                     
@@ -1494,75 +1285,6 @@ aws ssm get-parameter --name /gamepulse/workshop/demo \
                     
                     
 
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
             
         

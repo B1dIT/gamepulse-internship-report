@@ -471,102 +471,6 @@
       </a>
       
       
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-1/" title="Blog 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-1/">
-          <b>3.1.</b> Blog 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-2/" title="Blog 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-2/">
-          <b>3.2.</b> Blog 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-3/" title="Blog 3" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-3/">
-          <b>3.3.</b> Blog 3
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
     </li>
   
  
@@ -592,74 +496,6 @@
           
       </a>
       
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-1/" title="Event 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/4-events-participated/event-1/">
-          <b>4.1.</b> Event 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-2/" title="Event 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/4-events-participated/event-2/">
-          <b>4.2.</b> Event 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
       
     </li>
   
@@ -1070,7 +906,7 @@
       <ul>
         <li><a href="#my-part-data">My part: data</a></li>
         <li><a href="#my-part-aws">My part: AWS</a></li>
-        <li><a href="#other-members-parts">Other members&rsquo; parts</a></li>
+        <li><a href="#who-does-what-on-aws">Who does what on AWS</a></li>
       </ul>
     </li>
     <li><a href="#5-timeline">5. Timeline</a></li>
@@ -1111,7 +947,7 @@
 <h2 id="1-executive-summary">1. Executive Summary</h2>
 <p>GamePulse brings PC game prices, player counts and reviews together in one place. It tracks a fixed list of 1,000 Steam games and serves indie developers and market analysts first, and PC players second.</p>
 <p>A Python pipeline collects the data, dbt turns it into tested tables in PostgreSQL, and small read-only APIs serve it to a web interface. The team has four members. It runs on AWS in the Sydney region (<code>ap-southeast-2</code>).</p>
-<p>The data pipeline has run on AWS since 24 December 2026. Player counts arrive every hour, and prices and reviews are scheduled daily at 08:00 Vietnam time. Some limits remain, including a gap in the player data; they are listed in section 7.</p>
+<p>The data pipeline has run on AWS since 24 December 2026. Player counts arrive every hour, and prices and reviews arrive daily at 08:00 Vietnam time. Some limits remain, including a gap in the player data; they are listed in section 7.</p>
 <h2 id="2-problem-statement">2. Problem Statement</h2>
 <p><strong>The problem.</strong> The data needed to understand a PC game&rsquo;s market position is spread across services with different formats, limits and identifiers. Steam reports only the current player count, so any history that is not recorded is lost. Price history sits in a different service from reviews and players.</p>
 <p><strong>What GamePulse does.</strong></p>
@@ -1203,7 +1039,8 @@ graph TB
 <li><strong>Session Manager</strong> gives administrators a shell without an SSH key.</li>
 <li><strong>AWS STS</strong> supplies the temporary credentials of the instance role, so the pipeline has no AWS access key.</li>
 </ul>
-<p><strong>TODO:</strong> confirm whether raw responses are written to Amazon S3 in production, as the design intends.</p>
+<p>Production is configured to store raw responses in Amazon S3 (<code>RAW_STORAGE=s3</code>). <strong>TODO:</strong> confirm with a screenshot that the files are there.</p>
+<div class="shot-todo"><strong>TODO</strong> · Raw data in Amazon S3<br><code>static/images/2-proposal/s3-raw-data.png</code></div>
 <p><strong>Key trade-off.</strong> The services share one database in read-only mode. A single pipeline produces all the data, so separate databases would add work without a clear benefit at this size.</p>
 <h2 id="4-technical-implementation">4. Technical Implementation</h2>
 <h3 id="my-part-data">My part: data</h3>
@@ -1211,7 +1048,7 @@ graph TB
 <li><strong>Pipeline.</strong> Hourly player collection and daily store, review and price collection. Each source has its own rate limit. Requests retry on network errors, HTTP 429 and server errors. Raw responses are only ever added, so later tables can be rebuilt.</li>
 <li><strong>dbt.</strong> Staging, intermediate, core and marts layers. Price history is rebuilt daily as non-overlapping periods. The marts tables act as a contract with the APIs.</li>
 <li><strong>analytics-service.</strong> Seven read-only endpoints: health, overview, genre trends, price distribution, top discounts, platforms and source status.</li>
-<li><strong>Dashboard.</strong> A progress dashboard fed from the project&rsquo;s progress file. <strong>TODO:</strong> confirm whether this section should also cover the web dashboard pages.</li>
+<li><strong>Dashboard.</strong> The Home, Analytics and Data Sources pages of the GamePulse website.</li>
 </ul>
 <h3 id="my-part-aws">My part: AWS</h3>
 <ul>
@@ -1222,8 +1059,33 @@ graph TB
 </ul>
 <p>The pipeline reads its API keys from the <code>.env.prod</code> file on the server. Parameter Store is where the values are kept encrypted.</p>
 <p>The <a href="/gamepulse-internship-report/5-workshop/">workshop</a> explains these topics step by step.</p>
-<h3 id="other-members-parts">Other members&rsquo; parts</h3>
-<p>The catalogue API, the public web interface, the administration tool, containers and CI/CD. <strong>TODO:</strong> confirm the role of each member.</p>
+<h3 id="who-does-what-on-aws">Who does what on AWS</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Member</th>
+					<th>AWS services</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Hưng (me)</td>
+					<td>VPC, STS, Systems Manager</td>
+			</tr>
+			<tr>
+					<td>Kiên</td>
+					<td>EC2, RDS, IAM</td>
+			</tr>
+			<tr>
+					<td>Linh</td>
+					<td>CloudWatch, SNS, S3 Lifecycle</td>
+			</tr>
+			<tr>
+					<td>Gia</td>
+					<td>Glue, Athena, Budgets</td>
+			</tr>
+	</tbody>
+</table>
 <h2 id="5-timeline">5. Timeline</h2>
 <p>The internship runs from 17 October 2026 to 1 January 2027. The dates up to 21 December come from the Git history; 24 December comes from my work on AWS.</p>
 <table>
@@ -1272,8 +1134,8 @@ graph TB
 			</tr>
 			<tr>
 					<td>24 Dec 2026</td>
-					<td>Pipeline started on EC2; dbt succeeds on RDS</td>
-					<td>Done</td>
+					<td>Pipeline started on EC2; dbt succeeds on RDS; first daily run on AWS</td>
+					<td>Done, except the dump step</td>
 			</tr>
 			<tr>
 					<td>TODO</td>
@@ -1414,6 +1276,7 @@ graph TB
 <li><strong>Sources not collected yet.</strong> IGDB and SteamSpy have no data.</li>
 <li><strong>Seven-day growth needs 14 days of data.</strong> Counting from the restart on 24 December, 14 unbroken days end on 7 January 2027, after the internship. The formula checks only the time since the first snapshot, so a figure may appear from 31 December. It would then compare against a week that is mostly missing and should not be relied on.</li>
 <li><strong>API keys sit in a file.</strong> The pipeline reads them from <code>.env.prod</code> on the server, not directly from Parameter Store.</li>
+<li><strong>The daily dump fails.</strong> On 24 December the last step, <code>dump_core_marts</code>, failed. The cause is not confirmed. A likely one is that the pipeline image installs <code>pg_dump</code> 16 while the server runs PostgreSQL 18. The website is not affected.</li>
 <li><strong>The budget is an estimate.</strong> It has not been checked against a real bill.</li>
 </ul>
 <h2 id="8-expected-outcomes">8. Expected Outcomes</h2>
@@ -1431,7 +1294,7 @@ graph TB
 			</tr>
 			<tr>
 					<td>Reliable, tested data</td>
-					<td>Local check on 17 Dec: 110 data tests, 109 passed, 1 known warning</td>
+					<td>First daily run on AWS, 24 Dec: dbt 151/151 successful</td>
 			</tr>
 			<tr>
 					<td>Price history</td>
@@ -1714,21 +1577,6 @@ graph TB
 
                     
                     
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
                     
 
                     
@@ -1747,75 +1595,6 @@ graph TB
                     
                     
 
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
             
         

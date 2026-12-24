@@ -8,27 +8,21 @@ pre: "<b>5.6.</b> "
 
 **Purpose.** Proves that the private subnets have no path to the internet.
 
-**Steps.** Count the default routes in each route table.
+**Steps.**
 
-```bash
-aws ec2 describe-route-tables --route-table-ids "$PUBLIC_RT" "$PRIVATE_RT" \
-  --query "RouteTables[].[Tags[?Key=='Name']|[0].Value, length(Routes[?DestinationCidrBlock=='0.0.0.0/0'])]" \
-  --output table
-```
+1. Open **VPC**, then **Route tables**, and select each workshop route table.
+2. Open the **Routes** tab and look for a route to the internet gateway.
 
-**Expected result.** `1` for the public table and `0` for the private one.
+**Expected result.** The public route table has one. The private route tables do not.
 
 ## 2. Check open ports
 
 **Purpose.** Proves that SSH and the database are not open to everyone.
 
-**Steps.** List the inbound ports and source groups.
+**Steps.**
 
-```bash
-aws ec2 describe-security-groups --group-ids "$APP_SG" "$DB_SG" \
-  --query 'SecurityGroups[].[GroupName, IpPermissions[].FromPort, IpPermissions[].UserIdGroupPairs[].GroupId]' \
-  --output json
-```
+1. Open **Security groups** and select each workshop group.
+2. Read the **Inbound rules** tab.
 
 **Expected result.** Ports 80 and 443 for the application. Port 5432 for the database, with the application group as its source.
 
@@ -36,31 +30,28 @@ aws ec2 describe-security-groups --group-ids "$APP_SG" "$DB_SG" \
 
 **Purpose.** Confirms that there is no SSH key and that IMDSv2 is required.
 
-**Steps.** Show the key name and the metadata setting.
+**Steps.**
 
-```bash
-aws ec2 describe-instances --instance-ids "$INSTANCE_ID" \
-  --query 'Reservations[].Instances[].[KeyName, MetadataOptions.HttpTokens]' --output text
-```
+1. Open **EC2** and select the instance.
+2. In the **Details** tab, read the key pair, the **IMDSv2** setting and the IAM role.
 
-{{< screenshot src="5-workshop/07-verification.png" caption="Output of the verification commands" >}}
+{{< screenshot src="5-workshop/07-verification.png" caption="Settings checked in the AWS Console" >}}
 
-**Expected result.** `None` and `required`.
+**Expected result.** No key pair, IMDSv2 **Required**, and the role `gamepulse-workshop-ec2-role`.
 
 ## Checklist
 
 | Check | Expected | Actual |
 |---|---|---|
-| Public route table | 1 default route | TODO |
-| Private route table | 0 default routes | TODO |
+| Public route table | Has a route to the internet gateway | TODO |
+| Private route tables | No route to the internet gateway | TODO |
 | Application security group | Ports 80 and 443 only | TODO |
 | Database security group | Port 5432, from the application group only | TODO |
-| SSH key pair | `None` | TODO |
-| Instance metadata | `required` | TODO |
+| SSH key pair | None | TODO |
+| IMDSv2 | Required | TODO |
 | Systems Manager status (5.4) | `Online` | TODO |
 | Instance identity (5.5) | `assumed-role/gamepulse-workshop-ec2-role` | TODO |
-| Temporary role, read (5.5) | `available` | TODO |
-| Temporary role, change (5.5) | `UnauthorizedOperation` | TODO |
+| Action outside the role (5.5) | `UnauthorizedOperation` | TODO |
 
 ## Troubleshooting: dbt reports `must be owner of view`
 
@@ -118,6 +109,7 @@ On Amazon RDS the administrator is not a full superuser. If this reports a permi
 | Symptom | Likely cause | What to do |
 |---|---|---|
 | The instance never becomes `Online` | Missing role, or no outbound internet access | Check the instance profile, the default route and the public IP address |
-| `start-session` reports `TargetNotConnected` | The agent is not connected yet | Wait a few minutes, then repeat step 5.4.3 |
-| `AccessDenied` on `assume-role` | Your identity lacks `sts:AssumeRole`, or IAM is still updating | Check the permission, wait a minute and retry |
+| The **Connect** button for Session Manager is disabled | The agent is not connected yet | Wait a few minutes, then check step 5.4.3 again |
+| `Unable to locate credentials` in the session | The instance has no role | Attach the role under **Actions**, **Security**, **Modify IAM role** |
 | Website data stops changing | The pipeline is not running or has no API keys | Check that the pipeline container is running and read its log |
+| The daily job succeeds but `dump_core_marts` fails | On GamePulse the cause is not confirmed. The pipeline image installs `pg_dump` 16, which cannot dump a PostgreSQL 18 server | Read the log first. If it reports a version mismatch, install the version 18 client |

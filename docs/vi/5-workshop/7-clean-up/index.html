@@ -471,102 +471,6 @@
       </a>
       
       
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-1/" title="Blog 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-1/">
-          <b>3.1.</b> Blog 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-2/" title="Blog 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-2/">
-          <b>3.2.</b> Blog 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-3/" title="Blog 3" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-3/">
-          <b>3.3.</b> Blog 3
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
     </li>
   
  
@@ -592,74 +496,6 @@
           
       </a>
       
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/4-events-participated/event-1/" title="Sự kiện 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/4-events-participated/event-1/">
-          <b>4.1.</b> Sự kiện 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/4-events-participated/event-2/" title="Sự kiện 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/4-events-participated/event-2/">
-          <b>4.2.</b> Sự kiện 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
       
     </li>
   
@@ -1069,11 +905,12 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#1-kiểm-tra-đúng-đối-tượng">1. Kiểm tra đúng đối tượng</a></li>
-    <li><a href="#2-xoá-máy-chủ-và-parameter">2. Xoá máy chủ và parameter</a></li>
-    <li><a href="#3-xoá-mạng">3. Xoá mạng</a></li>
-    <li><a href="#4-xoá-iam-role">4. Xoá IAM role</a></li>
-    <li><a href="#5-xác-nhận">5. Xác nhận</a></li>
+    <li><a href="#1-xoá-máy-chủ">1. Xoá máy chủ</a></li>
+    <li><a href="#2-xoá-parameter">2. Xoá parameter</a></li>
+    <li><a href="#3-xoá-security-group">3. Xoá security group</a></li>
+    <li><a href="#4-xoá-vpc">4. Xoá VPC</a></li>
+    <li><a href="#5-xoá-role">5. Xoá role</a></li>
+    <li><a href="#6-xác-nhận">6. Xác nhận</a></li>
     <li><a href="#nếu-sau-này-ngừng-hệ-thống-thật">Nếu sau này ngừng hệ thống thật</a></li>
   </ul>
 </nav>
@@ -1100,74 +937,52 @@
 
 
 
-	<p>Xoá tài nguyên theo đúng thứ tự này. Mỗi bước gỡ đi thứ mà bước sau phụ thuộc vào.</p>
+	<p>Xoá tài nguyên theo đúng thứ tự này. Mỗi bước gỡ đi thứ mà bước sau phụ thuộc vào. Em chưa thực hiện việc dọn dẹp; trang này chỉ ghi các bước.</p>
 
-<div class="notices warning" ><p>Chỉ xoá những gì workshop này đã tạo. Không chạy các bước này trên hệ thống GamePulse thật, vì lịch sử người chơi mất đi thì không thu thập lại được.</p>
+<div class="notices warning" ><p>Chỉ xoá tài nguyên có <code>gamepulse-workshop</code> trong tên. Không làm các bước này trên hệ thống GamePulse thật, vì lịch sử người chơi mất đi thì không thu thập lại được.</p>
 </div>
 
-<h2 id="1-kiểm-tra-đúng-đối-tượng">1. Kiểm tra đúng đối tượng</h2>
-<p><strong>Mục đích.</strong> Tránh xoá nhầm tài nguyên.</p>
-<p><strong>Thao tác.</strong> Đóng các phiên đang mở, rồi in ra tên ứng với các ID đã lưu.</p>
-<pre><code class="language-bash">echo &quot;Project: $PROJECT&quot;
-aws ec2 describe-vpcs --vpc-ids &quot;$VPC_ID&quot; \
-  --query &quot;Vpcs[].Tags[?Key=='Name'].Value&quot; --output text
-aws ec2 describe-instances --instance-ids &quot;$INSTANCE_ID&quot; \
-  --query &quot;Reservations[].Instances[].Tags[?Key=='Name'].Value&quot; --output text
-</code></pre>
-<p><strong>Kết quả mong đợi.</strong> <code>gamepulse-workshop</code>, <code>gamepulse-workshop-vpc</code> và <code>gamepulse-workshop-app</code>. Nếu có tên nào khác, dừng lại ở đây.</p>
-<h2 id="2-xoá-máy-chủ-và-parameter">2. Xoá máy chủ và parameter</h2>
+<h2 id="1-xoá-máy-chủ">1. Xoá máy chủ</h2>
 <p><strong>Mục đích.</strong> Máy chủ đang dùng mạng và role, nên phải xoá trước. Việc này cũng dừng chi phí của máy.</p>
-<p><strong>Thao tác.</strong> Xoá máy chủ và chờ xoá xong.</p>
-<pre><code class="language-bash">aws ec2 terminate-instances --instance-ids &quot;$INSTANCE_ID&quot;
-aws ec2 wait instance-terminated --instance-ids &quot;$INSTANCE_ID&quot;
-aws ssm delete-parameter --name /gamepulse/workshop/demo
-</code></pre>
-<p><strong>Kết quả mong đợi.</strong> Lệnh chờ kết thúc mà không báo lỗi.</p>
-<h2 id="3-xoá-mạng">3. Xoá mạng</h2>
+<p><strong>Thao tác.</strong></p>
+<ol>
+<li>Đóng các phiên đang mở.</li>
+<li>Trong <strong>EC2</strong>, chọn <code>gamepulse-workshop-app</code> và xem lại tên một lần nữa.</li>
+<li>Chọn <strong>Instance state</strong>, rồi <strong>Terminate instance</strong>.</li>
+</ol>
+<p><strong>Kết quả mong đợi.</strong> Trạng thái chuyển thành <strong>Terminated</strong>. Chờ đến lúc đó rồi mới làm bước sau.</p>
+<h2 id="2-xoá-parameter">2. Xoá parameter</h2>
+<p><strong>Mục đích.</strong> Bỏ giá trị dùng thử.</p>
+<p><strong>Thao tác.</strong> Trong <strong>Parameter Store</strong>, xoá <code>/gamepulse/workshop/demo</code>.</p>
+<p><strong>Kết quả mong đợi.</strong> Parameter không còn trong danh sách.</p>
+<h2 id="3-xoá-security-group">3. Xoá security group</h2>
+<p><strong>Mục đích.</strong> Group database tham chiếu tới group ứng dụng, nên phải xoá trước.</p>
+<p><strong>Thao tác.</strong></p>
+<ol>
+<li>Xoá <code>gamepulse-workshop-db</code>.</li>
+<li>Xoá <code>gamepulse-workshop-app</code>.</li>
+</ol>
+<p><strong>Kết quả mong đợi.</strong> Không còn group nào trong danh sách. Nếu không xoá được, kiểm tra máy chủ đã xoá xong chưa.</p>
+<h2 id="4-xoá-vpc">4. Xoá VPC</h2>
 <p><strong>Mục đích.</strong> Không còn gì dùng đến mạng này.</p>
-<p><strong>Thao tác.</strong> Xoá group database trước group ứng dụng mà nó tham chiếu. Sau đó xoá subnet, bảng định tuyến, internet gateway và VPC.</p>
-<pre><code class="language-bash">aws ec2 delete-security-group --group-id &quot;$DB_SG&quot;
-aws ec2 delete-security-group --group-id &quot;$APP_SG&quot;
-
-for SUBNET in &quot;$PUBLIC_SUBNET&quot; &quot;$PRIVATE_SUBNET_A&quot; &quot;$PRIVATE_SUBNET_B&quot;; do
-  aws ec2 delete-subnet --subnet-id &quot;$SUBNET&quot;
-done
-aws ec2 delete-route-table --route-table-id &quot;$PUBLIC_RT&quot;
-aws ec2 delete-route-table --route-table-id &quot;$PRIVATE_RT&quot;
-
-aws ec2 detach-internet-gateway --internet-gateway-id &quot;$IGW_ID&quot; --vpc-id &quot;$VPC_ID&quot;
-aws ec2 delete-internet-gateway --internet-gateway-id &quot;$IGW_ID&quot;
-aws ec2 delete-vpc --vpc-id &quot;$VPC_ID&quot;
-</code></pre>
-<p><strong>Kết quả mong đợi.</strong> Không có lỗi. Nếu gặp <code>DependencyViolation</code>, chờ một phút rồi chạy lại lệnh bị lỗi.</p>
-<h2 id="4-xoá-iam-role">4. Xoá IAM role</h2>
+<p><strong>Thao tác.</strong></p>
+<ol>
+<li>Trong <strong>VPC</strong>, chọn <code>gamepulse-workshop-vpc</code> rồi chọn <strong>Delete VPC</strong>.</li>
+<li>Đọc danh sách những thứ sẽ bị xoá cùng, rồi xác nhận.</li>
+</ol>
+<p><strong>Kết quả mong đợi.</strong> VPC, các subnet, bảng định tuyến và internet gateway đều đã xoá.</p>
+<h2 id="5-xoá-role">5. Xoá role</h2>
 <p><strong>Mục đích.</strong> Bỏ những quyền không còn cần.</p>
-<p><strong>Thao tác.</strong> Gỡ policy, rồi xoá profile và cả hai role.</p>
-<pre><code class="language-bash">aws iam remove-role-from-instance-profile \
-  --instance-profile-name &quot;$PROJECT-ec2-profile&quot; --role-name &quot;$PROJECT-ec2-role&quot;
-aws iam delete-instance-profile --instance-profile-name &quot;$PROJECT-ec2-profile&quot;
-aws iam detach-role-policy --role-name &quot;$PROJECT-ec2-role&quot; \
-  --policy-arn arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
-aws iam delete-role --role-name &quot;$PROJECT-ec2-role&quot;
-
-aws iam delete-role-policy --role-name &quot;$PROJECT-viewer&quot; --policy-name network-read-only
-aws iam delete-role --role-name &quot;$PROJECT-viewer&quot;
-</code></pre>
-<p><strong>Kết quả mong đợi.</strong> Không có lỗi.</p>
-<h2 id="5-xác-nhận">5. Xác nhận</h2>
+<p><strong>Thao tác.</strong> Trong <strong>IAM</strong>, xoá role <code>gamepulse-workshop-ec2-role</code>.</p>
+<p><strong>Kết quả mong đợi.</strong> Role không còn trong danh sách.</p>
+<h2 id="6-xác-nhận">6. Xác nhận</h2>
 <p><strong>Mục đích.</strong> Bảo đảm không còn gì có thể bị tính phí.</p>
-<p><strong>Thao tác.</strong> Đếm tài nguyên còn lại. Chỉ chạy dòng cuối khi mọi số đếm là <code>0</code>, vì dòng này xoá luôn các ID đã lưu.</p>
-<pre><code class="language-bash">aws ec2 describe-vpcs --filters &quot;Name=tag:Name,Values=$PROJECT-vpc&quot; --query 'length(Vpcs)'
-aws ec2 describe-instances \
-  --filters &quot;Name=tag:Name,Values=$PROJECT-app&quot; \
-            &quot;Name=instance-state-name,Values=pending,running,stopping,stopped&quot; \
-  --query 'length(Reservations)'
-aws iam list-roles --query &quot;length(Roles[?starts_with(RoleName, '$PROJECT')])&quot;
-
-rm -f ec2-trust.json viewer-policy.json ~/gamepulse-workshop.vars
-</code></pre>
-<div class="shot-todo"><strong>TODO</strong> · Không còn tài nguyên nào của workshop<br><code>static/images/5-workshop/08-clean-up.png</code></div>
-<p><strong>Kết quả mong đợi.</strong> Cả ba số đếm là <code>0</code>.</p>
+<p><strong>Thao tác.</strong></p>
+<ol>
+<li>Trong <strong>EC2</strong>, xem lại instance, volume và Elastic IP ở region Sydney.</li>
+<li>Hôm sau, xem chi phí trong <strong>Billing and Cost Management</strong>.</li>
+</ol>
+<p><strong>Kết quả mong đợi.</strong> Không còn tài nguyên nào của workshop và không có chi phí mới.</p>
 <h2 id="nếu-sau-này-ngừng-hệ-thống-thật">Nếu sau này ngừng hệ thống thật</h2>
 <p>Đây là kế hoạch, em chưa thực hiện:</p>
 <ol>
@@ -1436,21 +1251,6 @@ rm -f ec2-trust.json viewer-policy.json ~/gamepulse-workshop.vars
 
                     
                     
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
                     
 
                     
@@ -1469,75 +1269,6 @@ rm -f ec2-trust.json viewer-policy.json ~/gamepulse-workshop.vars
                     
                     
 
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
             
         

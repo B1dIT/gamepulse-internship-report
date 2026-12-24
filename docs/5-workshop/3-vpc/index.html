@@ -471,102 +471,6 @@
       </a>
       
       
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-1/" title="Blog 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-1/">
-          <b>3.1.</b> Blog 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-2/" title="Blog 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-2/">
-          <b>3.2.</b> Blog 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-3/" title="Blog 3" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-3/">
-          <b>3.3.</b> Blog 3
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
     </li>
   
  
@@ -592,74 +496,6 @@
           
       </a>
       
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-1/" title="Event 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/4-events-participated/event-1/">
-          <b>4.1.</b> Event 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-2/" title="Event 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/4-events-participated/event-2/">
-          <b>4.2.</b> Event 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
       
     </li>
   
@@ -1069,10 +905,9 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#1-create-the-vpc">1. Create the VPC</a></li>
-    <li><a href="#2-create-the-subnets">2. Create the subnets</a></li>
-    <li><a href="#3-add-routing">3. Add routing</a></li>
-    <li><a href="#4-create-the-security-groups">4. Create the security groups</a></li>
+    <li><a href="#1-create-the-vpc-subnets-and-routes">1. Create the VPC, subnets and routes</a></li>
+    <li><a href="#2-check-the-resource-map">2. Check the resource map</a></li>
+    <li><a href="#3-create-the-security-groups">3. Create the security groups</a></li>
   </ul>
 </nav>
     </div>
@@ -1099,78 +934,37 @@
 
 
 	<p>A VPC is a private network inside AWS. Here it separates the application, which the public can reach, from the database, which it cannot.</p>
-<h2 id="1-create-the-vpc">1. Create the VPC</h2>
-<p><strong>Purpose.</strong> Gives the workshop its own network, apart from other resources.</p>
-<p><strong>Steps.</strong> Create the VPC and turn on DNS hostnames.</p>
-<pre><code class="language-bash">save VPC_ID &quot;$(aws ec2 create-vpc --cidr-block &quot;$VPC_CIDR&quot; \
-  --tag-specifications &quot;ResourceType=vpc,Tags=[{Key=Name,Value=$PROJECT-vpc}]&quot; \
-  --query Vpc.VpcId --output text)&quot;
-
-aws ec2 modify-vpc-attribute --vpc-id &quot;$VPC_ID&quot; --enable-dns-hostnames Value=true
-</code></pre>
-<p><strong>Expected result.</strong> <code>echo &quot;$VPC_ID&quot;</code> prints an ID that starts with <code>vpc-</code>.</p>
-<h2 id="2-create-the-subnets">2. Create the subnets</h2>
-<p><strong>Purpose.</strong> The application goes in the public subnet. The two private subnets are in different Availability Zones because an RDS subnet group needs at least two.</p>
-<p><strong>Steps.</strong> Create one public and two private subnets.</p>
-<pre><code class="language-bash">read -r AZ_A AZ_B &lt;&lt;&lt; &quot;$(aws ec2 describe-availability-zones \
-  --filters Name=zone-type,Values=availability-zone \
-  --query 'AvailabilityZones[0:2].ZoneName' --output text)&quot;
-
-make_subnet() {
-  aws ec2 create-subnet --vpc-id &quot;$VPC_ID&quot; --cidr-block &quot;$1&quot; --availability-zone &quot;$2&quot; \
-    --tag-specifications &quot;ResourceType=subnet,Tags=[{Key=Name,Value=$PROJECT-$3}]&quot; \
-    --query Subnet.SubnetId --output text
-}
-
-save PUBLIC_SUBNET &quot;$(make_subnet &quot;$PUBLIC_CIDR&quot; &quot;$AZ_A&quot; public-a)&quot;
-save PRIVATE_SUBNET_A &quot;$(make_subnet &quot;$PRIVATE_A_CIDR&quot; &quot;$AZ_A&quot; private-a)&quot;
-save PRIVATE_SUBNET_B &quot;$(make_subnet &quot;$PRIVATE_B_CIDR&quot; &quot;$AZ_B&quot; private-b)&quot;
-</code></pre>
-<p><strong>Expected result.</strong> Three subnets exist: <code>public-a</code>, <code>private-a</code> and <code>private-b</code>.</p>
-<h2 id="3-add-routing">3. Add routing</h2>
-<p><strong>Purpose.</strong> Only the public subnet should have a path to the internet.</p>
-<p><strong>Steps.</strong> Create an internet gateway and two route tables. Only the public one gets a default route.</p>
-<pre><code class="language-bash">save IGW_ID &quot;$(aws ec2 create-internet-gateway \
-  --tag-specifications &quot;ResourceType=internet-gateway,Tags=[{Key=Name,Value=$PROJECT-igw}]&quot; \
-  --query InternetGateway.InternetGatewayId --output text)&quot;
-aws ec2 attach-internet-gateway --vpc-id &quot;$VPC_ID&quot; --internet-gateway-id &quot;$IGW_ID&quot;
-
-make_rt() {
-  aws ec2 create-route-table --vpc-id &quot;$VPC_ID&quot; \
-    --tag-specifications &quot;ResourceType=route-table,Tags=[{Key=Name,Value=$PROJECT-$1}]&quot; \
-    --query RouteTable.RouteTableId --output text
-}
-save PUBLIC_RT &quot;$(make_rt public)&quot;
-save PRIVATE_RT &quot;$(make_rt private)&quot;
-
-aws ec2 create-route --route-table-id &quot;$PUBLIC_RT&quot; \
-  --destination-cidr-block 0.0.0.0/0 --gateway-id &quot;$IGW_ID&quot;
-aws ec2 associate-route-table --route-table-id &quot;$PUBLIC_RT&quot; --subnet-id &quot;$PUBLIC_SUBNET&quot;
-aws ec2 associate-route-table --route-table-id &quot;$PRIVATE_RT&quot; --subnet-id &quot;$PRIVATE_SUBNET_A&quot;
-aws ec2 associate-route-table --route-table-id &quot;$PRIVATE_RT&quot; --subnet-id &quot;$PRIVATE_SUBNET_B&quot;
-</code></pre>
+<h2 id="1-create-the-vpc-subnets-and-routes">1. Create the VPC, subnets and routes</h2>
+<p><strong>Purpose.</strong> Gives the workshop its own network. The private subnets are in two Availability Zones because an RDS subnet group needs at least two.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Open <strong>VPC</strong>, then choose <strong>Create VPC</strong>.</li>
+<li>Choose <strong>VPC and more</strong>. Enter <code>gamepulse-workshop</code> as the name tag.</li>
+<li>Set 2 Availability Zones, 2 public subnets and 2 private subnets.</li>
+<li>Set <strong>NAT gateways</strong> to <strong>None</strong>, because a NAT gateway is charged by the hour. Set <strong>VPC endpoints</strong> to <strong>None</strong>.</li>
+<li>Keep both DNS options on, then choose <strong>Create VPC</strong>.</li>
+</ol>
+<p><strong>Expected result.</strong> The console reports that every item was created, including an internet gateway and the route tables.</p>
+<h2 id="2-check-the-resource-map">2. Check the resource map</h2>
+<p><strong>Purpose.</strong> Shows at a glance which subnets can reach the internet.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Open the new VPC and choose the <strong>Resource map</strong> tab.</li>
+<li>Follow the lines from the subnets to the route tables and the internet gateway.</li>
+</ol>
 <div class="shot-todo"><strong>TODO</strong> · VPC resource map with subnets and route tables<br><code>static/images/5-workshop/02-vpc-resource-map.png</code></div>
-<p><strong>Expected result.</strong> The public route table has a default route. The private one keeps only the local VPC route.</p>
-<h2 id="4-create-the-security-groups">4. Create the security groups</h2>
+<p><strong>Expected result.</strong> The public subnets lead to the internet gateway. The private subnets do not.</p>
+<h2 id="3-create-the-security-groups">3. Create the security groups</h2>
 <p><strong>Purpose.</strong> The application accepts web traffic. The database accepts PostgreSQL traffic only from the application.</p>
-<p><strong>Steps.</strong> Create both groups and their inbound rules.</p>
-<pre><code class="language-bash">save APP_SG &quot;$(aws ec2 create-security-group --vpc-id &quot;$VPC_ID&quot; \
-  --group-name &quot;$PROJECT-app&quot; --description &quot;GamePulse application&quot; \
-  --query GroupId --output text)&quot;
-save DB_SG &quot;$(aws ec2 create-security-group --vpc-id &quot;$VPC_ID&quot; \
-  --group-name &quot;$PROJECT-db&quot; --description &quot;GamePulse database&quot; \
-  --query GroupId --output text)&quot;
-
-for PORT in 80 443; do
-  aws ec2 authorize-security-group-ingress --group-id &quot;$APP_SG&quot; \
-    --protocol tcp --port &quot;$PORT&quot; --cidr 0.0.0.0/0
-done
-
-aws ec2 authorize-security-group-ingress --group-id &quot;$DB_SG&quot; \
-  --protocol tcp --port 5432 --source-group &quot;$APP_SG&quot;
-</code></pre>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Open <strong>Security groups</strong> and choose <strong>Create security group</strong>.</li>
+<li>Create <code>gamepulse-workshop-app</code> in the new VPC. Add inbound rules for <strong>HTTP</strong> and <strong>HTTPS</strong> from <strong>Anywhere-IPv4</strong>.</li>
+<li>Create <code>gamepulse-workshop-db</code> in the same VPC. Add one inbound rule for <strong>PostgreSQL</strong>, with the application security group as its source.</li>
+<li>Do not add a rule for SSH to either group.</li>
+</ol>
 <div class="shot-todo"><strong>TODO</strong> · Inbound rules of the application and database security groups<br><code>static/images/5-workshop/03-security-groups.png</code></div>
-<p><strong>Expected result.</strong> The application group opens ports 80 and 443. The database group opens port 5432 to the application group only. Port 22 is closed in both.</p>
+<p><strong>Expected result.</strong> The application group opens ports 80 and 443. The database group opens port 5432 to the application group only.</p>
 
 
 
@@ -1429,21 +1223,6 @@ aws ec2 authorize-security-group-ingress --group-id &quot;$DB_SG&quot; \
 
                     
                     
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
                     
 
                     
@@ -1462,75 +1241,6 @@ aws ec2 authorize-security-group-ingress --group-id &quot;$DB_SG&quot; \
                     
                     
 
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
             
         

@@ -471,102 +471,6 @@
       </a>
       
       
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-1/" title="Blog 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-1/">
-          <b>3.1.</b> Blog 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-2/" title="Blog 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-2/">
-          <b>3.2.</b> Blog 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-3/" title="Blog 3" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-3/">
-          <b>3.3.</b> Blog 3
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
     </li>
   
  
@@ -592,74 +496,6 @@
           
       </a>
       
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/4-events-participated/event-1/" title="Sự kiện 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/4-events-participated/event-1/">
-          <b>4.1.</b> Sự kiện 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/4-events-participated/event-2/" title="Sự kiện 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/4-events-participated/event-2/">
-          <b>4.2.</b> Sự kiện 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
       
     </li>
   
@@ -1070,7 +906,7 @@
       <ul>
         <li><a href="#phần-của-em-dữ-liệu">Phần của em: dữ liệu</a></li>
         <li><a href="#phần-của-em-aws">Phần của em: AWS</a></li>
-        <li><a href="#phần-của-các-thành-viên-khác">Phần của các thành viên khác</a></li>
+        <li><a href="#phân-công-phần-aws">Phân công phần AWS</a></li>
       </ul>
     </li>
     <li><a href="#5-tiến-độ">5. Tiến độ</a></li>
@@ -1111,7 +947,7 @@
 <h2 id="1-tóm-tắt">1. Tóm tắt</h2>
 <p>GamePulse gom giá, số người chơi và đánh giá của game PC về một nơi. Hệ thống theo dõi danh sách cố định gồm 1.000 game trên Steam, phục vụ trước hết là nhà phát triển độc lập và người phân tích thị trường, sau đó là người chơi PC.</p>
 <p>Pipeline Python thu thập dữ liệu, dbt biến đổi thành các bảng đã kiểm thử trong PostgreSQL, và các API nhỏ chỉ đọc cung cấp dữ liệu cho giao diện web. Nhóm có 4 thành viên. Hệ thống chạy trên AWS tại region Sydney (<code>ap-southeast-2</code>).</p>
-<p>Pipeline dữ liệu đã chạy trên AWS từ ngày 24/12/2026. Số người chơi được lấy mỗi giờ, giá và đánh giá theo lịch mỗi ngày lúc 08:00 giờ Việt Nam. Hệ thống vẫn còn hạn chế, trong đó có một khoảng thiếu dữ liệu người chơi; em ghi rõ ở mục 7.</p>
+<p>Pipeline dữ liệu đã chạy trên AWS từ ngày 24/12/2026. Số người chơi được lấy mỗi giờ, giá và đánh giá được lấy mỗi ngày lúc 08:00 giờ Việt Nam. Hệ thống vẫn còn hạn chế, trong đó có một khoảng thiếu dữ liệu người chơi; em ghi rõ ở mục 7.</p>
 <h2 id="2-vấn-đề-cần-giải-quyết">2. Vấn đề cần giải quyết</h2>
 <p><strong>Vấn đề.</strong> Dữ liệu cần để hiểu vị thế của một game PC nằm rải rác ở nhiều dịch vụ, mỗi nơi có định dạng, giới hạn và mã định danh riêng. Steam chỉ cho biết số người chơi hiện tại, nên lịch sử nào không được ghi lại thì mất hẳn. Lịch sử giá lại nằm ở dịch vụ khác với đánh giá và số người chơi.</p>
 <p><strong>Cách GamePulse giải quyết.</strong></p>
@@ -1203,7 +1039,8 @@ graph TB
 <li><strong>Session Manager</strong> cho quản trị viên mở shell mà không cần SSH key.</li>
 <li><strong>AWS STS</strong> cấp quyền tạm thời cho instance role, nên pipeline không cần AWS access key.</li>
 </ul>
-<p><strong>TODO:</strong> xác nhận phản hồi gốc có được ghi vào Amazon S3 trên production như thiết kế hay không.</p>
+<p>Production được cấu hình lưu phản hồi gốc vào Amazon S3 (<code>RAW_STORAGE=s3</code>). <strong>TODO:</strong> xác nhận bằng ảnh rằng file đã có ở đó.</p>
+<div class="shot-todo"><strong>TODO</strong> · Dữ liệu gốc trong Amazon S3<br><code>static/images/2-proposal/s3-raw-data.png</code></div>
 <p><strong>Đánh đổi chính.</strong> Các service dùng chung một database ở chế độ chỉ đọc. Toàn bộ dữ liệu do một pipeline tạo ra, nên ở quy mô này việc tách database làm tăng công sức mà không có lợi ích rõ ràng.</p>
 <h2 id="4-triển-khai-kỹ-thuật">4. Triển khai kỹ thuật</h2>
 <h3 id="phần-của-em-dữ-liệu">Phần của em: dữ liệu</h3>
@@ -1211,7 +1048,7 @@ graph TB
 <li><strong>Pipeline.</strong> Thu thập số người chơi mỗi giờ; thu thập dữ liệu cửa hàng, đánh giá và giá mỗi ngày. Mỗi nguồn có giới hạn tốc độ riêng. Yêu cầu được thử lại khi gặp lỗi mạng, HTTP 429 hoặc lỗi máy chủ. Phản hồi gốc chỉ được thêm, không sửa, nên có thể dựng lại các bảng phía sau.</li>
 <li><strong>dbt.</strong> Gồm các lớp staging, intermediate, core và marts. Lịch sử giá được dựng lại hằng ngày thành các khoảng không chồng lấn. Các bảng marts là hợp đồng dữ liệu với API.</li>
 <li><strong>analytics-service.</strong> Bảy endpoint chỉ đọc: health, tổng quan, xu hướng thể loại, phân bố giá, giảm giá nhiều nhất, nền tảng và trạng thái nguồn.</li>
-<li><strong>Dashboard.</strong> Dashboard tiến độ lấy dữ liệu từ file tiến độ của dự án. <strong>TODO:</strong> xác nhận phần này có bao gồm các trang dashboard trên web hay không.</li>
+<li><strong>Dashboard.</strong> Các trang Home, Analytics và Data Sources trên web GamePulse.</li>
 </ul>
 <h3 id="phần-của-em-aws">Phần của em: AWS</h3>
 <ul>
@@ -1222,8 +1059,33 @@ graph TB
 </ul>
 <p>Pipeline đọc API key từ file <code>.env.prod</code> trên máy chủ. Parameter Store là nơi lưu các giá trị này ở dạng mã hoá.</p>
 <p>Phần <a href="/gamepulse-internship-report/vi/5-workshop/">workshop</a> hướng dẫn từng bước các chủ đề này.</p>
-<h3 id="phần-của-các-thành-viên-khác">Phần của các thành viên khác</h3>
-<p>API danh mục, giao diện web công khai, công cụ quản trị, container và CI/CD. <strong>TODO:</strong> xác nhận vai trò của từng thành viên.</p>
+<h3 id="phân-công-phần-aws">Phân công phần AWS</h3>
+<table>
+	<thead>
+			<tr>
+					<th>Thành viên</th>
+					<th>Dịch vụ AWS</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Hưng (em)</td>
+					<td>VPC, STS, Systems Manager</td>
+			</tr>
+			<tr>
+					<td>Kiên</td>
+					<td>EC2, RDS, IAM</td>
+			</tr>
+			<tr>
+					<td>Linh</td>
+					<td>CloudWatch, SNS, S3 Lifecycle</td>
+			</tr>
+			<tr>
+					<td>Gia</td>
+					<td>Glue, Athena, Budgets</td>
+			</tr>
+	</tbody>
+</table>
 <h2 id="5-tiến-độ">5. Tiến độ</h2>
 <p>Thời gian thực tập từ 17/10/2026 đến 01/01/2027. Các ngày đến 21/12 lấy từ lịch sử Git; ngày 24/12 là việc em làm trên AWS.</p>
 <table>
@@ -1272,8 +1134,8 @@ graph TB
 			</tr>
 			<tr>
 					<td>24/12/2026</td>
-					<td>Bật pipeline trên EC2; dbt chạy thành công trên RDS</td>
-					<td>Xong</td>
+					<td>Bật pipeline trên EC2; dbt chạy thành công trên RDS; lần chạy hằng ngày đầu tiên trên AWS</td>
+					<td>Xong, trừ bước dump</td>
 			</tr>
 			<tr>
 					<td>TODO</td>
@@ -1414,6 +1276,7 @@ graph TB
 <li><strong>Nguồn chưa thu thập.</strong> IGDB và SteamSpy chưa có dữ liệu.</li>
 <li><strong>Chỉ số tăng trưởng 7 ngày cần 14 ngày dữ liệu.</strong> Tính từ lúc chạy lại ngày 24/12, đủ 14 ngày liên tục là 07/01/2027, sau khi kỳ thực tập kết thúc. Công thức chỉ xét thời gian từ lần ghi đầu tiên, nên con số có thể hiện ra từ 31/12. Khi đó nó so với một tuần thiếu phần lớn dữ liệu, nên chưa đáng tin.</li>
 <li><strong>API key nằm trong file.</strong> Pipeline đọc key từ <code>.env.prod</code> trên máy chủ, chưa đọc thẳng từ Parameter Store.</li>
+<li><strong>Bước dump hằng ngày bị lỗi.</strong> Ngày 24/12, bước cuối <code>dump_core_marts</code> không chạy được. Nguyên nhân chưa được xác nhận. Một khả năng là image pipeline cài <code>pg_dump</code> 16, còn server chạy PostgreSQL 18. Lỗi này không ảnh hưởng web.</li>
 <li><strong>Ngân sách là ước tính.</strong> Em chưa đối chiếu với hoá đơn thật.</li>
 </ul>
 <h2 id="8-kết-quả-kỳ-vọng">8. Kết quả kỳ vọng</h2>
@@ -1431,7 +1294,7 @@ graph TB
 			</tr>
 			<tr>
 					<td>Dữ liệu tin cậy, có kiểm thử</td>
-					<td>Kiểm tra trên máy cá nhân ngày 17/12: 110 kiểm thử dữ liệu, 109 đạt, 1 cảnh báo đã biết</td>
+					<td>Lần chạy hằng ngày đầu tiên trên AWS, ngày 24/12: dbt thành công 151/151</td>
 			</tr>
 			<tr>
 					<td>Lịch sử giá</td>
@@ -1714,21 +1577,6 @@ graph TB
 
                     
                     
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
                     
 
                     
@@ -1747,75 +1595,6 @@ graph TB
                     
                     
 
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
             
         

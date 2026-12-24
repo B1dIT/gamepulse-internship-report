@@ -471,102 +471,6 @@
       </a>
       
       
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-1/" title="Blog 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-1/">
-          <b>3.1.</b> Blog 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-2/" title="Blog 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-2/">
-          <b>3.2.</b> Blog 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/3-blogs-posted/blog-3/" title="Blog 3" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/3-blogs-posted/blog-3/">
-          <b>3.3.</b> Blog 3
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
     </li>
   
  
@@ -592,74 +496,6 @@
           
       </a>
       
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/4-events-participated/event-1/" title="Sự kiện 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/4-events-participated/event-1/">
-          <b>4.1.</b> Sự kiện 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/vi/4-events-participated/event-2/" title="Sự kiện 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/vi/4-events-participated/event-2/">
-          <b>4.2.</b> Sự kiện 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
       
     </li>
   
@@ -1069,10 +905,9 @@
     <div class="wrapper">
 <nav id="TableOfContents">
   <ul>
-    <li><a href="#1-tạo-vpc">1. Tạo VPC</a></li>
-    <li><a href="#2-tạo-các-subnet">2. Tạo các subnet</a></li>
-    <li><a href="#3-thêm-định-tuyến">3. Thêm định tuyến</a></li>
-    <li><a href="#4-tạo-security-group">4. Tạo security group</a></li>
+    <li><a href="#1-tạo-vpc-subnet-và-định-tuyến">1. Tạo VPC, subnet và định tuyến</a></li>
+    <li><a href="#2-xem-sơ-đồ-tài-nguyên">2. Xem sơ đồ tài nguyên</a></li>
+    <li><a href="#3-tạo-security-group">3. Tạo security group</a></li>
   </ul>
 </nav>
     </div>
@@ -1099,78 +934,37 @@
 
 
 	<p>VPC là mạng riêng bên trong AWS. Ở đây VPC tách ứng dụng, nơi người dùng bên ngoài truy cập được, khỏi database, nơi họ không truy cập được.</p>
-<h2 id="1-tạo-vpc">1. Tạo VPC</h2>
-<p><strong>Mục đích.</strong> Workshop có mạng riêng, không lẫn với tài nguyên khác.</p>
-<p><strong>Thao tác.</strong> Tạo VPC và bật DNS hostname.</p>
-<pre><code class="language-bash">save VPC_ID &quot;$(aws ec2 create-vpc --cidr-block &quot;$VPC_CIDR&quot; \
-  --tag-specifications &quot;ResourceType=vpc,Tags=[{Key=Name,Value=$PROJECT-vpc}]&quot; \
-  --query Vpc.VpcId --output text)&quot;
-
-aws ec2 modify-vpc-attribute --vpc-id &quot;$VPC_ID&quot; --enable-dns-hostnames Value=true
-</code></pre>
-<p><strong>Kết quả mong đợi.</strong> <code>echo &quot;$VPC_ID&quot;</code> in ra một ID bắt đầu bằng <code>vpc-</code>.</p>
-<h2 id="2-tạo-các-subnet">2. Tạo các subnet</h2>
-<p><strong>Mục đích.</strong> Ứng dụng nằm ở subnet công khai. Hai subnet riêng tư nằm ở hai Availability Zone khác nhau, vì RDS subnet group cần ít nhất hai zone.</p>
-<p><strong>Thao tác.</strong> Tạo một subnet công khai và hai subnet riêng tư.</p>
-<pre><code class="language-bash">read -r AZ_A AZ_B &lt;&lt;&lt; &quot;$(aws ec2 describe-availability-zones \
-  --filters Name=zone-type,Values=availability-zone \
-  --query 'AvailabilityZones[0:2].ZoneName' --output text)&quot;
-
-make_subnet() {
-  aws ec2 create-subnet --vpc-id &quot;$VPC_ID&quot; --cidr-block &quot;$1&quot; --availability-zone &quot;$2&quot; \
-    --tag-specifications &quot;ResourceType=subnet,Tags=[{Key=Name,Value=$PROJECT-$3}]&quot; \
-    --query Subnet.SubnetId --output text
-}
-
-save PUBLIC_SUBNET &quot;$(make_subnet &quot;$PUBLIC_CIDR&quot; &quot;$AZ_A&quot; public-a)&quot;
-save PRIVATE_SUBNET_A &quot;$(make_subnet &quot;$PRIVATE_A_CIDR&quot; &quot;$AZ_A&quot; private-a)&quot;
-save PRIVATE_SUBNET_B &quot;$(make_subnet &quot;$PRIVATE_B_CIDR&quot; &quot;$AZ_B&quot; private-b)&quot;
-</code></pre>
-<p><strong>Kết quả mong đợi.</strong> Có ba subnet: <code>public-a</code>, <code>private-a</code> và <code>private-b</code>.</p>
-<h2 id="3-thêm-định-tuyến">3. Thêm định tuyến</h2>
-<p><strong>Mục đích.</strong> Chỉ subnet công khai có đường ra internet.</p>
-<p><strong>Thao tác.</strong> Tạo internet gateway và hai bảng định tuyến. Chỉ bảng công khai có tuyến mặc định.</p>
-<pre><code class="language-bash">save IGW_ID &quot;$(aws ec2 create-internet-gateway \
-  --tag-specifications &quot;ResourceType=internet-gateway,Tags=[{Key=Name,Value=$PROJECT-igw}]&quot; \
-  --query InternetGateway.InternetGatewayId --output text)&quot;
-aws ec2 attach-internet-gateway --vpc-id &quot;$VPC_ID&quot; --internet-gateway-id &quot;$IGW_ID&quot;
-
-make_rt() {
-  aws ec2 create-route-table --vpc-id &quot;$VPC_ID&quot; \
-    --tag-specifications &quot;ResourceType=route-table,Tags=[{Key=Name,Value=$PROJECT-$1}]&quot; \
-    --query RouteTable.RouteTableId --output text
-}
-save PUBLIC_RT &quot;$(make_rt public)&quot;
-save PRIVATE_RT &quot;$(make_rt private)&quot;
-
-aws ec2 create-route --route-table-id &quot;$PUBLIC_RT&quot; \
-  --destination-cidr-block 0.0.0.0/0 --gateway-id &quot;$IGW_ID&quot;
-aws ec2 associate-route-table --route-table-id &quot;$PUBLIC_RT&quot; --subnet-id &quot;$PUBLIC_SUBNET&quot;
-aws ec2 associate-route-table --route-table-id &quot;$PRIVATE_RT&quot; --subnet-id &quot;$PRIVATE_SUBNET_A&quot;
-aws ec2 associate-route-table --route-table-id &quot;$PRIVATE_RT&quot; --subnet-id &quot;$PRIVATE_SUBNET_B&quot;
-</code></pre>
+<h2 id="1-tạo-vpc-subnet-và-định-tuyến">1. Tạo VPC, subnet và định tuyến</h2>
+<p><strong>Mục đích.</strong> Workshop có mạng riêng. Các subnet riêng tư nằm ở hai Availability Zone, vì RDS subnet group cần ít nhất hai zone.</p>
+<p><strong>Thao tác.</strong></p>
+<ol>
+<li>Mở <strong>VPC</strong>, chọn <strong>Create VPC</strong>.</li>
+<li>Chọn <strong>VPC and more</strong>. Nhập <code>gamepulse-workshop</code> làm name tag.</li>
+<li>Đặt 2 Availability Zone, 2 public subnet và 2 private subnet.</li>
+<li>Đặt <strong>NAT gateways</strong> là <strong>None</strong>, vì NAT gateway tính phí theo giờ. Đặt <strong>VPC endpoints</strong> là <strong>None</strong>.</li>
+<li>Giữ bật cả hai tuỳ chọn DNS, rồi chọn <strong>Create VPC</strong>.</li>
+</ol>
+<p><strong>Kết quả mong đợi.</strong> Console báo mọi thành phần đã được tạo, gồm cả internet gateway và các bảng định tuyến.</p>
+<h2 id="2-xem-sơ-đồ-tài-nguyên">2. Xem sơ đồ tài nguyên</h2>
+<p><strong>Mục đích.</strong> Nhìn nhanh là biết subnet nào ra được internet.</p>
+<p><strong>Thao tác.</strong></p>
+<ol>
+<li>Mở VPC vừa tạo, chọn tab <strong>Resource map</strong>.</li>
+<li>Lần theo các đường nối từ subnet tới bảng định tuyến và internet gateway.</li>
+</ol>
 <div class="shot-todo"><strong>TODO</strong> · Sơ đồ tài nguyên VPC với các subnet và bảng định tuyến<br><code>static/images/5-workshop/02-vpc-resource-map.png</code></div>
-<p><strong>Kết quả mong đợi.</strong> Bảng công khai có một tuyến mặc định. Bảng riêng tư chỉ giữ tuyến nội bộ trong VPC.</p>
-<h2 id="4-tạo-security-group">4. Tạo security group</h2>
+<p><strong>Kết quả mong đợi.</strong> Subnet công khai nối tới internet gateway. Subnet riêng tư thì không.</p>
+<h2 id="3-tạo-security-group">3. Tạo security group</h2>
 <p><strong>Mục đích.</strong> Ứng dụng nhận lưu lượng web. Database chỉ nhận kết nối PostgreSQL từ ứng dụng.</p>
-<p><strong>Thao tác.</strong> Tạo hai group cùng quy tắc inbound.</p>
-<pre><code class="language-bash">save APP_SG &quot;$(aws ec2 create-security-group --vpc-id &quot;$VPC_ID&quot; \
-  --group-name &quot;$PROJECT-app&quot; --description &quot;GamePulse application&quot; \
-  --query GroupId --output text)&quot;
-save DB_SG &quot;$(aws ec2 create-security-group --vpc-id &quot;$VPC_ID&quot; \
-  --group-name &quot;$PROJECT-db&quot; --description &quot;GamePulse database&quot; \
-  --query GroupId --output text)&quot;
-
-for PORT in 80 443; do
-  aws ec2 authorize-security-group-ingress --group-id &quot;$APP_SG&quot; \
-    --protocol tcp --port &quot;$PORT&quot; --cidr 0.0.0.0/0
-done
-
-aws ec2 authorize-security-group-ingress --group-id &quot;$DB_SG&quot; \
-  --protocol tcp --port 5432 --source-group &quot;$APP_SG&quot;
-</code></pre>
+<p><strong>Thao tác.</strong></p>
+<ol>
+<li>Mở <strong>Security groups</strong>, chọn <strong>Create security group</strong>.</li>
+<li>Tạo <code>gamepulse-workshop-app</code> trong VPC mới. Thêm quy tắc inbound <strong>HTTP</strong> và <strong>HTTPS</strong> từ <strong>Anywhere-IPv4</strong>.</li>
+<li>Tạo <code>gamepulse-workshop-db</code> trong cùng VPC. Thêm một quy tắc inbound <strong>PostgreSQL</strong>, nguồn là security group của ứng dụng.</li>
+<li>Không thêm quy tắc SSH vào group nào.</li>
+</ol>
 <div class="shot-todo"><strong>TODO</strong> · Quy tắc inbound của security group ứng dụng và database<br><code>static/images/5-workshop/03-security-groups.png</code></div>
-<p><strong>Kết quả mong đợi.</strong> Group ứng dụng mở cổng 80 và 443. Group database mở cổng 5432, chỉ cho group ứng dụng. Cả hai đều không mở cổng 22.</p>
+<p><strong>Kết quả mong đợi.</strong> Group ứng dụng mở cổng 80 và 443. Group database mở cổng 5432, chỉ cho group ứng dụng.</p>
 
 
 
@@ -1429,21 +1223,6 @@ aws ec2 authorize-security-group-ingress --group-id &quot;$DB_SG&quot; \
 
                     
                     
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
                     
 
                     
@@ -1462,75 +1241,6 @@ aws ec2 authorize-security-group-ingress --group-id &quot;$DB_SG&quot; \
                     
                     
 
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
             
         

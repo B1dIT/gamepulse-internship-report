@@ -6,9 +6,11 @@ pre: "<b>5.5.</b> "
 
 AWS STS cấp thông tin xác thực có thời hạn. Nếu bị lộ, thông tin tạm thời sẽ tự hết hiệu lực, khác với access key cố định.
 
-## 1. Xem mình đang dùng danh tính nào
+Chạy các lệnh trong shell Session Manager đã mở ở phần 5.4.
 
-**Mục đích.** Biết chắc danh tính nào đang chạy lệnh.
+## 1. Xem danh tính của máy chủ
+
+**Mục đích.** Cho thấy máy chủ có danh tính riêng, dù không ai đăng nhập AWS trên máy.
 
 **Thao tác.** Hỏi STS về danh tính hiện tại. Phần `sed` dùng để che Account ID.
 
@@ -16,100 +18,41 @@ AWS STS cấp thông tin xác thực có thời hạn. Nếu bị lộ, thông t
 aws sts get-caller-identity --query Arn --output text | sed -E 's/[0-9]{12}/************/'
 ```
 
-**Kết quả mong đợi.** Một ARN với Account ID đã được thay bằng dấu sao.
-
-## 2. Xem danh tính của máy chủ
-
-**Mục đích.** Cho thấy máy chủ có danh tính riêng.
-
-**Thao tác.** Chạy cùng lệnh đó trên máy chủ.
-
-```bash
-COMMAND_ID="$(aws ssm send-command --instance-ids "$INSTANCE_ID" \
-  --document-name AWS-RunShellScript \
-  --parameters 'commands=["aws sts get-caller-identity --query Arn --output text"]' \
-  --query Command.CommandId --output text)"
-
-aws ssm wait command-executed --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID"
-aws ssm get-command-invocation --command-id "$COMMAND_ID" --instance-id "$INSTANCE_ID" \
-  --query StandardOutputContent --output text | sed -E 's/[0-9]{12}/************/'
-```
+{{< screenshot src="5-workshop/06-sts-assume-role.png" caption="STS cho thấy máy chủ đang dùng role của nó" >}}
 
 **Kết quả mong đợi.** Kết quả có chứa `assumed-role/gamepulse-workshop-ec2-role`. Máy chủ nhận quyền tạm thời từ role của nó, không có khoá nào được chép vào máy.
 
-{{% notice note %}}
-**Trong GamePulse:** pipeline gọi AWS theo đúng cách này, bằng quyền tạm thời của instance role. Pipeline không có AWS access key. API key của các nguồn dữ liệu game là chuyện khác và vẫn phải được lưu lại.
-{{% /notice %}}
+## 2. Xem khi nào quyền hết hạn
 
-## 3. Tạo role chỉ đọc
+**Mục đích.** Chứng minh đây là quyền tạm thời.
 
-**Mục đích.** Chuẩn bị một role xem được cấu hình mạng nhưng không sửa được.
-
-**Thao tác.** Tạo role và policy.
+**Thao tác.** Chỉ đọc hai trường thời gian. Bản thân các khoá không bị in ra.
 
 ```bash
-ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
-
-cat > viewer-trust.json <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Principal": { "AWS": "arn:aws:iam::${ACCOUNT_ID}:root" },
-    "Action": "sts:AssumeRole"
-  }]
-}
-EOF
-
-cat > viewer-policy.json <<'EOF'
-{
-  "Version": "2012-10-17",
-  "Statement": [{
-    "Effect": "Allow",
-    "Action": ["ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups"],
-    "Resource": "*"
-  }]
-}
-EOF
-
-aws iam create-role --role-name "$PROJECT-viewer" \
-  --assume-role-policy-document file://viewer-trust.json
-aws iam put-role-policy --role-name "$PROJECT-viewer" \
-  --policy-name network-read-only --policy-document file://viewer-policy.json
-rm viewer-trust.json
-sleep 15
+TOKEN="$(curl -s -X PUT http://169.254.169.254/latest/api/token \
+  -H 'X-aws-ec2-metadata-token-ttl-seconds: 60')"
+curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
+  http://169.254.169.254/latest/meta-data/iam/security-credentials/gamepulse-workshop-ec2-role \
+  | grep -E '"(LastUpdated|Expiration)"'
 ```
 
-`root` trong trust policy ở đây nghĩa là toàn bộ tài khoản, không phải user root. Người gọi vẫn cần được cấp quyền `sts:AssumeRole`.
+**Kết quả mong đợi.** Hai mốc thời gian theo giờ UTC. `Expiration` cách `LastUpdated` vài giờ, và AWS sẽ thay quyền mới trước lúc đó.
 
-**Kết quả mong đợi.** Có role `gamepulse-workshop-viewer`.
+## 3. Xem role không được làm gì
 
-## 4. Dùng role trong 15 phút
+**Mục đích.** Có danh tính không có nghĩa là có mọi quyền.
 
-**Mục đích.** Thử cả việc role được phép làm và việc role bị từ chối.
-
-**Thao tác.** Cặp ngoặc đơn chạy mọi thứ trong subshell, nên quyền tạm thời biến mất khi chạy xong.
+**Thao tác.** Thử liệt kê các mạng, việc mà role này không được phép làm.
 
 ```bash
-(
-  CREDS="$(aws sts assume-role \
-    --role-arn "arn:aws:iam::${ACCOUNT_ID}:role/$PROJECT-viewer" \
-    --role-session-name workshop --duration-seconds 900 \
-    --query 'Credentials.[AccessKeyId,SecretAccessKey,SessionToken]' --output text)"
-  read -r AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN <<< "$CREDS"
-  export AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN
-
-  echo "Allowed:"
-  aws ec2 describe-vpcs --vpc-ids "$VPC_ID" --query 'Vpcs[].State' --output text
-
-  echo "Denied:"
-  aws ec2 create-vpc --cidr-block "$VPC_CIDR" --dry-run 2>&1 | grep -o UnauthorizedOperation
-)
+aws ec2 describe-vpcs --region ap-southeast-2 2>&1 | grep -o UnauthorizedOperation
 ```
 
-{{< screenshot src="5-workshop/06-sts-assume-role.png" caption="Lệnh được phép và bị từ chối khi dùng role tạm thời" >}}
+**Kết quả mong đợi.** `UnauthorizedOperation`. Role chỉ có quyền cho Systems Manager, không có quyền về mạng.
 
-**Kết quả mong đợi.** Lệnh đầu in ra `available`. Lệnh sau in ra `UnauthorizedOperation`, vì role không được thay đổi cấu hình mạng.
+## Trong GamePulse: pipeline dùng instance role
+
+Pipeline gọi AWS theo đúng cách này, bằng quyền tạm thời của instance role. Pipeline không có AWS access key. API key của các nguồn dữ liệu game là chuyện khác và vẫn phải được lưu lại.
 
 ## Thiết kế triển khai của GamePulse dùng STS thế nào
 
@@ -133,3 +76,5 @@ GitHub Actions có thể đổi token định danh của nó lấy thông tin x�
   }]
 }
 ```
+
+Ngày 19/12/2026, nhóm thêm một workflow thử đăng nhập từ GitHub vào AWS. **TODO:** ghi kết quả.

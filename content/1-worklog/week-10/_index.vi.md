@@ -17,11 +17,14 @@ pre: "<b>1.10.</b> "
 |---|---|---|---|---|
 | 1 | Vào máy EC2 bằng Session Manager, build image pipeline và bật pipeline (00:03, giờ Việt Nam) | 24/12/2026 | 24/12/2026 | [Workshop 5.4]({{< relref "/5-workshop/4-systems-manager" >}}) |
 | 2 | Sửa lỗi dbt `must be owner of view` bằng cách chuyển 11 view khôi phục từ dump từ `postgres` sang `pipeline` | 24/12/2026 | 24/12/2026 | [Workshop 5.6]({{< relref "/5-workshop/6-verification" >}}) |
-| 3 | TODO: việc khác trong tuần | TODO | TODO | TODO |
+| 3 | Kiểm tra lần chạy hằng ngày đầu tiên trên AWS (08:00) | 24/12/2026 | 24/12/2026 | [Workshop 5.4]({{< relref "/5-workshop/4-systems-manager" >}}) |
+| 4 | TODO: việc khác trong tuần | TODO | TODO | TODO |
 
 ### Kết quả đạt được trong tuần 10:
 
 - Việc thu thập số người chơi chạy lại từ 00:05 ngày 24/12. Trước đó dữ liệu đứng yên từ 18/12 vì thiếu image pipeline và API key.
 - dbt chạy thành công từ 02:20 ngày 24/12.
+- Lần chạy hằng ngày đầu tiên lúc 08:00 ngày 24/12 đều thành công: cửa hàng 1.000, đánh giá 1.010, IsThereAnyDeal 1.005, dbt 151/151.
+- Bước cuối của lần chạy này, `dump_core_marts`, bị lỗi. Chưa rõ nguyên nhân, và web không bị ảnh hưởng.
 - Pipeline gọi AWS bằng quyền tạm thời của instance role, không lưu access key nào.
 - Dữ liệu người chơi từ 17:08 ngày 18/12 đến 00:05 ngày 24/12 bị thiếu và không lấy bù được.

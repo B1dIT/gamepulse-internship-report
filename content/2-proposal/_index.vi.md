@@ -14,7 +14,7 @@ GamePulse gom giá, số người chơi và đánh giá của game PC về một
 
 Pipeline Python thu thập dữ liệu, dbt biến đổi thành các bảng đã kiểm thử trong PostgreSQL, và các API nhỏ chỉ đọc cung cấp dữ liệu cho giao diện web. Nhóm có 4 thành viên. Hệ thống chạy trên AWS tại region Sydney (`ap-southeast-2`).
 
-Pipeline dữ liệu đã chạy trên AWS từ ngày 24/12/2026. Số người chơi được lấy mỗi giờ, giá và đánh giá theo lịch mỗi ngày lúc 08:00 giờ Việt Nam. Hệ thống vẫn còn hạn chế, trong đó có một khoảng thiếu dữ liệu người chơi; em ghi rõ ở mục 7.
+Pipeline dữ liệu đã chạy trên AWS từ ngày 24/12/2026. Số người chơi được lấy mỗi giờ, giá và đánh giá được lấy mỗi ngày lúc 08:00 giờ Việt Nam. Hệ thống vẫn còn hạn chế, trong đó có một khoảng thiếu dữ liệu người chơi; em ghi rõ ở mục 7.
 
 ## 2. Vấn đề cần giải quyết
 
@@ -77,7 +77,9 @@ graph TB
 - **Session Manager** cho quản trị viên mở shell mà không cần SSH key.
 - **AWS STS** cấp quyền tạm thời cho instance role, nên pipeline không cần AWS access key.
 
-**TODO:** xác nhận phản hồi gốc có được ghi vào Amazon S3 trên production như thiết kế hay không.
+Production được cấu hình lưu phản hồi gốc vào Amazon S3 (`RAW_STORAGE=s3`). **TODO:** xác nhận bằng ảnh rằng file đã có ở đó.
+
+{{< screenshot src="2-proposal/s3-raw-data.png" caption="Dữ liệu gốc trong Amazon S3" >}}
 
 **Đánh đổi chính.** Các service dùng chung một database ở chế độ chỉ đọc. Toàn bộ dữ liệu do một pipeline tạo ra, nên ở quy mô này việc tách database làm tăng công sức mà không có lợi ích rõ ràng.
 
@@ -88,7 +90,7 @@ graph TB
 - **Pipeline.** Thu thập số người chơi mỗi giờ; thu thập dữ liệu cửa hàng, đánh giá và giá mỗi ngày. Mỗi nguồn có giới hạn tốc độ riêng. Yêu cầu được thử lại khi gặp lỗi mạng, HTTP 429 hoặc lỗi máy chủ. Phản hồi gốc chỉ được thêm, không sửa, nên có thể dựng lại các bảng phía sau.
 - **dbt.** Gồm các lớp staging, intermediate, core và marts. Lịch sử giá được dựng lại hằng ngày thành các khoảng không chồng lấn. Các bảng marts là hợp đồng dữ liệu với API.
 - **analytics-service.** Bảy endpoint chỉ đọc: health, tổng quan, xu hướng thể loại, phân bố giá, giảm giá nhiều nhất, nền tảng và trạng thái nguồn.
-- **Dashboard.** Dashboard tiến độ lấy dữ liệu từ file tiến độ của dự án. **TODO:** xác nhận phần này có bao gồm các trang dashboard trên web hay không.
+- **Dashboard.** Các trang Home, Analytics và Data Sources trên web GamePulse.
 
 ### Phần của em: AWS
 
@@ -101,9 +103,14 @@ Pipeline đọc API key từ file `.env.prod` trên máy chủ. Parameter Store 
 
 Phần [workshop]({{< relref "/5-workshop" >}}) hướng dẫn từng bước các chủ đề này.
 
-### Phần của các thành viên khác
+### Phân công phần AWS
 
-API danh mục, giao diện web công khai, công cụ quản trị, container và CI/CD. **TODO:** xác nhận vai trò của từng thành viên.
+| Thành viên | Dịch vụ AWS |
+|---|---|
+| Hưng (em) | VPC, STS, Systems Manager |
+| Kiên | EC2, RDS, IAM |
+| Linh | CloudWatch, SNS, S3 Lifecycle |
+| Gia | Glue, Athena, Budgets |
 
 ## 5. Tiến độ
 
@@ -118,7 +125,7 @@ Thời gian thực tập từ 17/10/2026 đến 01/01/2027. Các ngày đến 21
 | 18/12/2026 | Bàn giao dữ liệu; gộp phần dữ liệu vào nhánh integration | Xong |
 | 19/12/2026 | Thêm workflow thử đăng nhập từ GitHub vào AWS | Đã thêm; kết quả TODO |
 | 21/12/2026 | Cấu hình triển khai, log và lập lịch | Nằm trên một nhánh tính năng, chưa gộp tính đến 24/12 |
-| 24/12/2026 | Bật pipeline trên EC2; dbt chạy thành công trên RDS | Xong |
+| 24/12/2026 | Bật pipeline trên EC2; dbt chạy thành công trên RDS; lần chạy hằng ngày đầu tiên trên AWS | Xong, trừ bước dump |
 | TODO | Nghiệm thu production | TODO |
 | TODO | Mở rộng: IGDB, SteamSpy, Prefect | Chưa bắt đầu |
 
@@ -161,6 +168,7 @@ Nguyên tắc của nhóm là chỉ dùng trong phạm vi AWS credit. Dự kiế
 - **Nguồn chưa thu thập.** IGDB và SteamSpy chưa có dữ liệu.
 - **Chỉ số tăng trưởng 7 ngày cần 14 ngày dữ liệu.** Tính từ lúc chạy lại ngày 24/12, đủ 14 ngày liên tục là 07/01/2027, sau khi kỳ thực tập kết thúc. Công thức chỉ xét thời gian từ lần ghi đầu tiên, nên con số có thể hiện ra từ 31/12. Khi đó nó so với một tuần thiếu phần lớn dữ liệu, nên chưa đáng tin.
 - **API key nằm trong file.** Pipeline đọc key từ `.env.prod` trên máy chủ, chưa đọc thẳng từ Parameter Store.
+- **Bước dump hằng ngày bị lỗi.** Ngày 24/12, bước cuối `dump_core_marts` không chạy được. Nguyên nhân chưa được xác nhận. Một khả năng là image pipeline cài `pg_dump` 16, còn server chạy PostgreSQL 18. Lỗi này không ảnh hưởng web.
 - **Ngân sách là ước tính.** Em chưa đối chiếu với hoá đơn thật.
 
 ## 8. Kết quả kỳ vọng
@@ -168,7 +176,7 @@ Nguyên tắc của nhóm là chỉ dùng trong phạm vi AWS credit. Dự kiế
 | Kết quả kỳ vọng | Minh chứng đến hiện tại |
 |---|---|
 | Theo dõi 1.000 game | Lấy số người chơi mỗi giờ trên AWS từ 00:05 ngày 24/12 |
-| Dữ liệu tin cậy, có kiểm thử | Kiểm tra trên máy cá nhân ngày 17/12: 110 kiểm thử dữ liệu, 109 đạt, 1 cảnh báo đã biết |
+| Dữ liệu tin cậy, có kiểm thử | Lần chạy hằng ngày đầu tiên trên AWS, ngày 24/12: dbt thành công 151/151 |
 | Lịch sử giá | 995/1.000 game có giá hiện tại trong bản dump ngày 18/12 |
 | API phân tích | Đã xây và kiểm tra 7 endpoint trên máy cá nhân |
 | Triển khai AWS an toàn | Đã dùng Session Manager và quyền tạm thời; minh chứng phần mạng TODO |

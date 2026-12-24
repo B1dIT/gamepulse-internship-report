@@ -471,102 +471,6 @@
       </a>
       
       
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-1/" title="Blog 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-1/">
-          <b>3.1.</b> Blog 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-2/" title="Blog 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-2/">
-          <b>3.2.</b> Blog 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/3-blogs-posted/blog-3/" title="Blog 3" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/3-blogs-posted/blog-3/">
-          <b>3.3.</b> Blog 3
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
-      
     </li>
   
  
@@ -592,74 +496,6 @@
           
       </a>
       
-      
-        <ul>
-          
-          
-            
-          
-          
-
-        
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-1/" title="Event 1" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/4-events-participated/event-1/">
-          <b>4.1.</b> Event 1
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-            
-            
-
-
-
-
- 
-  
-    
-    <li data-nav-id="/gamepulse-internship-report/4-events-participated/event-2/" title="Event 2" class="dd-item
-        
-        
-        
-        ">
-      <a href="/gamepulse-internship-report/4-events-participated/event-2/">
-          <b>4.2.</b> Event 2
-          
-            <i class="fas fa-check read-icon"></i>
-          
-      </a>
-      
-      
-    </li>
-  
- 
-
-            
-          
-        
-        </ul>
       
     </li>
   
@@ -1102,28 +938,29 @@
 
 	<h2 id="1-check-internet-routes">1. Check internet routes</h2>
 <p><strong>Purpose.</strong> Proves that the private subnets have no path to the internet.</p>
-<p><strong>Steps.</strong> Count the default routes in each route table.</p>
-<pre><code class="language-bash">aws ec2 describe-route-tables --route-table-ids &quot;$PUBLIC_RT&quot; &quot;$PRIVATE_RT&quot; \
-  --query &quot;RouteTables[].[Tags[?Key=='Name']|[0].Value, length(Routes[?DestinationCidrBlock=='0.0.0.0/0'])]&quot; \
-  --output table
-</code></pre>
-<p><strong>Expected result.</strong> <code>1</code> for the public table and <code>0</code> for the private one.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Open <strong>VPC</strong>, then <strong>Route tables</strong>, and select each workshop route table.</li>
+<li>Open the <strong>Routes</strong> tab and look for a route to the internet gateway.</li>
+</ol>
+<p><strong>Expected result.</strong> The public route table has one. The private route tables do not.</p>
 <h2 id="2-check-open-ports">2. Check open ports</h2>
 <p><strong>Purpose.</strong> Proves that SSH and the database are not open to everyone.</p>
-<p><strong>Steps.</strong> List the inbound ports and source groups.</p>
-<pre><code class="language-bash">aws ec2 describe-security-groups --group-ids &quot;$APP_SG&quot; &quot;$DB_SG&quot; \
-  --query 'SecurityGroups[].[GroupName, IpPermissions[].FromPort, IpPermissions[].UserIdGroupPairs[].GroupId]' \
-  --output json
-</code></pre>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Open <strong>Security groups</strong> and select each workshop group.</li>
+<li>Read the <strong>Inbound rules</strong> tab.</li>
+</ol>
 <p><strong>Expected result.</strong> Ports 80 and 443 for the application. Port 5432 for the database, with the application group as its source.</p>
 <h2 id="3-check-the-instance-settings">3. Check the instance settings</h2>
 <p><strong>Purpose.</strong> Confirms that there is no SSH key and that IMDSv2 is required.</p>
-<p><strong>Steps.</strong> Show the key name and the metadata setting.</p>
-<pre><code class="language-bash">aws ec2 describe-instances --instance-ids &quot;$INSTANCE_ID&quot; \
-  --query 'Reservations[].Instances[].[KeyName, MetadataOptions.HttpTokens]' --output text
-</code></pre>
-<div class="shot-todo"><strong>TODO</strong> · Output of the verification commands<br><code>static/images/5-workshop/07-verification.png</code></div>
-<p><strong>Expected result.</strong> <code>None</code> and <code>required</code>.</p>
+<p><strong>Steps.</strong></p>
+<ol>
+<li>Open <strong>EC2</strong> and select the instance.</li>
+<li>In the <strong>Details</strong> tab, read the key pair, the <strong>IMDSv2</strong> setting and the IAM role.</li>
+</ol>
+<div class="shot-todo"><strong>TODO</strong> · Settings checked in the AWS Console<br><code>static/images/5-workshop/07-verification.png</code></div>
+<p><strong>Expected result.</strong> No key pair, IMDSv2 <strong>Required</strong>, and the role <code>gamepulse-workshop-ec2-role</code>.</p>
 <h2 id="checklist">Checklist</h2>
 <table>
 	<thead>
@@ -1136,12 +973,12 @@
 	<tbody>
 			<tr>
 					<td>Public route table</td>
-					<td>1 default route</td>
+					<td>Has a route to the internet gateway</td>
 					<td>TODO</td>
 			</tr>
 			<tr>
-					<td>Private route table</td>
-					<td>0 default routes</td>
+					<td>Private route tables</td>
+					<td>No route to the internet gateway</td>
 					<td>TODO</td>
 			</tr>
 			<tr>
@@ -1156,12 +993,12 @@
 			</tr>
 			<tr>
 					<td>SSH key pair</td>
-					<td><code>None</code></td>
+					<td>None</td>
 					<td>TODO</td>
 			</tr>
 			<tr>
-					<td>Instance metadata</td>
-					<td><code>required</code></td>
+					<td>IMDSv2</td>
+					<td>Required</td>
 					<td>TODO</td>
 			</tr>
 			<tr>
@@ -1175,12 +1012,7 @@
 					<td>TODO</td>
 			</tr>
 			<tr>
-					<td>Temporary role, read (5.5)</td>
-					<td><code>available</code></td>
-					<td>TODO</td>
-			</tr>
-			<tr>
-					<td>Temporary role, change (5.5)</td>
+					<td>Action outside the role (5.5)</td>
 					<td><code>UnauthorizedOperation</code></td>
 					<td>TODO</td>
 			</tr>
@@ -1236,19 +1068,24 @@ COMMIT;
 					<td>Check the instance profile, the default route and the public IP address</td>
 			</tr>
 			<tr>
-					<td><code>start-session</code> reports <code>TargetNotConnected</code></td>
+					<td>The <strong>Connect</strong> button for Session Manager is disabled</td>
 					<td>The agent is not connected yet</td>
-					<td>Wait a few minutes, then repeat step 5.4.3</td>
+					<td>Wait a few minutes, then check step 5.4.3 again</td>
 			</tr>
 			<tr>
-					<td><code>AccessDenied</code> on <code>assume-role</code></td>
-					<td>Your identity lacks <code>sts:AssumeRole</code>, or IAM is still updating</td>
-					<td>Check the permission, wait a minute and retry</td>
+					<td><code>Unable to locate credentials</code> in the session</td>
+					<td>The instance has no role</td>
+					<td>Attach the role under <strong>Actions</strong>, <strong>Security</strong>, <strong>Modify IAM role</strong></td>
 			</tr>
 			<tr>
 					<td>Website data stops changing</td>
 					<td>The pipeline is not running or has no API keys</td>
 					<td>Check that the pipeline container is running and read its log</td>
+			</tr>
+			<tr>
+					<td>The daily job succeeds but <code>dump_core_marts</code> fails</td>
+					<td>On GamePulse the cause is not confirmed. The pipeline image installs <code>pg_dump</code> 16, which cannot dump a PostgreSQL 18 server</td>
+					<td>Read the log first. If it reports a version mismatch, install the version 18 client</td>
 			</tr>
 	</tbody>
 </table>
@@ -1510,21 +1347,6 @@ COMMIT;
 
                     
                     
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
                     
 
                     
@@ -1543,75 +1365,6 @@ COMMIT;
                     
                     
 
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                        
-                    
-                    
-
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
-                    
-                        
-            
-            
-                
-                    
-                
-                
-
-                    
-                    
-                    
-
-                    
-            
-        
                     
             
         

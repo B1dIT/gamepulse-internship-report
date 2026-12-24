@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Blog 1"
 weight: 1
 pre: "<b>3.1.</b> "
